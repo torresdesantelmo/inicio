@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portaria — Residencial Torres de San Telmo</title>
+  <link rel="icon" type="image/png" href="https://i.ibb.co/RTWJ5zvH/icone.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <style>
+    :root {
+      --primary: #0d6e96;
+      --primary-dark: #084b68;
+      --primary-light: #e6f4f9;
+      --facade-gray: #dde3ea;
+      --facade-white: #ffffff;
+      --facade-yellow: #efe79e;
+      --selected-bg: #a7f3d0;
+      --selected-border: #047857;
+      --whatsapp: #1fa855;
+      --whatsapp-hover: #15803d;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --bg: #eef3f7;
+      --surface: #ffffff;
+      --border: #d5dfe8;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 4px 18px rgba(15, 37, 51, 0.08);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ================= TELA DE LOGIN / ACESSO RESTRITO ================= */
+    .gate-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        linear-gradient(135deg, rgba(8, 75, 104, 0.90), rgba(13, 110, 150, 0.85)),
+        url('https://i.ibb.co/pr0NC0k3/Fundo-TST.jpg') center / cover no-repeat;
+    }
+
+    .gate-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 36px 30px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+    }
+
+    .gate-card img {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      margin-bottom: 14px;
+    }
+
+    .gate-card h1 {
+      font-size: 1.45rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .gate-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 22px;
+    }
+
+    .gate-google-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 18px 0;
+      min-height: 44px;
+    }
+
+    .gate-error {
+      display: none;
+      background: var(--danger-soft);
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      font-size: 0.9rem;
+      text-align: left;
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    .gate-error.visible { display: block; }
+
+    /* ================= HEADER DO APP ================= */
+    .app-header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 14px 20px;
+      box-shadow: 0 3px 14px rgba(0, 0, 0, 0.14);
+    }
+
+    .app-header-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .app-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .app-brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: #fff;
+      padding: 3px;
+      object-fit: contain;
+    }
+
+    .app-brand h1 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .app-brand small {
+      font-size: 0.8rem;
+      opacity: 0.86;
+      display: block;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .header-user {
+      font-size: 0.84rem;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: none;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.18s ease;
+    }
+
+    .btn-header {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+    }
+    .btn-header:hover { background: rgba(255, 255, 255, 0.28); }
+
+    .btn-sair {
+      background: #ef4444;
+      color: #fff;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+    }
+    .btn-sair:hover { background: #dc2626; }
+
+    /* ================= CONTEÚDO PRINCIPAL ================= */
+    .container {
+      max-width: 1380px;
+      margin: 18px auto 36px;
+      padding: 0 16px;
+    }
+
+    /* Barra de busca rápida */
+    .search-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .search-input-wrap {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1;
+      padding: 14px 16px;
+      font-size: 1.05rem;
+      font-family: inherit;
+      border: 2px solid var(--primary);
+      border-radius: var(--radius-sm);
+      outline: none;
+      background: #fff;
+    }
+
+    .search-input:focus {
+      box-shadow: 0 0 0 4px rgba(13, 110, 150, 0.16);
+    }
+
+    .search-results {
+      margin-top: 12px;
+      display: none;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 10px;
+      max-height: 290px;
+      overflow-y: auto;
+    }
+
+    .search-results.visible { display: grid; }
+
+    .search-hit {
+      text-align: left;
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.15s;
+    }
+
+    .search-hit:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    .search-hit-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .search-hit-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Grid principal: Mapa à esquerda, Ação do Apto à direita */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(360px, 1.05fr) minmax(360px, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    /* ================= SELETOR DE TORRES ================= */
+    .torres-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .torre-btn {
+      padding: 14px 8px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.18s;
+    }
+
+    .torre-btn small {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .torre-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .torre-btn.active {
+      background: var(--primary);
+      border-color: var(--primary-dark);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(13, 110, 150, 0.28);
+    }
+
+    .torre-btn.active small { color: rgba(255, 255, 255, 0.88); }
+
+    /* ================= MAPA DO PRÉDIO (CORES DA FACHADA) ================= */
+    .building-wrap {
+      overflow-x: auto;
+    }
+
+    .building-grid {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 5px;
+      table-layout: fixed;
+      min-width: 340px;
+    }
+
+    .building-grid th.floor-label {
+      width: 38px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: right;
+      padding-right: 6px;
+      user-select: none;
+    }
+
+    .apt-cell {
+      height: 50px;
+      border-radius: 8px;
+      border: 2px solid #94a3b8;
+      text-align: center;
+      font-size: 0.96rem;
+      font-weight: 800;
+      user-select: none;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.12s, border-color 0.12s;
+    }
+
+    /* Cores da fachada do San Telmo (col 1 é o th de andar, então colunas de aptos são nth-child 2..9) */
+    .building-grid td:nth-child(2),
+    .building-grid td:nth-child(3),
+    .building-grid td:nth-child(8),
+    .building-grid td:nth-child(9) { background-color: var(--facade-gray); }
+
+    .building-grid td:nth-child(4),
+    .building-grid td:nth-child(7) { background-color: var(--facade-white); }
+
+    .building-grid td:nth-child(5),
+    .building-grid td:nth-child(6) { background-color: var(--facade-yellow); }
+
+    .apt-cell:hover {
+      transform: scale(1.05);
+      border-color: var(--primary-dark);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+      z-index: 2;
+    }
+
+    .apt-cell.sem-cadastro {
+      color: #b91c1c;
+      text-decoration: line-through;
+      opacity: 0.52;
+      font-weight: 600;
+      border-style: dashed;
+    }
+
+    .apt-cell.sem-cadastro:hover { opacity: 0.85; }
+
+    .apt-cell.selecionado {
+      background-color: var(--selected-bg) !important;
+      border: 3px solid var(--selected-border) !important;
+      color: #064e3b !important;
+      text-decoration: none !important;
+      opacity: 1 !important;
+      box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.22);
+      transform: scale(1.04);
+    }
+
+    .map-legend {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      justify-content: center;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 2px solid #94a3b8;
+      display: inline-block;
+    }
+
+    /* ================= PAINEL DE DETALHES DO APARTAMENTO ================= */
+    .empty-panel {
+      text-align: center;
+      padding: 60px 24px;
+      color: var(--text-muted);
+    }
+
+    .empty-panel .big-icon {
+      font-size: 3rem;
+      margin-bottom: 12px;
+    }
+
+    .apt-banner {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .apt-banner h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+    }
+
+    .step-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 18px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-num {
+      background: var(--primary);
+      color: #fff;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+    }
+
+    /* Lista de Moradores clicável (botões grandes) */
+    .moradores-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .morador-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.15s;
+    }
+
+    .morador-option:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .morador-option.selected {
+      background: #ecfdf5;
+      border-color: var(--whatsapp);
+      box-shadow: 0 0 0 3px rgba(31, 168, 85, 0.16);
+    }
+
+    .morador-name {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .morador-phone {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
+
+    .morador-phone.sem-tel {
+      color: var(--danger);
+      font-weight: 500;
+      font-size: 0.82rem;
+    }
+
+    /* Botões de assunto */
+    .assuntos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .assunto-btn {
+      padding: 12px 8px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: #f8fafc;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: 0.15s;
+    }
+
+    .assunto-btn span.ico { font-size: 1.35rem; }
+
+    .assunto-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .assunto-btn.active {
+      background: var(--whatsapp);
+      border-color: var(--whatsapp-hover);
+      color: #fff;
+    }
+
+    .msg-textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: 13px 14px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.98rem;
+      line-height: 1.5;
+      color: var(--text);
+      resize: vertical;
+      background: #fff;
+    }
+
+    .msg-textarea:focus {
+      outline: none;
+      border-color: var(--whatsapp);
+      box-shadow: 0 0 0 3px rgba(31, 168, 85, 0.16);
+    }
+
+    .send-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-zap-big {
+      flex: 1;
+      min-width: 220px;
+      background: var(--whatsapp);
+      color: #fff;
+      font-size: 1.08rem;
+      padding: 15px 20px;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 6px 16px rgba(31, 168, 85, 0.28);
+    }
+
+    .btn-zap-big:hover { background: var(--whatsapp-hover); transform: translateY(-1px); }
+
+    .btn-zap-big.disabled {
+      background: #94a3b8;
+      box-shadow: none;
+      pointer-events: none;
+    }
+
+    .btn-copy {
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      padding: 14px 16px;
+    }
+
+    .btn-copy:hover { background: #e2e8f0; }
+
+    /* Cards de Veículos, Pets e Proprietário */
+    .info-split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 2px solid var(--bg);
+    }
+
+    .info-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+
+    .info-box h3 {
+      font-size: 0.94rem;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .veiculo-row, .pet-row {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    .veiculo-row:last-child, .pet-row:last-child { margin-bottom: 0; }
+
+    .placa-badge {
+      display: inline-block;
+      background: #fff;
+      border: 2px solid #1e293b;
+      border-top: 5px solid #1d4ed8;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-family: 'Courier New', monospace;
+      font-weight: 800;
+      font-size: 0.96rem;
+      letter-spacing: 0.08em;
+      color: #0f172a;
+      margin-right: 8px;
+    }
+
+    .owner-box {
+      margin-top: 14px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      color: #78350f;
+    }
+
+    .owner-box a { color: #047857; font-weight: 700; text-decoration: none; }
+    .owner-box a:hover { text-decoration: underline; }
+
+    /* Loading & Toast */
+    .overlay-loading {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      background: rgba(15, 37, 51, 0.58);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .overlay-loading.open { display: flex; }
+
+    .loading-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px 30px;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .loading-card img { width: 110px; margin-bottom: 10px; border-radius: 10px; }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 3500;
+      background: #0f2533;
+      color: #fff;
+      padding: 13px 18px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      display: none;
+    }
+
+    .toast.visible { display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- ================= TELA DE ACESSO RESTRITO ================= -->
+  <div id="gateScreen" class="gate-screen">
+    <div class="gate-card">
+      <img src="https://i.ibb.co/RTWJ5zvH/icone.png" alt="Logo San Telmo">
+      <h1>Painel da Portaria</h1>
+      <p>Área restrita aos porteiros e gestores do <strong>Residencial Torres de San Telmo</strong>. Entre com um e-mail autorizado para acessar os contatos dos moradores.</p>
+
+      <div id="gateError" class="gate-error"></div>
+
+      <div id="gateGoogleBtn" class="gate-google-wrap"></div>
+
+      <div id="gateSwitchWrap" style="display:none; margin-top:12px;">
+        <button type="button" class="btn btn-sair" onclick="sair()" style="width:100%; padding:12px;">Trocar de conta Google</button>
+      </div>
+
+      <p style="margin-top:20px; margin-bottom:0; font-size:0.82rem;">
+        <a href="../" style="color:var(--primary); font-weight:600; text-decoration:none;">← Voltar para o site do condomínio</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- ================= APLICATIVO DA PORTARIA ================= -->
+  <div id="appShell" style="display:none;">
+    <header class="app-header">
+      <div class="app-header-inner">
+        <div class="app-brand">
+          <img src="https://i.ibb.co/RTWJ5zvH/icone.png" alt="Logo">
+          <div>
+            <h1>Portaria — Torres de San Telmo</h1>
+            <small id="ultimaAtualizacao">Conectado à planilha oficial</small>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <span id="emailLogado" class="header-user"></span>
+          <button type="button" class="btn btn-header" onclick="carregarPortaria(true)">🔄 Atualizar lista</button>
+          <a href="../" class="btn btn-header">🌐 Site</a>
+          <button type="button" class="btn btn-sair" onclick="sair()">Sair</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- BUSCA RÁPIDA -->
+      <section class="search-card" aria-label="Busca rápida">
+        <div class="search-input-wrap">
+          <input
+            type="search"
+            id="buscaRapida"
+            class="search-input"
+            placeholder="🔎 Buscar por placa (ex: ERV), nome do morador, pet ou apartamento (ex: 3 101)..."
+            oninput="executarBuscaRapida()"
+            autocomplete="off"
+          >
+          <button type="button" id="btnLimparBusca" class="btn btn-copy" style="display:none; padding:14px;" onclick="limparBusca()">✕</button>
+        </div>
+        <div id="resultadosBusca" class="search-results"></div>
+      </section>
+
+      <!-- ÁREA PRINCIPAL: MAPA + PAINEL DO APARTAMENTO -->
+      <div class="workspace-grid">
+        <!-- ESQUERDA: MAPA VISUAL DOS PRÉDIOS -->
+        <section class="panel" aria-label="Mapa das torres">
+          <div class="torres-bar" id="torresBar">
+            <button type="button" class="torre-btn active" data-torre="1" onclick="selecionarTorre('1')">Torre 1<small id="countT1">0 cad.</small></button>
+            <button type="button" class="torre-btn" data-torre="2" onclick="selecionarTorre('2')">Torre 2<small id="countT2">0 cad.</small></button>
+            <button type="button" class="torre-btn" data-torre="3" onclick="selecionarTorre('3')">Torre 3<small id="countT3">0 cad.</small></button>
+            <button type="button" class="torre-btn" data-torre="4" onclick="selecionarTorre('4')">Torre 4<small id="countT4">0 cad.</small></button>
+          </div>
+
+          <div class="building-wrap" id="mapaContainer"></div>
+
+          <div class="map-legend">
+            <span class="legend-item"><span class="legend-dot" style="background:var(--facade-yellow);"></span> Com cadastro</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--selected-bg); border-color:var(--selected-border);"></span> Selecionado</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#f8fafc; border-style:dashed; opacity:0.6;"></span> Sem morador cadastrado</span>
+          </div>
+        </section>
+
+        <!-- DIREITA: DADOS DO APARTAMENTO E ENVIO DE WHATSAPP -->
+        <section class="panel" id="painelDetalhes" aria-label="Detalhes do apartamento">
+          <div id="estadoVazio" class="empty-panel">
+            <div class="big-icon">🏢</div>
+            <h2 style="color:var(--primary-dark); margin-bottom:8px;">Selecione um apartamento</h2>
+            <p>Clique em qualquer número no mapa ao lado ou digite uma <strong>placa, nome ou apartamento</strong> na barra de busca acima.</p>
+          </div>
+
+          <div id="conteudoApto" style="display:none;">
+            <div class="apt-banner">
+              <div>
+                <h2 id="tituloApto">Torre 1 • Apto 101</h2>
+                <small id="subtituloApto" style="opacity:0.9;"></small>
+              </div>
+              <button type="button" class="btn btn-header" onclick="fecharApto()">Fechar ✕</button>
+            </div>
+
+            <!-- PASSO 1: MORADORES -->
+            <div class="step-title"><span class="step-num">1</span> Escolha o morador</div>
+            <div id="listaMoradores" class="moradores-list"></div>
+
+            <!-- PASSO 2: MENSAGEM -->
+            <div id="blocoMensagem">
+              <div class="step-title"><span class="step-num">2</span> Escolha o motivo da mensagem</div>
+              <div class="assuntos-grid" id="assuntosGrid">
+                <button type="button" class="assunto-btn active" data-tipo="encomenda" onclick="selecionarAssunto('encomenda')">
+                  <span class="ico">📦</span>Encomenda
+                </button>
+                <button type="button" class="assunto-btn" data-tipo="pet" onclick="selecionarAssunto('pet')">
+                  <span class="ico">🐾</span>Pet
+                </button>
+                <button type="button" class="assunto-btn" data-tipo="carro" onclick="selecionarAssunto('carro')">
+                  <span class="ico">🚗</span>Carro
+                </button>
+                <button type="button" class="assunto-btn" data-tipo="som" onclick="selecionarAssunto('som')">
+                  <span class="ico">🔊</span>Som
+                </button>
+                <button type="button" class="assunto-btn" data-tipo="livre" onclick="selecionarAssunto('livre')">
+                  <span class="ico">✏️</span>Outro
+                </button>
+              </div>
+
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <label for="textoMensagem" style="font-size:0.84rem; font-weight:600; color:var(--text-muted);">Texto da mensagem (pode editar se quiser):</label>
+                <button type="button" onclick="restaurarMensagemPadrao()" style="background:none; border:none; color:var(--primary); font-size:0.8rem; font-weight:700; cursor:pointer;">↺ Restaurar padrão</button>
+              </div>
+
+              <textarea id="textoMensagem" class="msg-textarea" oninput="atualizarBotaoWhatsApp()"></textarea>
+
+              <!-- PASSO 3: ENVIAR -->
+              <div class="send-actions">
+                <a id="btnEnviarZap" href="#" target="_blank" rel="noopener" class="btn btn-zap-big">
+                  💬 ENVIAR NO WHATSAPP
+                </a>
+                <button type="button" class="btn btn-copy" onclick="copiarMensagem()">📋 Copiar</button>
+              </div>
+            </div>
+
+            <!-- INFORMAÇÕES DE VEÍCULOS E PETS -->
+            <div class="info-split">
+              <div class="info-box">
+                <h3>🚗 Veículos cadastrados</h3>
+                <div id="listaCarros"></div>
+              </div>
+              <div class="info-box">
+                <h3>🐾 Pets cadastrados</h3>
+                <div id="listaPets"></div>
+              </div>
+            </div>
+
+            <!-- DADOS DO PROPRIETÁRIO -->
+            <div id="boxProprietario" class="owner-box" style="display:none;"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- LOADING -->
+  <div id="loadingOverlay" class="overlay-loading">
+    <div class="loading-card">
+      <img src="https://i.ibb.co/KxVsXBwB/Predio-oficial.gif" alt="Carregando" onerror="this.style.display='none'">
+      <div id="loadingText" style="font-weight:700; color:var(--primary-dark);">Verificando acesso...</div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* ==========================================================================
+     * CONFIGURAÇÃO PRINCIPAL (Mesmo backend e Client ID do site do condomínio)
+     * ========================================================================== */
+    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycby2wpADWJVSXEGekpryz0XezFG3wBTOhshid-6ZV3pTD-RSPHb1KNmq_xzEKtDn94LX/exec";
+    const GOOGLE_CLIENT_ID = "1056228394300-jcihq19qnj9jubd79tjg55guikej4npa.apps.googleusercontent.com";
+    const STORAGE_TOKEN_KEY = "tst_google_credential";
+
+    const portariaState = {
+      email: "",
+      torreAtual: "1",
+      aptoSelecionadoId: "",
+      moradorIndex: 0,
+      assuntoAtual: "encomenda",
+      mensagensPadrao: {
+        encomenda: "",
+        pet: "",
+        carro: "",
+        som: "",
+        livre: "Oi, NOME! "
+      },
+      apartamentos: {}
+    };
+
+    document.addEventListener("DOMContentLoaded", function () {
+      inicializarGoogleLogin();
+      const tokenSalvo = localStorage.getItem(STORAGE_TOKEN_KEY);
+      if (tokenSalvo) {
+        carregarPortaria(true);
+      }
+    });
+
+    /* ==========================================================================
+     * LOGIN GOOGLE
+     * ========================================================================== */
+    function inicializarGoogleLogin(tentativas = 0) {
+      if (!window.google || !google.accounts || !google.accounts.id) {
+        if (tentativas < 30) setTimeout(() => inicializarGoogleLogin(tentativas + 1), 200);
+        return;
+      }
+
+      google.accounts.id.initialize({
+        client_id: GOOGLE_CLIENT_ID,
+        callback: function (resp) {
+          if (!resp || !resp.credential) return;
+          localStorage.setItem(STORAGE_TOKEN_KEY, resp.credential);
+          carregarPortaria(true);
+        }
+      });
+
+      const slot = document.getElementById("gateGoogleBtn");
+      slot.innerHTML = "";
+      google.accounts.id.renderButton(slot, {
+        theme: "filled_blue",
+        size: "large",
+        shape: "pill",
+        text: "signin_with",
+        width: 280
+      });
+    }
+
+    function sair() {
+      localStorage.removeItem(STORAGE_TOKEN_KEY);
+      portariaState.email = "";
+      portariaState.apartamentos = {};
+      portariaState.aptoSelecionadoId = "";
+
+      document.getElementById("appShell").style.display = "none";
+      document.getElementById("gateScreen").style.display = "flex";
+      document.getElementById("gateError").classList.remove("visible");
+      document.getElementById("gateSwitchWrap").style.display = "none";
+      inicializarGoogleLogin();
+    }
+
+    /* ==========================================================================
+     * CARREGAMENTO AUTENTICADO NO BACKEND (Validado contra Informações!C20)
+     * ========================================================================== */
+    async function carregarPortaria(mostrarLoader = true) {
+      const token = localStorage.getItem(STORAGE_TOKEN_KEY) || "";
+      if (!token) {
+        mostrarTelaBloqueio("");
+        return;
+      }
+
+      if (mostrarLoader) setLoading(true, "Verificando permissão e carregando dados...");
+
+      try {
+        const formData = new FormData();
+        formData.append("payloadJson", JSON.stringify({
+          tipo: "portariaInicial",
+          dados: [],
+          token: token
+        }));
+
+        const resp = await fetch(GAS_WEBAPP_URL, { method: "POST", body: formData });
+        if (!resp.ok) throw new Error(`Erro HTTP ${resp.status}`);
+        const data = await resp.json();
+
+        if (data.status === "unauthorized") {
+          localStorage.removeItem(STORAGE_TOKEN_KEY);
+          mostrarTelaBloqueio("Sua sessão expirou. Clique abaixo para entrar novamente com o Google.");
+          return;
+        }
+
+        if (data.status === "forbidden") {
+          mostrarTelaBloqueio(
+            `Acesso negado para <strong>${escapeHtml(data.email || "esta conta")}</strong>.<br><br>` +
+            `Este e-mail não está na lista de acessos liberados da portaria (planilha → aba <strong>Informações</strong> → célula <strong>C20</strong>).`,
+            true
+          );
+          return;
+        }
+
+        if (data.status !== "success") {
+          throw new Error(extrairMensagem(data.message) || "Erro ao carregar dados da portaria.");
+        }
+
+        const payload = JSON.parse(data.message || "{}");
+        portariaState.email = data.email || "";
+        portariaState.apartamentos = payload.apartamentos || {};
+        portariaState.mensagensPadrao = {
+          encomenda: (payload.mensagens && payload.mensagens.encomenda) || "Oi, NOME, chegou encomenda para você na portaria.",
+          pet: (payload.mensagens && payload.mensagens.pet) || "Oi, NOME, entramos em contato da portaria sobre seu pet.",
+          carro: (payload.mensagens && payload.mensagens.carro) || "Oi, NOME, entramos em contato da portaria sobre seu veículo.",
+          som: (payload.mensagens && payload.mensagens.som) || "Oi, NOME, entramos em contato da portaria sobre barulho.",
+          livre: "Oi, NOME! "
+        };
+
+        // Mostra interface principal
+        document.getElementById("gateScreen").style.display = "none";
+        document.getElementById("appShell").style.display = "block";
+        document.getElementById("emailLogado").textContent = portariaState.email;
+        document.getElementById("ultimaAtualizacao").textContent = payload.atualizadoEm
+          ? `Atualizado em ${payload.atualizadoEm}`
+          : "Conectado à planilha oficial";
+
+        atualizarContadoresTorres();
+        desenharMapaTorre(portariaState.torreAtual);
+
+        // Se já havia um apartamento selecionado, recarrega ele
+        if (portariaState.aptoSelecionadoId && portariaState.apartamentos[portariaState.aptoSelecionadoId]) {
+          abrirApartamento(portariaState.aptoSelecionadoId, false);
+        }
+
+        mostrarToast("Lista da portaria atualizada!");
+      } catch (err) {
+        console.error(err);
+        mostrarTelaBloqueio("Não foi possível conectar ao servidor: " + escapeHtml(err.message));
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function mostrarTelaBloqueio(htmlMsg, mostrarTrocarConta = false) {
+      document.getElementById("appShell").style.display = "none";
+      document.getElementById("gateScreen").style.display = "flex";
+      const errBox = document.getElementById("gateError");
+      if (htmlMsg) {
+        errBox.innerHTML = htmlMsg;
+        errBox.classList.add("visible");
+      } else {
+        errBox.classList.remove("visible");
+      }
+      document.getElementById("gateSwitchWrap").style.display = mostrarTrocarConta ? "block" : "none";
+    }
+
+    /* ==========================================================================
+     * MAPA DAS TORRES (10 ANDARES x 8 APTOS NAS CORES DA FACHADA)
+     * ========================================================================== */
+    function atualizarContadoresTorres() {
+      const counts = { "1": 0, "2": 0, "3": 0, "4": 0 };
+      Object.values(portariaState.apartamentos).forEach(ap => {
+        if (ap.temCadastro && counts[ap.torre] !== undefined) {
+          counts[ap.torre]++;
+        }
+      });
+      ["1", "2", "3", "4"].forEach(t => {
+        const el = document.getElementById("countT" + t);
+        if (el) el.textContent = `${counts[t]} cad.`;
+      });
+    }
+
+    function selecionarTorre(torre) {
+      portariaState.torreAtual = String(torre);
+      document.querySelectorAll(".torre-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.torre === portariaState.torreAtual);
+      });
+      desenharMapaTorre(portariaState.torreAtual);
+    }
+
+    function desenharMapaTorre(torre) {
+      const container = document.getElementById("mapaContainer");
+      let html = `<table class="building-grid"><tbody>`;
+
+      for (let andar = 10; andar >= 1; andar--) {
+        html += `<tr><th class="floor-label">${andar}º</th>`;
+        for (let col = 1; col <= 8; col++) {
+          const numApto = `${andar}0${col}`;
+          const id = `${torre}_${numApto}`;
+          const dados = portariaState.apartamentos[id];
+          const temCadastro = Boolean(dados && dados.temCadastro);
+          const selecionado = id === portariaState.aptoSelecionadoId;
+
+          const classes = ["apt-cell"];
+          if (!temCadastro) classes.push("sem-cadastro");
+          if (selecionado) classes.push("selecionado");
+
+          const title = temCadastro
+            ? `Torre ${torre} / Apto ${numApto} — ${dados.moradores[0]?.nome || "Cadastrado"}`
+            : `Torre ${torre} / Apto ${numApto} — Sem morador cadastrado`;
+
+          html += `<td class="${classes.join(" ")}" data-id="${id}" title="${escapeAttr(title)}" onclick="abrirApartamento('${id}', true)">${numApto}</td>`;
+        }
+        html += `</tr>`;
+      }
+
+      html += `</tbody></table>`;
+      container.innerHTML = html;
+    }
+
+    /* ==========================================================================
+     * BUSCA RÁPIDA (PLACA, NOME, TELEFONE, PET OU APARTAMENTO)
+     * ========================================================================== */
+    function executarBuscaRapida() {
+      const input = document.getElementById("buscaRapida");
+      const btnLimpar = document.getElementById("btnLimparBusca");
+      const box = document.getElementById("resultadosBusca");
+      const termoBruto = input.value.trim();
+
+      btnLimpar.style.display = termoBruto ? "inline-flex" : "none";
+
+      if (termoBruto.length < 2) {
+        box.classList.remove("visible");
+        box.innerHTML = "";
+        return;
+      }
+
+      const termo = normalizarBusca(termoBruto);
+      const termoAlfanum = termo.replace(/[^a-z0-9]/g, "");
+      const hits = [];
+
+      Object.values(portariaState.apartamentos).forEach(ap => {
+        const motivos = [];
+
+        // 1. Torre / Apartamento (ex: "3 101", "3_101", "3101", "101")
+        const idNorm = `${ap.torre} ${ap.apartamento}`;
+        const idCompacto = `${ap.torre}${ap.apartamento}`;
+        if (idNorm.includes(termo) || idCompacto.includes(termoAlfanum) || ap.apartamento.includes(termoAlfanum)) {
+          motivos.push(`🏢 Unidade`);
+        }
+
+        // 2. Placa / Modelo / Cor do carro
+        (ap.veiculos || []).forEach(v => {
+          const textoCarro = normalizarBusca(`${v.placa} ${v.modelo} ${v.cor}`);
+          const placaLimpa = normalizarBusca(v.placa).replace(/[^a-z0-9]/g, "");
+          if (textoCarro.includes(termo) || (termoAlfanum.length >= 2 && placaLimpa.includes(termoAlfanum))) {
+            motivos.push(`🚗 ${v.placa} (${v.modelo} ${v.cor})`);
+          }
+        });
+
+        // 3. Moradores (nome ou telefone)
+        (ap.moradores || []).forEach(m => {
+          const nomeNorm = normalizarBusca(m.nome);
+          const telLimpo = String(m.telefone || "").replace(/\D/g, "");
+          if (nomeNorm.includes(termo) || (termoAlfanum.length >= 4 && telLimpo.includes(termoAlfanum))) {
+            motivos.push(`👤 ${m.nome}`);
+          }
+        });
+
+        // 4. Pets
+        (ap.pets || []).forEach(p => {
+          const petNorm = normalizarBusca(`${p.nome} ${p.tipo} ${p.raca}`);
+          if (petNorm.includes(termo)) {
+            motivos.push(`🐾 ${p.nome || p.tipo} (${p.raca || p.tipo})`);
+          }
+        });
+
+        // 5. Proprietário
+        if (ap.proprietario && normalizarBusca(ap.proprietario.nome).includes(termo)) {
+          motivos.push(`🔑 Prop.: ${ap.proprietario.nome}`);
+        }
+
+        if (motivos.length > 0) {
+          hits.push({ ap, motivos });
+        }
+      });
+
+      if (hits.length === 0) {
+        box.innerHTML = `<div style="grid-column:1/-1; padding:12px; color:var(--text-muted); text-align:center;">Nenhum resultado encontrado para "<strong>${escapeHtml(termoBruto)}</strong>".</div>`;
+        box.classList.add("visible");
+        return;
+      }
+
+      // Prioriza quem tem cadastro
+      hits.sort((a, b) => Number(b.ap.temCadastro) - Number(a.ap.temCadastro));
+
+      box.innerHTML = hits.slice(0, 18).map(({ ap, motivos }) => `
+        <button type="button" class="search-hit" onclick="abrirApartamentoPelaBusca('${ap.id}')">
+          <div class="search-hit-top">
+            <span>Torre ${escapeHtml(ap.torre)} • Apto ${escapeHtml(ap.apartamento)}</span>
+            <span style="font-size:0.75rem; color:${ap.temCadastro ? '#15803d' : '#b91c1c'};">${ap.temCadastro ? '● Cadastrado' : '○ Sem cadastro'}</span>
+          </div>
+          <div class="search-hit-sub">${escapeHtml(motivos.slice(0, 3).join(" • "))}</div>
+        </button>
+      `).join("");
+
+      box.classList.add("visible");
+    }
+
+    function abrirApartamentoPelaBusca(id) {
+      const torre = id.split("_")[0];
+      selecionarTorre(torre);
+      abrirApartamento(id, true);
+      limparBusca();
+    }
+
+    function limparBusca() {
+      document.getElementById("buscaRapida").value = "";
+      document.getElementById("btnLimparBusca").style.display = "none";
+      const box = document.getElementById("resultadosBusca");
+      box.classList.remove("visible");
+      box.innerHTML = "";
+    }
+
+    /* ==========================================================================
+     * PAINEL DE DETALHES DO APARTAMENTO + WHATSAPP
+     * ========================================================================== */
+    function abrirApartamento(id, rolarMobile = true) {
+      const dados = portariaState.apartamentos[id] || {
+        id: id,
+        torre: id.split("_")[0],
+        apartamento: id.split("_")[1],
+        quartos: "",
+        proprietario: {},
+        moradores: [],
+        veiculos: [],
+        pets: [],
+        temCadastro: false
+      };
+
+      portariaState.aptoSelecionadoId = id;
+      desenharMapaTorre(portariaState.torreAtual);
+
+      document.getElementById("estadoVazio").style.display = "none";
+      document.getElementById("conteudoApto").style.display = "block";
+      document.getElementById("tituloApto").textContent = `Torre ${dados.torre} • Apto ${dados.apartamento}`;
+      document.getElementById("subtituloApto").textContent = dados.temCadastro
+        ? `${dados.moradores.length} morador(es) • ${dados.veiculos.length} veículo(s) • ${dados.pets.length} pet(s)`
+        : "Sem cadastro de moradores na planilha";
+
+      // 1. Lista de moradores
+      const listaM = document.getElementById("listaMoradores");
+      const blocoMsg = document.getElementById("blocoMensagem");
+
+      if (!dados.moradores || dados.moradores.length === 0) {
+        listaM.innerHTML = `
+          <div style="padding:16px; border-radius:10px; background:#fef2f2; border:1px solid #fecaca; color:#991b1b; font-size:0.92rem;">
+            Este apartamento ainda não tem moradores cadastrados.
+            ${dados.proprietario && dados.proprietario.telefone ? "Veja abaixo o contato do proprietário." : ""}
+          </div>
+        `;
+        blocoMsg.style.display = "none";
+      } else {
+        blocoMsg.style.display = "block";
+        // Seleciona automaticamente o primeiro morador que tenha telefone
+        let idxInicial = dados.moradores.findIndex(m => String(m.telefone || "").replace(/\D/g, "").length >= 8);
+        if (idxInicial === -1) idxInicial = 0;
+        portariaState.moradorIndex = idxInicial;
+
+        renderizarListaMoradores(dados.moradores);
+        aplicarTextoAssunto();
+      }
+
+      // 2. Veículos
+      const carrosEl = document.getElementById("listaCarros");
+      if (!dados.veiculos || dados.veiculos.length === 0) {
+        carrosEl.innerHTML = `<div style="color:var(--text-muted); font-size:0.86rem;">Nenhum veículo cadastrado.</div>`;
+      } else {
+        carrosEl.innerHTML = dados.veiculos.map(v => `
+          <div class="veiculo-row">
+            <span class="placa-badge">${escapeHtml(v.placa || "---")}</span>
+            <span>${escapeHtml([v.modelo, v.cor].filter(Boolean).join(" • "))}</span>
+          </div>
+        `).join("");
+      }
+
+      // 3. Pets
+      const petsEl = document.getElementById("listaPets");
+      if (!dados.pets || dados.pets.length === 0) {
+        petsEl.innerHTML = `<div style="color:var(--text-muted); font-size:0.86rem;">Nenhum pet cadastrado.</div>`;
+      } else {
+        petsEl.innerHTML = dados.pets.map(p => {
+          const fotoOk = p.foto && /^https?:\/\//i.test(p.foto);
+          return `
+            <div class="pet-row">
+              <strong>${escapeHtml(p.nome || "Sem nome")}</strong>
+              <span style="color:var(--text-muted);"> — ${escapeHtml([p.tipo, p.raca].filter(Boolean).join(" • "))}</span>
+              ${fotoOk ? ` <a href="${escapeAttr(p.foto)}" target="_blank" rel="noopener" style="color:var(--primary); font-weight:700; margin-left:6px;">📷 Ver foto</a>` : ""}
+            </div>
+          `;
+        }).join("");
+      }
+
+      // 4. Proprietário
+      const ownerBox = document.getElementById("boxProprietario");
+      const prop = dados.proprietario || {};
+      if (prop.nome || prop.telefone || prop.email) {
+        const waProp = montarLinkWhatsApp(prop.telefone);
+        ownerBox.style.display = "block";
+        ownerBox.innerHTML = `
+          <strong>🔑 Proprietário cadastrado:</strong> ${escapeHtml(prop.nome || "-")}
+          ${prop.telefone ? `<br><strong>Telefone:</strong> ${waProp ? `<a href="${waProp}" target="_blank" rel="noopener">💬 ${escapeHtml(prop.telefone)}</a>` : escapeHtml(prop.telefone)}` : ""}
+          ${prop.email ? `<br><strong>E-mail:</strong> ${escapeHtml(prop.email)}` : ""}
+        `;
+      } else {
+        ownerBox.style.display = "none";
+      }
+
+      if (rolarMobile && window.innerWidth <= 980) {
+        document.getElementById("painelDetalhes").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function fecharApto() {
+      portariaState.aptoSelecionadoId = "";
+      desenharMapaTorre(portariaState.torreAtual);
+      document.getElementById("conteudoApto").style.display = "none";
+      document.getElementById("estadoVazio").style.display = "block";
+    }
+
+    function renderizarListaMoradores(moradores) {
+      const listaM = document.getElementById("listaMoradores");
+      listaM.innerHTML = moradores.map((m, idx) => {
+        const temTel = String(m.telefone || "").replace(/\D/g, "").length >= 8;
+        const selected = idx === portariaState.moradorIndex;
+        return `
+          <button type="button" class="morador-option ${selected ? "selected" : ""}" onclick="selecionarMorador(${idx})">
+            <div>
+              <div class="morador-name">${selected ? "✅ " : ""}${escapeHtml(m.nome || "Morador " + (idx + 1))}</div>
+            </div>
+            <div class="morador-phone ${temTel ? "" : "sem-tel"}">
+              ${temTel ? "📱 " + escapeHtml(formatarTelefoneExibicao(m.telefone)) : "Sem WhatsApp"}
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selecionarMorador(idx) {
+      const ap = portariaState.apartamentos[portariaState.aptoSelecionadoId];
+      if (!ap) return;
+      portariaState.moradorIndex = idx;
+      renderizarListaMoradores(ap.moradores);
+      aplicarTextoAssunto();
+    }
+
+    function selecionarAssunto(tipo) {
+      portariaState.assuntoAtual = tipo;
+      document.querySelectorAll(".assunto-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tipo === tipo);
+      });
+      aplicarTextoAssunto();
+    }
+
+    function restaurarMensagemPadrao() {
+      aplicarTextoAssunto();
+      mostrarToast("Texto padrão restaurado.");
+    }
+
+    function aplicarTextoAssunto() {
+      const ap = portariaState.apartamentos[portariaState.aptoSelecionadoId];
+      if (!ap || !ap.moradores[portariaState.moradorIndex]) return;
+
+      const morador = ap.moradores[portariaState.moradorIndex];
+      const nomeCurto = primeiroEUltimoNome(morador.nome || "morador");
+      const modelo = portariaState.mensagensPadrao[portariaState.assuntoAtual] || "Oi, NOME! ";
+      const textoFinal = modelo.replace(/NOME/g, nomeCurto);
+
+      document.getElementById("textoMensagem").value = textoFinal;
+      atualizarBotaoWhatsApp();
+    }
+
+    function atualizarBotaoWhatsApp() {
+      const ap = portariaState.apartamentos[portariaState.aptoSelecionadoId];
+      const btn = document.getElementById("btnEnviarZap");
+      if (!ap || !ap.moradores[portariaState.moradorIndex]) return;
+
+      const morador = ap.moradores[portariaState.moradorIndex];
+      const texto = document.getElementById("textoMensagem").value.trim();
+      const link = montarLinkWhatsApp(morador.telefone, texto);
+
+      if (!link) {
+        btn.href = "#";
+        btn.classList.add("disabled");
+        btn.textContent = "⚠️ Morador sem WhatsApp cadastrado";
+      } else {
+        btn.href = link;
+        btn.classList.remove("disabled");
+        btn.textContent = "💬 ENVIAR NO WHATSAPP";
+      }
+    }
+
+    async function copiarMensagem() {
+      const texto = document.getElementById("textoMensagem").value;
+      if (!texto) return;
+      try {
+        await navigator.clipboard.writeText(texto);
+        mostrarToast("Mensagem copiada! Pode colar no WhatsApp.");
+      } catch {
+        const ta = document.getElementById("textoMensagem");
+        ta.select();
+        document.execCommand("copy");
+        mostrarToast("Mensagem copiada!");
+      }
+    }
+
+    /* ==========================================================================
+     * UTILITÁRIOS
+     * ========================================================================== */
+    function primeiroEUltimoNome(nomeCompleto) {
+      const partes = String(nomeCompleto || "").trim().split(/\s+/).filter(Boolean);
+      if (partes.length <= 2) return partes.join(" ");
+      return `${partes[0]} ${partes[partes.length - 1]}`;
+    }
+
+    function normalizarBusca(str) {
+      return String(str || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+    }
+
+    function formatarTelefoneExibicao(tel) {
+      const d = String(tel || "").replace(/\D/g, "");
+      const local = (d.length >= 12 && d.startsWith("55")) ? d.slice(2) : d;
+      if (local.length === 11) return `(${local.slice(0, 2)}) ${local.slice(2, 7)}-${local.slice(7)}`;
+      if (local.length === 10) return `(${local.slice(0, 2)}) ${local.slice(2, 6)}-${local.slice(6)}`;
+      return String(tel || "");
+    }
+
+    function montarLinkWhatsApp(tel, mensagem = "") {
+      // Se houver mais de um número separado por vírgula/barra, usa o primeiro
+      const primeiroTel = String(tel || "").split(/[,;/]/)[0];
+      let d = primeiroTel.replace(/\D/g, "");
+      if (d.length < 8) return "";
+      // Remove 0 inicial (ex: 048...)
+      if (d.startsWith("0") && d.length >= 11) d = d.slice(1);
+      if (d.length === 10 || d.length === 11) d = "55" + d;
+      const base = `https://wa.me/${d}`;
+      return mensagem ? `${base}?text=${encodeURIComponent(mensagem)}` : base;
+    }
+
+    function extrairMensagem(msgStr) {
+      try { return JSON.parse(msgStr); } catch { return msgStr; }
+    }
+
+    function escapeHtml(str) {
+      return String(str === null || str === undefined ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function escapeAttr(str) { return escapeHtml(str); }
+
+    function setLoading(ativo, texto = "Carregando...") {
+      document.getElementById("loadingText").textContent = texto;
+      document.getElementById("loadingOverlay").classList.toggle("open", ativo);
+    }
+
+    let toastTimer = null;
+    function mostrarToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("visible"), 3200);
+    }
+  </script>
+</body>
+</html>
