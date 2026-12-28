@@ -1,2445 +1,2753 @@
-<html> 
-  <head>
-    <meta charset="UTF-8">
-    <title>Residencial Torres de San Telmo</title>
-    <link rel="icon" type="image/png" href="https://i.ibb.co/RTWJ5zvH/icone.png">
-    <style>
-      * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-        font-family: Arial, sans-serif;
-        background: url('https://i.ibb.co/pr0NC0k3/Fundo-TST.jpg') 
-                    no-repeat center -250px / cover;
-        background-attachment: fixed;
-        color: #333;
-        }
-		header {
-		  position: relative;
-		  min-height: 100px; /* Alterado para se ajustar ao conteúdo */
-		  display: flex;
-		  justify-content: center;
-		  align-items: center;
-		  /*background: url('https://objectstorage.sa-saopaulo-1.oraclecloud.com/n/grq6lwb4htd1/b/tecimob-production/o/media/8d374509-ba34-4082-b80c-2201bc5ede5b/properties/04c123ee-65f8-43d9-91ac-bdf2fb25337d/images/1533db39-e224-4195-a4ae-3b809c676e551760993886aa1j.jpg') no-repeat center calc(100% - 60%) / cover;*/
-		}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Residencial Torres de San Telmo</title>
+  <meta name="description" content="Portal oficial do Condomínio Residencial Torres de San Telmo — Criciúma, SC. Documentos, dúvidas do regimento com IA, demandas, oportunidades, serviços e cadastro de moradores.">
+  <link rel="icon" type="image/png" href="https://i.ibb.co/RTWJ5zvH/icone.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
 
-
-		
-		nav {
-			/* position: absolute; */
-			/* bottom: 20px; */
-			/* left: 50%; */
-			/* transform: translateX(-50%); */
-			background: rgba(255, 255, 255, 0.8);
-			border-radius: 8px;
-			margin: 20px; /* Margem ajustada */
-			vertical-align: bottom;
-		}
-     
-      nav ul { list-style: none; display: flex; align-items: center; flex-wrap: wrap; justify-content: center;}
-      nav li { margin: 0 15px; }
-      nav a {
-        background: hsla(197, 84%, 32%, 0.15);
-        display: block;
-        padding: 10px 10px;
-        text-decoration: none;
-        color: #333;
-        font-weight: bold;
-		text-align: center;
-		height: 100%;
-        margin: 1px;
-        border-radius: 11px; 
-        width: 213px;
-/*         height: 50px;
-        align-items: center; */
-      }
-      nav a:hover, nav a.active { background: hsl(197, 84%, 32%); color: #fff; }
-      main { padding: 40px; background: rgba(255,255,255,0.9); min-height: calc(87vh - 100px); }
-      section { display: none; }
-      section.active { display: block; }
-      footer {
-        background: #222;
-        color: #ddd;
-        padding: 10px;
-        text-align: center;
-        font-size: 14px;
-      }
-      footer a { color: #4da6ff; text-decoration: none; }
-      .fotos img { max-width: 200px; margin: 10px; border-radius: 4px; }
-      form input, form textarea { /*width: 100%;*/ padding: 8px; margin: 8px 0; border: 1px solid #ccc; border-radius: 4px; }
-      form input::placeholder { color:hsla(197, 84%, 32%, 0.15);text-align:center; font-weight:bold;}
-      button { padding: 8px 10px; border: none; background: #0077cc; color: #fff; border-radius: 4px; cursor: pointer; }
-	  
-
-        
-        #apresentacao {
-        width: 95%;
-        margin: 20px auto;
-        padding: 25px 30px;
-        background: #f9f9f9;
-        border-radius: 20px;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
-        font-family: "Segoe UI", Arial, sans-serif;
-        font-size: 1.1rem;
-        line-height: 1.7;
-        color: #333;
-        text-align: justify;
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        #apresentacao:hover {
-        transform: scale(1.02);
-        box-shadow: 0 8px 25px rgba(0,0,0,0.25);
-        }
-        #apresentacao::first-line {
-        font-weight: bold;
-        font-size: 1.2rem;
-        color: #1a73e8;
-        }
-
-	  /* --- Estilos do Visualizador de Imagens (Lightbox) --- */
-      .lightbox {
-        display: none;
-        position: fixed;
-        z-index: 1000;
-        left: 0;
-        top: 0;
-        width: 100%;
-        height: 100%;
-        background-color: rgba(0, 0, 0, 0.85);
-        justify-content: center;
-        align-items: center;
-		flex-direction: column;
-      }
-      .lightbox-content {
-        max-width: 90%;
-        max-height: 80%;
-		border-radius: 8px;
-      }
-	  .lightbox-close, .lightbox-prev, .lightbox-next {
-		cursor: pointer;
-		position: absolute;
-		color: white;
-		font-size: 35px;
-		font-weight: bold;
-		user-select: none;
-	  }
-      .lightbox-close {
-        top: 20px;
-        right: 35px;
-      }
-	  .lightbox-prev, .lightbox-next {
-		top: 50%;
-		transform: translateY(-50%);
-		padding: 16px;
-	  }
-	  .lightbox-prev {
-		left: 10px;
-	  }
-	  .lightbox-next {
-		right: 10px;
-	  }
-	  .fotos img { cursor: pointer; transition: transform 0.2s; }
-	  .fotos img:hover { transform: scale(1.05); }
-	  /* --- Fim dos Estilos do Lightbox --- */
-
-	  /*MENU RECOLHIVEL*/
-		.dropdown {
-		  position: relative;
-		}
-
-		.dropdown-content {
-		  line-height: 1.0;
-		  display: none;
-		  position: absolute;
-		  background-color: white;
-		  min-width: 160px;
-		  border: 1px solid #ccc;
-		  z-index: 1;
-		  top: 100%;
-		  left: 0;
-		}
-
-		.dropdown-content li {
-		  display: block;
-		}
-
-		.dropdown-content a {
-		  display: block;
-		  
-		}
-
-		.dropdown:hover .dropdown-content {
-		  display: block;
-		}
-		.morador,.vehicle,.pet, .ap {align-items: center;text-align: center; gap: 10px;background:hsla(197, 84%, 32%, 0.15);margin:10px; border-radius: 8px;padding:5px;}
-		 .morador h3,.vehicle h3,.pet h3 {display:inline-block;}
-		 
-		 
-		
-			
-		.pdf-link{ padding: 4px 10px; border: none; background: #0077cc; color: #fff; border-radius: 4px; cursor: pointer;margin: 2px;}	
-			
-
-
-      /* --- Estilo das tabelas --- */
-        .table-container{max-width:900px;margin:auto;background:white;border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,.1);overflow:hidden}
-            h1{text-align:center;padding:20px;margin:0;background:#2563eb;color:white}
-            table{width:100%;overflow:hidden}
-            th,td{padding:14px 16px;text-align:left;border-spacing:0;text-align:center;}
-            th{background:hsl(197, 84%, 32%);color:white;border-radius: 4px;text-align:center;}
-            tr:nth-child(odd){background:hsla(197, 84%, 32%, 0.15)}
-            tr:nth-child(even){background:#f1f5f9}
-            tr:hover{background:#dbeafe}
-            .badge{padding:4px 10px;border-radius:999px;font-size:12px;font-weight:bold}
-            .ok{background:#dcfce7;color:#166534}
-            .pending{background:#fef9c3;color:#854d0e}
-            .fail{background:#fee2e2;color:#7f1d1d}
-      /* table {width:100%;border-collapse:collapse;background:#e6e6e6}
-       th, td{border:1px solid #aaa;padding:8px}
-       th{background:#001574;color:#fff;}
-       tr:nth-child(even){background:hwb(54 8% 0% / 0.151)}
-       tr:nth-child(odd){background:oklch(85.142% 0.0001 271.152 / 0.329)} */
-      /* --- Fim dos Estilo das tabetas --- */
-      
-
-        /* --- Estilos da Seção de Notícias --- */
-      .news {
-        background-color: #f9f9f9;
-        border-left: 4px solid #0077cc; /* Uma barra colorida à esquerda */
-        border-radius: 4px;
-        padding: 15px 20px;
-        margin-bottom: 15px; /* Espaço entre as notícias */
-        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-      }
-
-      .news h3 {
-        margin-top: 0;
-        margin-bottom: 5px;
-        font-size: 1.1em;
-        color: #333;
-      }
-
-      .news p {
-        margin-bottom: 0;
-        color: #555;
-      }
-      /* --- Fim dos Estilos de Notícias --- */
-
-
-
-
-      /*Notificação de respostas não salvas*/
-      .rnsalvas::before {
-        font-size: 11px;
-          font-weight: bold;
-          color: red;
-          line-height:135%;
-          content: "RESPOSTAS NÃO SALVAS";
-          text-shadow: 2px 2px 4px #000000;
-          /*background-color: #FFDDDD;*/
-          animation-name: blinking;
-          animation-duration: 0.5s;
-          animation-iteration-count: infinite;
-          animation-direction: alternate;
-      } 
-      @keyframes blinking {
-        0% {opacity: 0.2;}
-        100% {opacity: 1;}
-      }
-      .original {}
-      /*Até aqui*/
-
-
-      
-
-      /*<!-- >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-      >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>  Alertas e confirmação  <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-      <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< -->*/
-
-
-        #alerta {
-          display: none;
-          position: fixed;
-          top: 0;
-          left: 0;
-          width: 100%;
-          height: 100%;
-          background-color: rgba(255, 255, 255, 0.5);
-          /* rgb(222 221 226 / 89%); */
-          z-index: 100;
-        }
-        
-        #alerta .conteudoNotif {
-          position: absolute;
-          top: 50%;
-          left: 50%;
-          transform: translate(-50%, -50%);
-          color: black;
-          background-color: white;
-          padding: 20px;
-          border-radius: 10px;
-          text-align: center; 
-          box-shadow: 10px 10px 0px 0px rgba(0,0,0,0.3);    
-          cursor: move;
-          max-width: 290px;
-        } 
-        
-        #alerta .titulo {
-          font-size: 18px;
-          font-weight: bold;
-          margin-bottom: 10px;
-        }
-        
-        #alerta .mensagem {
-          margin-bottom: 20px;
-        }
-        
-        #alerta .botoes {
-          display: flex;
-          justify-content: space-between;
-        }
-        
-        #alerta .botao {
-          padding: 10px 20px;
-          border: 1px solid #ccc;
-          border-radius: 5px;
-          cursor: pointer;
-        }
-        
-        #alerta .botao:hover {
-          background-color: #ccc;
-        }
-
-
-
-      /*<!-- >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-      >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>  Pergunte a I.A.  <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-      <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< -->*/
-
-
-    .chat-container {
-        margin-top: 20px;
-        border: 1px solid #0077cc;
-        border-radius: 12px;
-        background: #fff;
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-        font-family: sans-serif;
-    }
-    .chat-header {
-        background: #0077cc;
-        color: white;
-        padding: 12px;
-        font-weight: bold;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-    }
-    #chat-messages {
-        height: 250px;
-        overflow-y: auto;
-        padding: 15px;
-        background: #f8f9fa;
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-    }
-    .msg-wrapper {
-        display: flex;
-        gap: 8px;
-        align-items: flex-start;
-    }
-    .msg { 
-        padding: 8px 12px; 
-        border-radius: 15px; 
-        max-width: 80%; 
-        font-size: 14px; 
-        line-height: 1.4; 
-    }
-    .msg-user { 
-        background: #0077cc; 
-        color: white; 
-        align-self: flex-end; 
-        border-bottom-right-radius: 2px; 
-    }
-    .msg-ai { 
-        background: #e1eef7; 
-        color: #333; 
-        align-self: flex-start; 
-        border-bottom-left-radius: 2px; 
-        border: 1px solid #b3d4fc; 
-    }
-    .ai-icon {
-        width: 25px;
-        height: 25px;
-        flex-shrink: 0;
-        margin-top: 2px;
-    }
-    .chat-input-area { 
-        display: flex; 
-        padding: 10px; 
-        border-top: 1px solid #eee; 
-        gap: 8px; 
-        background: #fff; 
-    }
-    #chat-input { 
-        flex: 1; 
-        padding: 10px; 
-        border: 1px solid #ccc; 
-        border-radius: 20px; 
-        outline: none; 
+  <style>
+    :root {
+      --primary: #0d6e96;       /* Azul petróleo oficial do condomínio */
+      --primary-dark: #084b68;
+      --primary-light: #e6f4f9;
+      --accent: #d9b44a;        /* Tom areia/dourado da fachada */
+      --accent-soft: #faf5e1;
+      --whatsapp: #25d366;
+      --whatsapp-dark: #1da851;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --warn: #a16207;
+      --warn-soft: #fef9c3;
+      --bg: #f3f6f9;
+      --surface: #ffffff;
+      --border: #dde5ed;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow: 0 4px 20px rgba(15, 45, 65, 0.08);
+      --shadow-lg: 0 12px 36px rgba(15, 45, 65, 0.14);
+      --transition: 0.2s ease;
     }
 
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
+    html { scroll-behavior: smooth; }
 
-   
-      /*<!-- >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-      >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>  Dúvidas frequentes  <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-      <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< -->*/
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
 
+    /* ================= HERO / HEADER ================= */
+    .hero {
+      position: relative;
+      background:
+        linear-gradient(135deg, rgba(8, 75, 104, 0.88) 0%, rgba(13, 110, 150, 0.78) 60%, rgba(8, 75, 104, 0.90) 100%),
+        url('https://i.ibb.co/pr0NC0k3/Fundo-TST.jpg') center 35% / cover no-repeat;
+      color: #fff;
+      padding: 18px 20px 26px;
+    }
 
-      /* Estilos FAQ */
-        .faq-search-box {
-            width: 100%;
-            padding: 12px;
-            margin: 20px 0;
-            border: 2px solid #0077cc;
-            border-radius: 8px;
-            outline: none;
-        }
-        .faq-item {
-            border: 1px solid #ddd;
-            margin-bottom: 8px;
-            border-radius: 8px;
-            overflow: hidden;
-        }
-        .faq-question {
-            width: 100%;
-            text-align: left;
-            padding: 15px;
-            background: #f1f5f9;
-            border: none;
-            cursor: pointer;
-            font-weight: bold;
-            color: #0077cc;
-            display: flex;
-            justify-content: space-between;
-        }
-        .faq-answer {
-            max-height: 0;
-            overflow: hidden;
-            transition: all 0.3s ease-out;
-            background: #fff;
-            padding: 0 15px;
-            font-size: 14px;
-            color: #444;
-        }
-        .faq-item.active .faq-answer {
-            max-height: 500px;
-            padding: 15px;
-            border-top: 1px solid #eee;
-            white-space: pre-line;
-        }
-        .faq-item.active .faq-question { background: #0077cc; color: white; }
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
 
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
 
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: #fff;
+    }
 
+    .brand img {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 4px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      object-fit: contain;
+    }
 
+    .brand-text h1 {
+      font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
 
+    .brand-text span {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.85);
+      display: block;
+      margin-top: 2px;
+    }
 
-   
-      /*<!-- >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-      >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>  Oportunidades <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-      <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< -->*/
-
-
-
-    #vendeAluga {
-      background: hsla(197, 84%, 32%, 0.15);
-      /* padding: 20px; */
-      border-radius: 8px;
-      margin: 20px auto;
-      display: inline-flex;
-      flex-direction: row;
+    .auth-bar {
+      display: flex;
+      align-items: center;
       gap: 10px;
       flex-wrap: wrap;
-      /* align-content: space-around; */
-      /* justify-content: space-around; */
+    }
+
+    .user-pill {
+      display: none;
       align-items: center;
-      width: 900px;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(8px);
+      padding: 6px 8px 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
     }
 
-    #vendeAluga label { 
-        font-weight: bold; 
-        font-size: 14px; 
-        width: 100px;
-        text-align: center;
+    .user-pill.visible { display: inline-flex; }
+
+    .user-email {
+      max-width: 210px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 500;
     }
 
-    /* Define um tamanho padrão para todos os inputs */
-    #vendeAluga input, #vendeAluga select, #vendeAluga textarea {
-        border: 1px solid #ccc;
-        border-radius: 4px;
-        padding: 8px;
-        width: 250px; /* Tamanho padrão para os campos curtos */
-        box-sizing: border-box;
-         width: 20%
+    .btn-portaria-top {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent);
+      color: #1e293b;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: var(--transition);
     }
-    #vendeAluga textarea {
-        width: 600px;
+
+    .btn-portaria-top.visible { display: inline-flex; }
+    .btn-portaria-top:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+    .btn-sair {
+      background: #ef4444;
+      color: #fff;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
     }
 
-    /* Faz com que os campos com esta classe ocupem 100% da largura do form */
-    #tabelaVenda {
-        font-size: 14px;
-        padding: 7px 4px;
+    .btn-sair:hover { background: #dc2626; }
+
+    /* ================= NAVEGAÇÃO ================= */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
     }
-    #tabelaVenda th,td{padding: 7px 4px;}
 
+    .nav-scroll {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
 
+    .nav-scroll::-webkit-scrollbar { display: none; }
 
+    .nav-link {
+      flex: 0 0 auto;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      transition: var(--transition);
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
 
+    .nav-link:hover {
+      background: #d2ebf4;
+      transform: translateY(-1px);
+    }
 
+    .nav-link.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(13, 110, 150, 0.28);
+    }
 
+    /* ================= CONTAINER PRINCIPAL ================= */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1180px;
+      margin: 24px auto 40px;
+      padding: 0 16px;
+    }
 
+    section.tab-section {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
 
+    section.tab-section.active { display: block; }
 
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
 
-   
-      /*<!-- >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-        >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>  Carrossel de fotos <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-      <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< -->*/
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
 
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 18px;
+    }
 
+    /* ================= BOTÕES & INPUTS ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: none;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: var(--transition);
+    }
 
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
 
-            /* Container das fotos - Transforma em carrossel lateral */
-        .fotos {
-          display: flex;
-          overflow-x: auto; /* Habilita rolagem lateral */
-          gap: 15px;
-          padding: 15px 5px;
-          scroll-snap-type: x mandatory; /* Efeito de "trava" ao rolar */
-          -webkit-overflow-scrolling: touch;
-        }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary-dark);
+      border: 1.5px solid var(--primary);
+    }
+    .btn-outline:hover { background: var(--primary-light); }
 
-        /* Estilo das imagens dentro do carrossel */
-        .fotos img {
-          flex: 0 0 auto; /* Impede que a imagem esmague */
-          height: 250px;  /* Altura fixa para alinhar todas */
-          width: auto;    /* Largura proporcional ao arquivo original */
-          max-width: 85vw; /* Não deixa a imagem ser maior que a tela */
-          border-radius: 12px;
-          cursor: pointer;
-          transition: transform 0.2s;
-          scroll-snap-align: center; /* Centraliza a imagem no foco da rolagem */
-          object-fit: cover; /* Garante preenchimento elegante */
-          box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        }
+    .btn-whatsapp { background: var(--whatsapp); color: #fff; }
+    .btn-whatsapp:hover { background: var(--whatsapp-dark); }
 
-        /* Estilização da barra de rolagem (opcional, para ficar discreta) */
-        .fotos::-webkit-scrollbar { height: 6px; }
-        .fotos::-webkit-scrollbar-thumb { background: #0077cc; border-radius: 10px; }
-        .fotos::-webkit-scrollbar-track { background: #f1f1f1; }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); }
+    .btn-danger:hover { background: #fecaca; }
 
+    .btn-sm { padding: 6px 12px; font-size: 0.82rem; }
 
-        /* Container para posicionar as setas em relação à galeria */
-        .carousel-wrapper {
-          position: relative;
-          display: flex;
-          align-items: center;
-        }
+    .input, select.input, textarea.input {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--text);
+      background: #fff;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
 
-        /* Estilo geral das setas */
-        .scroll-btn {
-          position: absolute;
-          z-index: 5;
-          background: rgba(0, 119, 204, 0.7);
-          color: white;
-          border: none;
-          border-radius: 50%;
-          width: 40px;
-          height: 40px;
-          cursor: pointer;
-          font-size: 20px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          transition: background 0.3s;
-        }
+    .input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(13, 110, 150, 0.14);
+    }
 
-        .scroll-btn:hover { background: #005fa3; }
+    .input[readonly], .input:disabled {
+      background: #f1f5f9;
+      color: var(--text-muted);
+      cursor: not-allowed;
+    }
 
-        /* Posicionamento individual */
-        .btn-left { left: 5px; }
-        .btn-right { right: 5px; }
+    .field-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
 
-        /* Esconde as setas em telas muito pequenas se desejar */
-        @media (max-width: 600px) { .scroll-btn { display: none; } }
-    </style>
-  </head>
-  <body>
-  <div id="alerta"> </div>                  <!-- notificações, document.getElementById('alerta').style.display = 'none' -->
+    .req { color: var(--danger); margin-left: 2px; }
 
-    <header>
+    /* ================= QUEM SOMOS & GALERIA ================= */
+    .apresentacao-box {
+      font-size: 1.03rem;
+      line-height: 1.8;
+      color: var(--text);
+      white-space: pre-line;
+      border-left: 4px solid var(--primary);
+      padding-left: 18px;
+      background: linear-gradient(90deg, var(--primary-light) 0%, rgba(255,255,255,0) 100%);
+      padding: 18px 20px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
 
-    <div style="position:absolute; top:1px; right:1px; z-index:9999; gap:16px;font-size:14px;">
-        <span id="logado" style=" display:none;">
-          <span id="verEMail">Email Logado </span>&emsp;&nbsp;
-          <!-- <div id="torre_AP" style="">torre_AP</div> -->
-          <button type="button" id="deixarSessao" onclick="sair()" style="background-color:#ff4d4d; color:white; border:none; border-radius:2px; cursor:pointer; font-weight:bold; transition:background-color 0.3s; padding: 1px;" onmouseover="this.style.backgroundColor='#e60000'" onmouseout="this.style.backgroundColor='#ff4d4d'">SAIR</button>
-        </span>
+    .carousel-wrapper {
+      position: relative;
+      margin-top: 14px;
+    }
 
-        <!-- Botão de login -->
-        <script src="https://accounts.google.com/gsi/client" ></script>
-        <span style="display:none;" id="botaoLogin" class="g_id_signin"
-                  data-type="standard"
-                  data-size="small"
-                  data-theme="outline"
-                  data-text="signin"
-                  data-shape="rectangular"
-                  data-logo_alignment="center">
-        </span>
+    .fotos-track {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 8px 4px 14px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .fotos-track::-webkit-scrollbar { height: 7px; }
+    .fotos-track::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 99px; }
+    .fotos-track::-webkit-scrollbar-track { background: #e2e8f0; border-radius: 99px; }
+
+    .fotos-track img {
+      flex: 0 0 auto;
+      height: 240px;
+      width: auto;
+      max-width: 82vw;
+      object-fit: cover;
+      border-radius: 12px;
+      cursor: pointer;
+      scroll-snap-align: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .fotos-track img:hover {
+      transform: scale(1.03);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+    }
+
+    .scroll-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 5;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(8, 75, 104, 0.82);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      transition: var(--transition);
+    }
+
+    .scroll-btn:hover { background: var(--primary-dark); transform: translateY(-50%) scale(1.07); }
+    .btn-left { left: 8px; }
+    .btn-right { right: 8px; }
+
+    /* ================= LIGHTBOX ================= */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(10, 18, 28, 0.92);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox-img {
+      max-width: 92vw;
+      max-height: 82vh;
+      border-radius: 10px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-counter {
+      color: rgba(255, 255, 255, 0.8);
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    .lightbox-btn {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      font-size: 24px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .lightbox-btn:hover { background: rgba(255, 255, 255, 0.28); }
+    .lightbox-close { top: 18px; right: 20px; }
+    .lightbox-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+    .lightbox-next { right: 16px; top: 50%; transform: translateY(-50%); }
+
+    /* ================= DOCUMENTOS ================= */
+    .docs-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .doc-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 0.88rem;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .doc-chip:hover { background: #d2ebf4; }
+    .doc-chip.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .atas-dropdown {
+      position: relative;
+    }
+
+    .atas-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      z-index: 30;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lg);
+      min-width: 280px;
+      max-width: 90vw;
+      max-height: 320px;
+      overflow-y: auto;
+      padding: 6px;
+    }
+
+    .atas-dropdown.open .atas-menu { display: block; }
+
+    .ata-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      border: none;
+      background: transparent;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .ata-item:hover, .ata-item.active {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    .pdf-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-bottom: none;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+    }
+
+    .pdf-frame {
+      width: 100%;
+      height: 75vh;
+      min-height: 420px;
+      border: 1px solid var(--border);
+      border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+      background: #f8fafc;
+      display: block;
+    }
+
+    .pdf-placeholder {
+      border: 2px dashed var(--border);
+      border-radius: var(--radius-sm);
+      padding: 48px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      background: #f8fafc;
+    }
+
+    /* ================= TELM.I.A. & FAQ ================= */
+    .chat-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .chat-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .chat-header img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #fff;
+      padding: 3px;
+      object-fit: contain;
+    }
+
+    .quick-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .quick-chip {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--primary-dark);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .quick-chip:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    #chat-messages {
+      height: 310px;
+      overflow-y: auto;
+      padding: 16px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .msg-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .msg-row.user { justify-content: flex-end; }
+
+    .msg-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 2px;
+      flex-shrink: 0;
+      object-fit: contain;
+    }
+
+    .msg-bubble {
+      max-width: 82%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .msg-bubble.ai {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-top-left-radius: 4px;
+    }
+
+    .msg-bubble.user {
+      background: var(--primary);
+      color: #fff;
+      border-top-right-radius: 4px;
+    }
+
+    .msg-bubble.error {
+      background: var(--danger-soft);
+      border-color: #fca5a5;
+      color: var(--danger);
+    }
+
+    .chat-input-bar {
+      display: flex;
+      gap: 10px;
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .faq-btn {
+      width: 100%;
+      text-align: left;
+      padding: 15px 18px;
+      background: #f8fafc;
+      border: none;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .faq-btn:hover { background: var(--primary-light); }
+
+    .faq-item.active .faq-btn {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .faq-icon {
+      font-size: 1.2rem;
+      font-weight: 400;
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+
+    .faq-item.active .faq-icon { transform: rotate(45deg); }
+
+    .faq-body {
+      display: none;
+      padding: 16px 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.93rem;
+      color: var(--text);
+      white-space: pre-line;
+      line-height: 1.65;
+    }
+
+    .faq-body a { color: var(--primary); font-weight: 600; }
+    .faq-item.active .faq-body { display: block; }
+
+    /* ================= TABELAS RESPONSIVAS ================= */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #fff;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.9rem;
+    }
+
+    table.data-table th {
+      background: var(--primary);
+      color: #fff;
+      text-align: left;
+      padding: 12px 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    table.data-table td {
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+    table.data-table tbody tr:hover { background: var(--primary-light); }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-ok { background: var(--success-soft); color: var(--success); }
+    .badge-warn { background: var(--warn-soft); color: var(--warn); }
+    .badge-fail { background: var(--danger-soft); color: var(--danger); }
+    .badge-info { background: var(--primary-light); color: var(--primary-dark); }
+
+    /* ================= GRIDS DE CARDS (OPORTUNIDADES / GRUPOS / SERVIÇOS / NOTÍCIAS) ================= */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .item-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .item-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .oport-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .oport-price {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .oport-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.8rem;
+    }
+
+    .spec-tag {
+      background: #f1f5f9;
+      color: var(--text);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    .oport-actions {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .filter-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .news-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+
+    .news-date {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .news-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 4px 0 8px;
+    }
+
+    .news-body {
+      color: #475569;
+      white-space: pre-line;
+      font-size: 0.94rem;
+    }
+
+    .notice-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.88rem;
+      color: #5c4813;
+      margin-top: 16px;
+    }
+
+    .login-callout {
+      background: #f8fafc;
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    /* ================= FORMULÁRIOS RESPONSIVOS ================= */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .form-grid-full { grid-column: 1 / -1; }
+
+    .subcard {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .subcard-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .subcard-head h4 {
+      font-size: 0.95rem;
+      color: var(--primary-dark);
+    }
+
+    .check-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      margin: 12px 0;
+      user-select: none;
+    }
+
+    .check-row input { width: 18px; height: 18px; accent-color: var(--primary); }
+
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0f172a;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .mudanca-box {
+      white-space: pre-line;
+      color: #334155;
+      font-size: 0.94rem;
+      line-height: 1.7;
+    }
+
+    .mudanca-box a { color: var(--primary); font-weight: 600; }
+
+    /* ================= FOOTER ================= */
+    footer {
+      background: #0f2533;
+      color: #cbd5e1;
+      padding: 28px 20px;
+      margin-top: auto;
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    footer h4 {
+      color: #fff;
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    footer a {
+      color: #7dd3fc;
+      text-decoration: none;
+    }
+
+    footer a:hover { text-decoration: underline; }
+
+    .footer-bottom {
+      max-width: 1180px;
+      margin: 20px auto 0;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+
+    /* ================= LOADING & TOAST / MODAL ================= */
+    .overlay-loading {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      background: rgba(15, 37, 51, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .overlay-loading.open { display: flex; }
+
+    .loading-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px 28px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      max-width: 300px;
+    }
+
+    .loading-card img {
+      width: 120px;
+      height: auto;
+      margin-bottom: 10px;
+      border-radius: 10px;
+    }
+
+    .toast-container {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 3500;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: min(380px, calc(100vw - 36px));
+    }
+
+    .toast {
+      background: #0f2533;
+      color: #fff;
+      padding: 14px 16px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-lg);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .toast.success { background: #14532d; }
+    .toast.error { background: #991b1b; }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--text-muted);
+      background: #f8fafc;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--border);
+    }
+
+    @media (max-width: 640px) {
+      .card { padding: 18px; }
+      .scroll-btn { display: none; }
+      .fotos-track img { height: 190px; }
+      .pdf-frame { height: 65vh; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HERO / CABEÇALHO ================= -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="topbar">
+        <a href="#quem-somos" class="brand" onclick="ativarAba('#quem-somos'); return false;">
+          <img src="https://i.ibb.co/RTWJ5zvH/icone.png" alt="Logo Torres de San Telmo">
+          <div class="brand-text">
+            <h1>Residencial Torres de San Telmo</h1>
+            <span>Portal do Condomínio • Criciúma, SC</span>
+          </div>
+        </a>
+
+        <div class="auth-bar">
+          <a href="./portaria/" id="linkPortariaTop" class="btn-portaria-top" title="Abrir painel restrito da portaria">
+            🔐 Portaria
+          </a>
+          <div id="userPill" class="user-pill">
+            <span id="verEMail" class="user-email"></span>
+            <button type="button" class="btn-sair" onclick="sair()">Sair</button>
+          </div>
+          <div id="googleBtnHeader" class="google-btn-slot"></div>
+        </div>
+      </div>
     </div>
+  </header>
 
+  <!-- ================= MENU DE NAVEGAÇÃO ================= -->
+  <nav class="nav-wrap" aria-label="Menu principal">
+    <div class="nav-scroll">
+      <a href="#quem-somos" class="nav-link active">Quem somos</a>
+      <a href="#docs" class="nav-link">Documentos internos</a>
+      <a href="#duvidas" class="nav-link">Dúvidas do regimento</a>
+      <a href="#ideias" class="nav-link">Sugestões e demandas</a>
+      <a href="#oportunidades" class="nav-link">Vendas e locações</a>
+      <a href="#grupos" class="nav-link">Grupos e comunidades</a>
+      <a href="#noticias" class="nav-link">Notícias</a>
+      <a href="#servicos" class="nav-link">Serviços</a>
+      <a href="#cadastro" class="nav-link">Novo morador / Cadastro</a>
+    </div>
+  </nav>
 
+  <!-- ================= CONTEÚDO PRINCIPAL ================= -->
+  <main>
 
+    <!-- 1. QUEM SOMOS -->
+    <section id="quem-somos" class="tab-section active">
+      <div class="card">
+        <h2 class="section-title">Nós somos o Residencial Torres de San Telmo</h2>
+        <div id="apresentacaoTexto" class="apresentacao-box">Carregando informações do condomínio...</div>
+      </div>
 
-      <nav>
-        <ul>
-          <li><a href="#quem-somos" class="active">Quem somos</a></li>
-          <li><a href="#docs">Documentos internos</a></li>
-          <li><a href="#duvidas">Dúvidas do regimento</a></li>
-          <li><a href="#ideias">Sugestões e demandas</a></li>
-          <li><a href="#oportunidades">Vendas e locações</a></li>
-          <li><a href="#grupos">Grupos e comunidades</a></li>
-          <li><a href="#noticias">Notícias</a></li>
-          <li><a href="#serviços">Serviços</a></li>
-          <li><a href="#cadastro">Novo morador/Cadastro</a></li>
-        </ul>
-      </nav>
-    </header>
-    <main>
-	  <section id="quem-somos" class="active">
-      <div id="inicio"></div>
-        
-        <!-- <h2>Fotos</h2>
-        <div class="fotos">
-          Alternativa a link da imagem no src: "https://lh3.googleusercontent.com/d/ID_DA_IMAGEM_DA_PASTA_DO_GOOGLE_DRIVE" 
-          <div id="galeria"></div>
-          <img class="galeria-imagem" style="height: 200px;" src="https://files.bewezy.com/thumbs/1140/752/25672d6e041bffec029c74d67df6ac9f/9r7bb1i05l0f9dz2eywyr3n5do6dis/trvAWQHuYcArjvEQrn0RZKS2Bhe0O8DO2AIZ-TQ2pC-av35qAUM8yFlUlqSPVB1zOGhsc2MmXrf-PUXp0jcY.jpeg" alt="Foto do condomínio">
-          <img class="galeria-imagem" style="height: 200px;" src="https://www.masieroimoveis.com/wp-content/uploads/2019/09/FOTO-INSER%C3%87%C3%83O-810x455.jpg" alt="Salão de festas">
-          <img class="galeria-imagem" style="height: 200px;" src="https://www.masieroimoveis.com/wp-content/uploads/2019/09/CAMPO-E-CHURRAS-SAN-TELMO.jpg" alt="Campo">
-        </div> -->
-      </section>
+      <div class="card">
+        <h2 class="section-title">Galeria de Fotos</h2>
+        <p class="section-subtitle">Clique em qualquer imagem para ampliar e navegar pela galeria.</p>
+        <div class="carousel-wrapper">
+          <button type="button" class="scroll-btn btn-left" onclick="scrollGaleria(-1)" aria-label="Foto anterior">❮</button>
+          <div id="galeria-fotos" class="fotos-track"></div>
+          <button type="button" class="scroll-btn btn-right" onclick="scrollGaleria(1)" aria-label="Próxima foto">❯</button>
+        </div>
+      </div>
+    </section>
 
-	  <section  id="docs" >	  
+    <!-- 2. DOCUMENTOS INTERNOS -->
+    <section id="docs" class="tab-section">
+      <div class="card">
+        <h2 class="section-title">Documentos Internos e Atas</h2>
+        <p class="section-subtitle">Selecione um documento abaixo para visualizar diretamente nesta tela.</p>
 
+        <div class="docs-toolbar">
+          <div id="docsPrincipais" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
 
-      <h2>Documentos</h2>
-      
-      <ul style="display:inline-block;line-height: 2.0;">
-      Click no documento:
-        <span>
-          <div id="docsx"></div>
-          <!-- <a href="https://www.ime.unicamp.br/~chico/ma091verao/m091_ex1.pdf" class="pdf-link">Regimento interno</a> | 
-          <a href="https://grupos.moodle.ufsc.br/pluginfile.php/168573/mod_resource/content/1/Ex_Conj_Nuno.pdf" class="pdf-link">Convenção</a> |  
-          <a href="https://drive.google.com/file/d/1tOa6CznBgJlIUswBoouyXncLYS6wnpQt/view?usp=sharing" class="pdf-link">Padronização de ítens</a> | -->
-        </span>
-		
-		<span class="dropdown">
-		    <b style="text-decoration: none;color:black">. . . . . . . Atas de assembleias . . . . . . ▾</b>
-		    <ul class="dropdown-content" >
-          <div id="docsy"></div>
-          <!-- <li><a href="#" class="pdf-link">12/03/2024(deliberação dos .....)</a></li>
-          <li><a href="#" class="pdf-link">22/01/2023(deliberação dos .....)</a></li>
-          <li><a href="#" class="pdf-link">10/03/2022(deliberação dos .....)</a></li>
-          <li><a href="#" class="pdf-link">12/03/2024(deliberação dos .....)</a></li>
-          <li><a href="#" class="pdf-link">22/01/2023(deliberação dos .....)</a></li>
-          <li><a href="#" class="pdf-link">10/03/2022(deliberação dos .....)</a></li>
-          <li><a href="#" class="pdf-link">12/03/2024(deliberação dos .....)</a></li>
-          <li><a href="#" class="pdf-link">22/01/2023(deliberação dos .....)</a></li>
-          <li><a href="#" class="pdf-link">10/03/2022(deliberação dos .....)</a></li>
-          <li><a href="#" class="pdf-link">12/03/2024(deliberação dos .....)</a></li>
-          <li><a href="#" class="pdf-link">22/01/2023(deliberação dos .....)</a></li>
-          <li><a href="#" class="pdf-link">10/03/2022(deliberação dos .....)</a></li> -->
-		    </ul>
-		</span>
-      </ul>
-  
-      <iframe id="pdfViewer" src="" frameborder="0" style="width: 100%; height: 80vh; border: 1px solid #ccc; "></iframe>
- 
-	
-	
-	<script>
-		function getEmbedUrl(url) {
-		  // Google Drive share link
-		  const driveMatch = url.match(/\/file\/d\/(.*?)\//);
-		  if (driveMatch) {
-			return `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
-		  }
-		  // outros PDFs diretos
-		  return url;
-		}
-
-        // Em vez de procurar ".pdf-link" uma vez só, ouvimos cliques na página toda
-        // e verificamos se o que foi clicado é um link de PDF.
-		document.addEventListener('click', function(e) {
-            const link = e.target.closest('.pdf-link'); // Verifica se clicou num link PDF
-            
-            if (link) {
-                e.preventDefault(); // Impede de abrir nova aba
-                const targetUrl = getEmbedUrl(link.href);
-                document.getElementById('pdfViewer').src = targetUrl; // Abre no iframe
-            }
-		});
-	</script>
-  </section>
-
-        <section id="duvidas">
-        <h2>Pergunte à Telm.I.A.: <img src="https://i.ibb.co/4Zv8x8x7/TELM-I-A-cone.png" alt="TELM.I.A." height="65" style="vertical-align: middle;"></h2>
-        <div id="textoRegimentoContainer" style="display:none;"></div>
-
-        <div class="chat-container">
-            <div class="chat-header">
-                <span style="font-size: 12px;">TelmIA - Assistente do Condomínio</span>
-                <small id="ai-status" style="font-size: 10px; font-weight: normal;"></small>
-            </div>
-            <div id="chat-messages">
-                <div class="msg-wrapper">
-                    <img src="https://i.ibb.co/4Zv8x8x7/TELM-I-A-cone.png" class="ai-icon" onerror="this.style.display='none'">
-                    <div class="msg msg-ai">Olá, sou a TelmIA! Como posso ajudar com as regras do regimento hoje?</div>
-                </div>
-            </div>
-            <div class="chat-input-area">
-                <input type="text" id="chat-input" placeholder="Ex: Horário de silêncio?">
-                <button id="send-btn" onclick="perguntarIA()" style="border-radius: 20px; background: #0077cc; color: white; border: none; padding: 5px 15px; cursor: pointer;">Enviar</button>
-            </div>
+          <div class="atas-dropdown" id="atasDropdown">
+            <button type="button" class="doc-chip" id="atasToggleBtn" onclick="toggleAtasMenu(event)">
+              📁 Atas de assembleias (<span id="atasCount">0</span>) ▾
+            </button>
+            <div class="atas-menu" id="atasMenu"></div>
+          </div>
         </div>
 
-        <script>
-        /**
-         * CONFIGURAÇÃO DE SEGURANÇA
-         * Opção A (Proxy): Se tiveres um backend, coloca o URL aqui.
-         * Opção B (Direto): Se usares a apiKey aqui, DEVES restringir a chave 
-         * no Google Cloud Console por "Referrer" (teudominio.com/*).
-         */
-        const proxyUrl = ""; // Deixar vazio se usar apiKey direto
-        // const apiKey = "";    // Inserir sua nova chave aqui
+        <div id="pdfPlaceholder" class="pdf-placeholder">
+          Clique em um documento ou escolha uma ata de assembleia acima para visualizar o PDF.
+        </div>
 
-        async function fetchWithRetry(url, options, retries = 5, delay = 1000) {
-            try {
-                const response = await fetch(url, options);
-                if (!response.ok) {
-                    const errorData = await response.json().catch(() => ({}));
-                    const errorMsg = errorData.error?.message || "";
-                    if (errorMsg.includes("leaked")) throw new Error("CHAVE_EXPOSTA");
-                    if (retries > 0 && (response.status === 429 || response.status >= 500)) {
-                        await new Promise(r => setTimeout(r, delay));
-                        return fetchWithRetry(url, options, retries - 1, delay * 2);
-                    }
-                    throw new Error(errorMsg || `Erro ${response.status}`);
-                }
-                return response;
-            } catch (error) {
-                if (error.message === "CHAVE_EXPOSTA") throw error;
-                if (retries > 0) {
-                    await new Promise(r => setTimeout(r, delay));
-                    return fetchWithRetry(url, options, retries - 1, delay * 2);
-                }
-                throw error;
-            }
-        }
-
-        async function perguntarIA() {
-            const apiKey = localStorage.getItem('API_TELMIA');
-            const input = document.getElementById('chat-input');
-            const msgBox = document.getElementById('chat-messages');
-            const status = document.getElementById('ai-status');
-            const regContainer = document.getElementById('textoRegimentoContainer');
-            
-            if (!proxyUrl && (!apiKey || apiKey.trim() === "")) {
-                msgBox.innerHTML += `<div class="msg-wrapper"><div class="msg warning-msg">Erro: Chave não configurada.</div></div>`;
-                return;
-            }
-
-            const query = input.value.trim();
-            if (!query || status.innerText === "...") return;
-
-            msgBox.innerHTML += `<div class="msg-wrapper" style="justify-content: flex-end;"><div class="msg msg-user">${query}</div></div>`;
-            input.value = "";
-            msgBox.scrollTop = msgBox.scrollHeight;
-            status.innerText = "Carregando ...";
-
-            const regimento = regContainer ? regContainer.innerText : "";
-            const model = "gemini-2.5-flash";
-            
-            // Define se chama o Proxy ou a API Direta
-            const url = proxyUrl ? proxyUrl : `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-
-            const systemPrompt = `Você é a TelmIA, assistente do Condomínio Torres de San Telmo. 
-            Responda curto e direto apenas com base no Regimento: ${regimento}`;
-
-            try {
-                const response = await fetchWithRetry(url, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        contents: [{ parts: [{ text: query }] }],
-                        systemInstruction: { parts: [{ text: systemPrompt }] }
-                    })
-                });
-
-                const data = await response.json();
-                const text = data.candidates?.[0]?.content?.parts?.[0]?.text || "Sem resposta.";
-                msgBox.innerHTML += `<div class="msg-wrapper"><img src="https://i.ibb.co/4Zv8x8x7/TELM-I-A-cone.png" class="ai-icon"><div class="msg msg-ai">${text}</div></div>`;
-            } catch (e) {
-                let msg = "Erro de conexão.";
-                if (e.message === "CHAVE_EXPOSTA") msg = "Chave bloqueada! Restrinja-a no console do Google Cloud.";
-                msgBox.innerHTML += `<div class="msg-wrapper"><div class="msg msg-ai" style="color:red">${msg}</div></div>`;
-            } finally {
-                status.innerText = "";
-                msgBox.scrollTop = msgBox.scrollHeight;
-            }
-        }
-
-        document.getElementById('chat-input')?.addEventListener('keypress', e => { if(e.key === 'Enter') perguntarIA(); });
-        </script>
-      <br><br>
-    <h2>Dúvidas Frequentes</h2>
-    <input type="text" id="faq-search" class="faq-search-box" placeholder="Pesquisar assunto..." onkeyup="filtrarDuvidas()">
-    <div id="duvFreq">Carregando dúvidas...</div>
-
-
-
-    <script>  
-              
-        function renderizarDuvidas(dados) {
-            const container = document.getElementById('duvFreq');
-            if (!dados || dados.length <= 1) {
-                container.innerHTML = "Sem dados.";
-                return;
-            }
-
-            let html = "";
-            for (let i = 1; i < dados.length; i++) {
-                html += `
-                    <div class="faq-item">
-                        <button class="faq-question" onclick="toggleFaq(this)">
-                            <span class="faq-title">${dados[i][0]}</span> <span>+</span>
-                        </button>
-                        <div class="faq-answer">${dados[i][1]}</div>
-                    </div>`;
-            }
-            container.innerHTML = html;
-        }
-
-        function toggleFaq(btn) {
-            const item = btn.parentElement;
-            const isActive = item.classList.contains('active');
-            // Fecha todos os outros antes de abrir o atual
-            document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('active'));
-            if (!isActive) item.classList.add('active');
-        }
-
-        function filtrarDuvidas() {
-            const termo = document.getElementById('faq-search').value.toLowerCase();
-            const itens = document.querySelectorAll('.faq-item');
-
-            itens.forEach(item => {
-                // Pega o texto do título e da resposta combinados
-                const conteudoCompleto = item.innerText.toLowerCase();
-                
-                if (conteudoCompleto.includes(termo)) {
-                    item.style.display = "block";
-                } else {
-                    item.style.display = "none";
-                    item.classList.remove('active'); // Fecha se estiver escondido
-                }
-            });
-        }
-    </script>
-<!-- 		 <h4 style="color: gray;margin: 10px;"><li>Cuidado!</li></h4><br>
-
-        <h2>Previsão de uso de espaços para eventos</h2>  <br>
-        <form>
-          <li>
-            <label>Espaço:</label>
-            <select>
-              <option>Quadra de areia (eventos autorizados do condomínio)</option>
-              <option>Campo (eventos autorizados do condomínio)</option>
-              <option>Quadra (eventos autorizados do condomínio)</option>
-            </select> &nbsp;&nbsp;
-            <label>Data:</label>
-            <input type="date">
-            <label>Horário:</label>
-            <input type="time">
-            <button type="submit">Marcar</button>
-          </li>
-        </form> -->
-      </section>
-
-      <section id="ideias">
-        <!-- <h2>Situação das demandas</h2><br><table id="tabelaTarefas"></table> -->
-		    <!-- <iframe style="width: 100%; height: 80vh; border: none; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);" src="https://docs.google.com/spreadsheets/d/e/2PACX-1vTNqLiDsCoVCHW6TAR0XCg66MTbOrLJJ_mq69xFJ3Ovg9yZsqjnIlQHOnjbUXuVCgsydCGjHrfRdIV-/pubhtml?gid=0&amp;range=A1:D&amp;widget=false&amp;headers=false&amp;chrome=false"></iframe><br><br><br> -->
-		<div id="tarefas"></div>
-    <h2>Novas sugestões e demandas</h2>
-		<h4  id="sugestLabelLogin" style="color: gray;margin: 10px;">Faça login com seu e-mail para manifestação.</h4>
-    <div style="display:none;" id="botaoLogin2" class="g_id_signin"
-         data-type="standard"
-         data-size="small"
-         data-theme="outline"
-         data-text="signin"
-         data-shape="rectangular"
-         data-logo_alignment="center">
-    </div>
-        <form id="sugestao">
-          <!-- <input type="text" name="nome" placeholder="Seu Nome"> -->
-          <!-- <input type="text" name="ap" value="" size="1" placeholder="AP" > -->
-          <!-- <input type="text" name="torre" value="" size="1" placeholder="Torre" > -->
-		  
-          <textarea textarea id="sugerir" style="width: 100%;" name="mensagem"  placeholder="Mensagem ..." rows="5" ></textarea>
-
-          <!-- <div style="display:flex; align-items:center; width:100%; gap:8px;"> -->
-          <div  id="asIdeia">
-            <input type="email" id="mailideia" name="email" readonly  style="flex:1; background:#f0f0f0; color:#666; pointer-events:none;" disabled>
-            <input type="number" id="torreideia"  min="1" max="4" step="1" name="email" style="width:60px;" placeholder="Torre" >
-            <input type="number" id="apideia"  min="101" max="1010" step="1" name="email"  style="width:80px;" placeholder="AP" >
+        <div id="pdfViewerBox" style="display:none;">
+          <div class="pdf-bar">
+            <strong id="pdfTitulo">Documento</strong>
+            <a id="pdfNovaAba" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm">↗ Abrir em nova aba</a>
           </div>
-          <!-- </div> -->
-        </form>
-            <button id="sugestaobutton" style="white-space:nowrap;" onclick="sugerir()">Enviar</button>
+          <iframe id="pdfViewer" class="pdf-frame" src="" title="Visualizador de PDF"></iframe>
+        </div>
+      </div>
+    </section>
 
-        <script>
+    <!-- 3. DÚVIDAS DO REGIMENTO -->
+    <section id="duvidas" class="tab-section">
+      <div class="card">
+        <h2 class="section-title">
+          Pergunte à Telm.I.A.
+        </h2>
+        <p class="section-subtitle">Tire dúvidas rápidas sobre as regras do nosso Regimento Interno com nossa assistente virtual.</p>
 
-          function sugerir(){
-            // console.log("Indo: ");
-            let sugerir = document.getElementById("sugerir");
-            let mail = document.getElementById("mailideia");
-            let ap = document.getElementById("apideia");
-            let torre = document.getElementById("torreideia");
-                //  console.log("Indo sugerir: " + sugerir.value + mail.value);  
+        <div class="chat-box">
+          <div class="chat-header">
+            <div class="chat-header-left">
+              <img src="https://i.ibb.co/4Zv8x8x7/TELM-I-A-cone.png" alt="Telm.I.A." onerror="this.style.display='none'">
+              <div>
+                <div style="font-weight:700; font-size:0.98rem;">Telm.I.A. — Assistente do Condomínio</div>
+                <div id="ai-status" style="font-size:0.78rem; opacity:0.88;">Pronta para ajudar</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.18); color:#fff;" onclick="limparChat()">Limpar</button>
+          </div>
 
-            if(sugerir.value == ""){
-              notificacao('aviso',['Por favor,','preencha a sugestão antes de enviar.',4]);
-              return;
-            } 
+          <div class="quick-chips">
+            <button type="button" class="quick-chip" onclick="enviarPerguntaRapida('Qual é o horário de silêncio no condomínio?')">Horário de silêncio</button>
+            <button type="button" class="quick-chip" onclick="enviarPerguntaRapida('Quais são as regras e horários para mudanças?')">Regras de mudança</button>
+            <button type="button" class="quick-chip" onclick="enviarPerguntaRapida('Qual cor deve ser o fundo das cortinas?')">Cor das cortinas</button>
+            <button type="button" class="quick-chip" onclick="enviarPerguntaRapida('Quais são as regras para animais de estimação?')">Regras sobre pets</button>
+          </div>
 
-            notificacao('animacao',['https://cdn.pixabay.com/animation/2023/08/15/07/22/07-22-02-443_512.gif',250,15]);
+          <div id="chat-messages"></div>
 
-            enviarArray( function(retornoSugerido){      
-                notificacao('aviso',['Relatório de envio',retornoSugerido,4]);
+          <form class="chat-input-bar" onsubmit="event.preventDefault(); perguntarIA();">
+            <input type="text" id="chat-input" class="input" placeholder="Digite sua dúvida sobre o regimento..." autocomplete="off">
+            <button type="submit" id="send-btn" class="btn btn-primary">Enviar</button>
+          </form>
+        </div>
+      </div>
 
-                // console.log("Retorno Sugerir: " + retornoSugerido);  
-              } ).sugerido(torre.value,ap.value,mail.value,sugerir.value); 
-            sugerir.value = "";
-          }
+      <div class="card">
+        <h2 class="section-title">Dúvidas Frequentes (FAQ)</h2>
+        <div style="margin-bottom:16px;">
+          <input type="search" id="faq-search" class="input" placeholder="🔎 Pesquisar assunto (ex: gás, mudança, cortina, aplicativo)..." oninput="filtrarDuvidas()">
+        </div>
+        <div id="duvFreq">Carregando dúvidas...</div>
+      </div>
+    </section>
 
-          function habilitarSugestao(estado){
-            // document.querySelectorAll("#sugestao input").forEach(e => e.disabled = !estado);
-            
-            document.getElementById("asIdeia").style.display = (estado)?'block':'none';
-            document.getElementById("sugestaobutton").style.display = (estado)?'block':'none';
-          }
-        </script>
+    <!-- 4. SUGESTÕES E DEMANDAS -->
+    <section id="ideias" class="tab-section">
+      <div class="card">
+        <h2 class="section-title">Situação das Demandas</h2>
+        <p class="section-subtitle">Acompanhe o andamento das melhorias e chamados do condomínio.</p>
+        <div style="margin-bottom:14px;">
+          <input type="search" id="tarefas-search" class="input" placeholder="🔎 Filtrar demandas..." oninput="filtrarTarefas()">
+        </div>
+        <div id="tarefasContainer"></div>
+      </div>
 
-      </section>
+      <div class="card">
+        <h2 class="section-title">Enviar Sugestão ou Demanda</h2>
 
+        <div id="sugestLoginCallout" class="login-callout">
+          <div>Faça login com sua conta Google para enviar sugestões, solicitações ou relatos à gestão.</div>
+          <div class="google-btn-slot"></div>
+        </div>
 
-      <section id="cadastro">
-
-<div style="display:none;" id="boas_vindas" ></div>
-
-
-	
-	<br>
-
-      <h2>Cadastro novo morador / Atualização de cadastro</h2>
-		<h4  id="cadastroLabelLogin" style="display: none;color: gray;margin: 10px;">Faça login com e-mail do morador responsável pelo apartamento, preencha o formulário e aguarde aprovação do síndico.</h4>
-		    <div style="display:none;" id="botaoLogin3" class="g_id_signin"
-         data-type="standard"
-         data-size="small"
-         data-theme="outline"
-         data-text="signin"
-         data-shape="rectangular"
-         data-logo_alignment="center">
-    </div>
-    <!-- <button onclick="distribuirCampos(dadosObjeto)" style="background-color: #4CAF50; color: white; border: none; padding: 10px 20px; margin-bottom: 20px; font-size: 16px; border-radius: 4px;">
-        Distribuir Campos
-    </button> -->
-		<form id="residentForm" style="display: none;">
-		<div class="ap">
-      <h4 style="display:inline-block;">Moradia</h4><br>
-		  <label>Torre:<span style="color:red">*</span></label>
-		  <select id="torreCadastro" name="torre" required>
-			<option value="">Selecione</option>
-			<option>1</option>
-			<option>2</option>
-			<option>3</option>
-			<option>4</option>
-		  </select>
-
-		  <label> | Apartamento:<span style="color:red">*</span></label>
-		  <input id="apCadastro" type="number" placeholder="101" name="apartamento" min="101" max="1010" step="1" required>
-		  
-		  <label> | Situação:<span style="color:red">*</span></label>
-		  <select id="apSituacao" name="proprietario_inquilino" required>
-			<option value="">Selecione</option>
-			<option>Proprietário</option>
-			<option>Inquilino</option>
-		  </select>
-		</div>	
-		  <div id="moradoresContainer">
-			<div class="morador">
-			  <h4 style="display:inline-block;">Morador principal</h4><br>
-			  <label> Nome completo:<span style="color:red">*</span></label>
-			  <input type="text" placeholder="Seu Nome" name="morador_nome[]" required>
-			  <label> E-mail:</label>
-			  <input type="email" placeholder="nome@email.com" name="morador_email[]" value="" id="mailcadastro" size="20" readonly   style="background:#f0f0f0;color:#666;pointer-events:none;">
-			  <label> Telefone:<span style="color:red">*</span></label>
-			  <input type="tel" placeholder="(48) 99999-9999" name="morador_telefone[]" required>
-			  <label> Ano de nascimento:<span style="color:red">*</span></label>
-			  <input type="number" placeholder="1980" name="morador_nascimento[]" min="1910" max="2100" required>
-			</div>
-		  </div>
-		  <button type="button" id="addMorador">+ morador</button><br><br>
-
-		  <label><input type="checkbox" id="hasPet"> Possui pet?</label><br>
-		  <div id="petSection" style="display:none; margin-left:20px;">
-			<div id="petsContainer"></div>
-			<button type="button" id="addPet">+ pet</button><br><br>
-		  </div>
-
-		  <label><input type="checkbox" id="hasVehicle"> Possui veículo?</label><br>
-		  <div id="vehicleSection" style="display:none; margin-left:20px;">
-			<div id="vehiclesContainer"></div>
-			<button type="button" id="addVehicle">+ carro</button><br><br>
-		  </div>
-      <br><label style="color:red;font-size:10px;">* (obrigatórios)</label><br><br>
-		  <button type="submit">Enviar</button>
-      
-		</form>
-
-		  <!-- Templates -->
-		  <div id="moradorTemplate" style="display:none;">
-			<div class="morador">
-			  <h4 style="display:inline-block;">Morador adicional </h4><br>
-			  
-			  <label>Nome completo:<span style="color:red">*</span></label>
-			  <input type="text" placeholder="Outro Nome" name="morador_nome[]" required>
-			  <label> E-mail:</label>
-			  <input type="email" placeholder="nome@email.com" name="morador_email[]">
-			  <label> Telefone:</label>
-			  <input type="tel" placeholder="(48) 99999-9999" name="morador_telefone[]">
-			  <label> Ano de nascimento:<span style="color:red">*</span></label>
-			  <input type="number" placeholder="1980" name="morador_nascimento[]" min="1910" max="2100" required>
-        <button type="button" class="removeBtn" style="background: #f39491;">Remover morador</button>
-			</div>
-		  </div>
-		  <div id="petTemplate" style="display:none;">
-			<div class="pet">
-			  <h4 style="display:inline-block;">Pet</h4><br>
-			  <label>Espécie:</label>
-			  <input type="text" placeholder="Cachorro" name="pet_tipo[]">
-			  <label> | Raça:</label>
-			  <input type="text" placeholder="VL Caramelo" name="pet_raca[]">
-			  <label> | Nome:</label>
-			  <input type="text" placeholder="Thor" name="pet_nome[]">
-			  <label> | Foto (link público):</label>
-			  <input type="text" placeholder="https://www.instagram.com/p/FStOgpKD33P/" name="pet_foto[]">
-			  <button type="button" class="removeBtn" style="background: #f39491;">Remover pet</button>
-			</div>
-		  </div>
-		  <div id="vehicleTemplate" style="display:none;">
-			<div class="vehicle">
-			  <h4 style="display:inline-block;">Veículo</h4><br>
-			  <label>Placa:<span style="color:red">*</span></label>
-			  <input type="text" placeholder="ABC-1234" name="veiculo_placa[]" required>
-			  <label> | Modelo:</label>
-			  <input type="text"  placeholder="Gol 2010" name="veiculo_modelo[]">
-			  <label> | Cor:</label>
-			  <input type="text"  placeholder="Preto" name="veiculo_cor[]">
-			  <button type="button" class="removeBtn" style="background: #f39491;">Remover veículo</button>
-			</div>
-		  </div>
-
-      
-<script>
-
- 
-
-  // Handler de remoção por delegação
-  document.getElementById('residentForm').addEventListener('click', function(e) {
-    if (e.target.classList.contains('removeBtn')) {
-      e.target.closest('div').remove();
-    }
-  });
-
-  // Moradores
-  document.getElementById('addMorador').addEventListener('click', function() {
-    const tpl = document.getElementById('moradorTemplate').firstElementChild.cloneNode(true);
-    document.getElementById('moradoresContainer').appendChild(tpl);
-  });
-
-  // Pets
-  const hasPet = document.getElementById('hasPet');
-  hasPet.addEventListener('change', function() {
-    document.getElementById('petSection').style.display = this.checked ? 'block' : 'none';
-    if(this.checked && !document.querySelector('#petsContainer .pet')) {
-      addPet();
-    }
-  });
-  document.getElementById('addPet').addEventListener('click', addPet);
-  function addPet() {
-    const tpl = document.getElementById('petTemplate').firstElementChild.cloneNode(true);
-    document.getElementById('petsContainer').appendChild(tpl);
-  }
-
-  // Veículos
-  const hasVehicle = document.getElementById('hasVehicle');
-  hasVehicle.addEventListener('change', function() {
-    document.getElementById('vehicleSection').style.display = this.checked ? 'block' : 'none';
-    if(this.checked && !document.querySelector('#vehiclesContainer .vehicle')) {
-      addVehicle();
-    }
-  });
-  document.getElementById('addVehicle').addEventListener('click', addVehicle);
-  function addVehicle() {
-    const tpl = document.getElementById('vehicleTemplate').firstElementChild.cloneNode(true);
-    document.getElementById('vehiclesContainer').appendChild(tpl);
-  }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  document.getElementById('residentForm').addEventListener('submit', function(e) {
-  e.preventDefault();
-  const formData = getFormData();
-  // console.log(formData); 
-
-  notificacao('animacao',['https://cdn.pixabay.com/animation/2023/08/15/07/22/07-22-02-443_512.gif',250,15]);
-  
-  enviarArray( function(retornocadastro){      
-      notificacao('aviso',['Relatório de envio',retornocadastro,4]);
-
-      // console.log("Retorno do Cadastro: " + retornocadastro);  
-      // alert("Retorno do Cadastro: " + retornocadastro);  
-    } ).cadastro(formData); 
-  
-  
-  });
-
-
-
-
-
-function getFormData() {
-  const form = document.getElementById('residentForm');
-  
-  const data = {
-    torre: form.querySelector('[name="torre"]').value,
-    apartamento: form.querySelector('[name="apartamento"]').value,
-    situacao: form.querySelector('[name="proprietario_inquilino"]').value,
-    moradores: [],
-    pets: [],
-    veiculos: []
-  };
-
-  // Coleta Moradores
-  document.querySelectorAll('#moradoresContainer .morador').forEach(el => {
-    data.moradores.push({
-      nome: el.querySelector('[name="morador_nome[]"]').value,
-      email: el.querySelector('[name="morador_email[]"]').value,
-      telefone: el.querySelector('[name="morador_telefone[]"]').value,
-      nascimento: el.querySelector('[name="morador_nascimento[]"]').value
-    });
-  });
-
-  // Coleta Pets (apenas se o checkbox estiver marcado)
-  if (document.getElementById('hasPet').checked) {
-    document.querySelectorAll('#petsContainer .pet').forEach(el => {
-      data.pets.push({
-        tipo: el.querySelector('[name="pet_tipo[]"]').value,
-        raca: el.querySelector('[name="pet_raca[]"]').value,
-        nome: el.querySelector('[name="pet_nome[]"]').value,
-        foto: el.querySelector('[name="pet_foto[]"]').value
-      });
-    });
-  }
-
-  // Coleta Veículos (apenas se o checkbox estiver marcado)
-  if (document.getElementById('hasVehicle').checked) {
-    document.querySelectorAll('#vehiclesContainer .vehicle').forEach(el => {
-      data.veiculos.push({
-        placa: el.querySelector('[name="veiculo_placa[]"]').value,
-        modelo: el.querySelector('[name="veiculo_modelo[]"]').value,
-        cor: el.querySelector('[name="veiculo_cor[]"]').value
-      });
-    });
-  }
-
-  return data;
-}
-
-
-
-
-</script>
-
-      </section>
-	   <section id="serviços">
-      <div id="servicos"></div>
-      <!-- <label><b>Acordo:</b> A divulgação de negócios privados está condicionada à disponibilização mensal de até 60 minutos voluntário na área de atuação ao condomínio.</label><br> -->
-      <div style="background-color: hsl(0deg 0% 19.83% / 48%); border-left: 5px solid hsl(197deg 100% 21.33%); padding: 10px; margin-top: 10px; margin-bottom: 15px; color: hsl(0deg 0% 100%); font-size: 11px;"><strong>Condição de Uso:</strong> A divulgação de negócios privados está condicionada à disponibilização mensal de até <strong>60 minutos de serviço voluntário</strong> ao condomínio, preferencialmente na respectiva área de atuação.</div>
-        <!-- <h2>Serviços prestados por moradores:</h2><br>
-        <ul>
-          <li>Carregadores - Patrícia <a href="#">contato</a></li>
-          <li>Adriana  - Corretora <a href="#">contato</a></li>
-          <li>Fisioterapia – Richard <a href="#">contato</a></li>
-          <li>Carregadores - Patrícia <a href="#">contato</a></li>
-          <li>Adriana  - Corretora <a href="#">contato</a></li>
-          <li>Fisioterapia – Richard <a href="#">contato</a></li>
-          <li>Carregadores - Patrícia <a href="#">contato</a></li>
-          <li>Adriana  - Corretora <a href="#">contato</a></li>
-          <li>Fisioterapia – Richard <a href="#">contato</a></li>
-          <li>Carregadores - Patrícia <a href="#">contato</a></li>
-          <li>Adriana  - Corretora <a href="#">contato</a></li>
-          <li>Fisioterapia – Richard <a href="#">contato</a></li>
-        </ul> -->
-      </section>
-	  <section id="oportunidades">
-		  <div id="vendaAP"></div>
-<h4  id="oportLabelLogin" style="color: gray;margin: 10px;">Se você é proprietário, faça login com seu e-mail cadastrado para anunciar seu apartamento.</h4>
-    <div style="display:none;" id="botaoLogin4" class="g_id_signin"
-         data-type="standard"
-         data-size="small"
-         data-theme="outline"
-         data-text="signin"
-         data-shape="rectangular"
-         data-logo_alignment="center">
-    </div>
-      <button id="cadastrarOportunidade" style="margin-bottom: 20px; display:none;" onclick="document.getElementById('formOportunidade').style.display='block'; this.style.display='none';">Anunciar meu apartamento</button>
-    <div  id="formOportunidade" style="text-align:center;display:none;">  
-        <form id="vendeAluga" onsubmit="event.preventDefault(); anunciar();">
-          <label>Tipo:</label>
-          <select name="tipo" required>
-              <option value="">Selecione</option>
-              <option>Locação</option>
-              <option>Venda</option>
-          </select>
-
-          <label>Torre:</label>
-          <input type="number" name="torre" min="1" max="4" required>
-
-          <label>Apartamento:</label>
-          <input type="number" name="ap" min="101" max="1010" required>
-<br>
-          <label>Quartos:</label>
-          <input type="number" name="quartos" min="1" max="3" required>
-
-          <label>Banheiros:</label>
-          <input type="number" name="banheiros" min="1" max="2" required>
-
-          <label>Mobília:</label>
-          <select name="mobilia" required>
-              <option value="">Selecione</option>
-              <option>Vazio</option>
-              <option>Semi-mobiliado</option>
-              <option>Mobiliado</option>
-          </select>
-<br>
-          <label>Proponente:</label>
-          <select name="proponente" required>
-              <option value="">Selecione</option>
-              <option>Proprietário</option>
-              <option>Imobiliária</option>
-          </select>
-
-          <label class="full-width">Valor:</label>
-          <input type="text" name="valor" id="form-valor" placeholder="R$ 0,00" class="full-width" required>
-
-          <label class="full-width">Contato:</label>
-          <input type="text" name="contato" id="form-contato" placeholder="(00) 00000-0000" class="full-width" required>
-<br>
-          <label class="full-width">Descrição:</label>
-          <textarea name="descricao" rows="3" class="full-width" placeholder="Detalhes do imóvel..."></textarea>
-
-          <input type="number" name="linhaEditar" id="linhaEditar" style="display:none;">
-
-          <button type="submit" style="margin: 30px;">Enviar Anúncio</button>
+        <form id="formSugestao" style="display:none;" onsubmit="event.preventDefault(); enviarSugestao();">
+          <div class="form-grid" style="margin-bottom:14px;">
+            <div>
+              <label class="field-label">Seu e-mail</label>
+              <input type="email" id="mailideia" class="input" readonly>
+            </div>
+            <div>
+              <label class="field-label">Torre</label>
+              <select id="torreideia" class="input">
+                <option value="">Opcional</option>
+                <option value="1">Torre 1</option>
+                <option value="2">Torre 2</option>
+                <option value="3">Torre 3</option>
+                <option value="4">Torre 4</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Apartamento</label>
+              <select id="apideia" class="input"></select>
+            </div>
+            <div class="form-grid-full">
+              <label class="field-label">Mensagem <span class="req">*</span></label>
+              <textarea id="sugerir" class="input" rows="4" placeholder="Descreva sua sugestão, melhoria ou demanda..." required></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Enviar mensagem</button>
         </form>
       </div>
-      <script>
-      // Máscara de Valor (Moeda)
-      document.getElementById('form-valor').addEventListener('input', function(e) {
-          let v = e.target.value.replace(/\D/g, "");
-          v = (v / 100).toFixed(2).replace(".", ",");
-          v = v.replace(/(\d)(?=(\d{3})+(?!\d))/g, "$1.");
-          e.target.value = "R$ " + v;
-      });
+    </section>
 
-      // Máscara de Contato (Telefone)
-      document.getElementById('form-contato').addEventListener('input', function(e) {
-          let v = e.target.value.replace(/\D/g, "");
-          v = v.replace(/^(\d{2})(\d)/g, "($1) $2");
-          v = v.replace(/(\d)(\d{4})$/, "$1-$2");
-          e.target.value = v;
-      });
+    <!-- 5. VENDAS E LOCAÇÕES -->
+    <section id="oportunidades" class="tab-section">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
+          <div>
+            <h2 class="section-title">Vendas e Locações</h2>
+            <p class="section-subtitle" style="margin-bottom:0;">Oportunidades anunciadas diretamente por proprietários do condomínio.</p>
+          </div>
+          <button type="button" id="btnNovoAnuncio" class="btn btn-primary" style="display:none;" onclick="abrirFormAnuncio()">
+            + Anunciar meu apartamento
+          </button>
+        </div>
 
-      function anunciar() {
-          const form = document.getElementById('vendeAluga');
-          const formData = new FormData(form);
-          const dadosFormulario = Object.fromEntries(formData.entries());
+        <div class="filter-pills">
+          <button type="button" class="filter-pill active" onclick="filtrarOportunidades('Todos', this)">Todos</button>
+          <button type="button" class="filter-pill" onclick="filtrarOportunidades('Venda', this)">Venda</button>
+          <button type="button" class="filter-pill" onclick="filtrarOportunidades('Locação', this)">Locação</button>
+        </div>
 
-          dadosFormulario.email = document.getElementById('verEMail').innerText
+        <div id="listaOportunidades" class="cards-grid"></div>
+      </div>
 
-          notificacao('animacao', ['https://cdn.pixabay.com/animation/2023/08/15/07/22/07-22-02-443_512.gif', 250, 15]);
+      <div id="oportLoginCallout" class="card login-callout">
+        <div><strong>É proprietário?</strong> Faça login com seu e-mail cadastrado para anunciar seu apartamento para venda ou locação.</div>
+        <div class="google-btn-slot"></div>
+      </div>
 
-          enviarArray(function(retornoVenda) {
+      <div id="oportNaoPropAviso" class="card" style="display:none;">
+        <p style="color:var(--text-muted); font-size:0.92rem;">
+          Apenas e-mails cadastrados como <strong>proprietários</strong> na planilha do condomínio podem publicar anúncios. Caso seja proprietário e ainda não esteja vinculado, atualize seu cadastro na aba <strong>Novo morador / Cadastro</strong>.
+        </p>
+      </div>
 
-            atualizar();
-              notificacao('aviso', ['Relatório de envio', retornoVenda, 4]);
-              if(retornoVenda.includes("sucesso")) form.reset();
-          }).anunciado(dadosFormulario);
+      <div id="cardFormOportunidade" class="card" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <h3 id="tituloFormOportunidade" class="section-title" style="font-size:1.15rem; margin:0;">Anunciar meu apartamento</h3>
+          <button type="button" class="btn btn-sm btn-outline" onclick="fecharFormAnuncio()">Cancelar</button>
+        </div>
+
+        <form id="vendeAluga" onsubmit="event.preventDefault(); salvarAnuncioForm();">
+          <input type="hidden" name="linhaEditar" id="linhaEditar">
+          <div class="form-grid">
+            <div>
+              <label class="field-label">Tipo <span class="req">*</span></label>
+              <select name="tipo" class="input" required>
+                <option value="">Selecione</option>
+                <option value="Locação">Locação</option>
+                <option value="Venda">Venda</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Torre <span class="req">*</span></label>
+              <select name="torre" class="input" required>
+                <option value="">Selecione</option>
+                <option value="1">Torre 1</option>
+                <option value="2">Torre 2</option>
+                <option value="3">Torre 3</option>
+                <option value="4">Torre 4</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Apartamento <span class="req">*</span></label>
+              <select name="ap" id="apOport" class="input" required></select>
+            </div>
+            <div>
+              <label class="field-label">Quartos <span class="req">*</span></label>
+              <select name="quartos" class="input" required>
+                <option value="">Selecione</option>
+                <option value="1">1 quarto</option>
+                <option value="2">2 quartos</option>
+                <option value="3">3 quartos</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Banheiros <span class="req">*</span></label>
+              <select name="banheiros" class="input" required>
+                <option value="">Selecione</option>
+                <option value="1">1 banheiro</option>
+                <option value="2">2 banheiros</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Mobília <span class="req">*</span></label>
+              <select name="mobilia" class="input" required>
+                <option value="">Selecione</option>
+                <option value="Vazio">Vazio</option>
+                <option value="Semi-mobiliado">Semi-mobiliado</option>
+                <option value="Mobiliado">Mobiliado</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Quem propõe <span class="req">*</span></label>
+              <select name="proponente" class="input" required>
+                <option value="">Selecione</option>
+                <option value="Proprietário">Proprietário</option>
+                <option value="Imobiliária">Imobiliária</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Valor <span class="req">*</span></label>
+              <input type="text" name="valor" id="form-valor" class="input" placeholder="R$ 0,00" required>
+            </div>
+            <div>
+              <label class="field-label">WhatsApp / Telefone <span class="req">*</span></label>
+              <input type="tel" name="contato" id="form-contato" class="input" placeholder="(48) 99999-9999" required>
+            </div>
+            <div class="form-grid-full">
+              <label class="field-label">Descrição do imóvel</label>
+              <textarea name="descricao" class="input" rows="3" placeholder="Andar, posição solar, vaga de garagem, diferenciais..."></textarea>
+            </div>
+          </div>
+
+          <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="submit" class="btn btn-primary">Salvar anúncio</button>
+            <button type="button" class="btn btn-outline" onclick="fecharFormAnuncio()">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 6. GRUPOS E COMUNIDADES -->
+    <section id="grupos" class="tab-section">
+      <div class="card">
+        <h2 class="section-title">Grupos e Comunidades</h2>
+        <p class="section-subtitle">Participe dos grupos de esportes, atividades e avisos entre vizinhos.</p>
+        <div id="gruposContainer" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- 7. NOTÍCIAS -->
+    <section id="noticias" class="tab-section">
+      <div class="card">
+        <h2 class="section-title">Notícias e Comunicados</h2>
+        <p class="section-subtitle">Novidades, obras e comunicados importantes do condomínio.</p>
+        <div id="newsContainer"></div>
+      </div>
+    </section>
+
+    <!-- 8. SERVIÇOS -->
+    <section id="servicos" class="tab-section">
+      <div class="card">
+        <h2 class="section-title">Serviços Prestados por Moradores</h2>
+        <p class="section-subtitle">Valorize quem mora aqui! Confira os serviços divulgados pelos nossos vizinhos.</p>
+        <div id="servicosContainer" class="cards-grid"></div>
+        <div class="notice-box">
+          <strong>Condição de Uso:</strong> A divulgação de negócios privados está condicionada à disponibilização mensal de até <strong>60 minutos de serviço voluntário</strong> ao condomínio, preferencialmente na respectiva área de atuação.
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. NOVO MORADOR / CADASTRO -->
+    <section id="cadastro" class="tab-section">
+      <div class="card" id="boasVindasCard" style="display:none;">
+        <h2 class="section-title">Boas-Vindas ao San Telmo</h2>
+        <div id="videoBoasVindasWrap" class="video-wrap" style="display:none;">
+          <iframe id="videoBoasVindas" src="" title="Vídeo de boas-vindas" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <h3 style="font-size:1.1rem; color:var(--primary-dark); margin:10px 0 8px;">Orientações para Mudança</h3>
+        <div id="textoMudanca" class="mudanca-box"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">Cadastro de Novo Morador / Atualização</h2>
+        <p class="section-subtitle">Mantenha os dados dos moradores, veículos e pets do seu apartamento atualizados para a portaria e gestão.</p>
+
+        <div id="cadastroLoginCallout" class="login-callout">
+          <div>Faça login com o e-mail do morador responsável pelo apartamento, preencha o formulário e aguarde a aprovação do síndico.</div>
+          <div class="google-btn-slot"></div>
+        </div>
+
+        <div id="cadastroEncontradoAviso" class="notice-box" style="display:none; margin-top:0; margin-bottom:16px; background:var(--primary-light); border-color:var(--primary); color:var(--primary-dark);">
+          ✅ Carregamos automaticamente os dados atuais cadastrados para o seu apartamento. Altere apenas o que precisar e clique em <strong>Enviar cadastro</strong>.
+        </div>
+
+        <form id="residentForm" style="display:none;">
+          <div class="subcard">
+            <div class="subcard-head">
+              <h4>🏢 Dados da Unidade</h4>
+            </div>
+            <div class="form-grid">
+              <div>
+                <label class="field-label">Torre <span class="req">*</span></label>
+                <select id="torreCadastro" name="torre" class="input" required>
+                  <option value="">Selecione</option>
+                  <option value="1">Torre 1</option>
+                  <option value="2">Torre 2</option>
+                  <option value="3">Torre 3</option>
+                  <option value="4">Torre 4</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label">Apartamento <span class="req">*</span></label>
+                <select id="apCadastro" name="apartamento" class="input" required></select>
+              </div>
+              <div>
+                <label class="field-label">Situação <span class="req">*</span></label>
+                <select id="apSituacao" name="proprietario_inquilino" class="input" required>
+                  <option value="">Selecione</option>
+                  <option value="Proprietário">Proprietário</option>
+                  <option value="Inquilino">Inquilino</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div id="moradoresContainer"></div>
+          <button type="button" id="addMorador" class="btn btn-outline btn-sm" style="margin-bottom:16px;">+ Adicionar morador (máx. 6)</button>
+
+          <div>
+            <label class="check-row"><input type="checkbox" id="hasVehicle"> Possui veículo(s)?</label>
+            <div id="vehicleSection" style="display:none;">
+              <div id="vehiclesContainer"></div>
+              <button type="button" id="addVehicle" class="btn btn-outline btn-sm" style="margin-bottom:16px;">+ Adicionar veículo (máx. 6)</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="check-row"><input type="checkbox" id="hasPet"> Possui pet(s)?</label>
+            <div id="petSection" style="display:none;">
+              <div id="petsContainer"></div>
+              <button type="button" id="addPet" class="btn btn-outline btn-sm" style="margin-bottom:16px;">+ Adicionar pet (máx. 6)</button>
+            </div>
+          </div>
+
+          <p style="font-size:0.8rem; color:var(--text-muted); margin:10px 0 16px;">
+            <span class="req">*</span> Campos obrigatórios. Os dados ficam sujeitos à validação do síndico antes de atualizar a portaria.
+          </p>
+
+          <button type="submit" class="btn btn-primary">Enviar cadastro para aprovação</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= LIGHTBOX ================= -->
+  <div id="meuLightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Visualizador de foto">
+    <button type="button" class="lightbox-btn lightbox-close" onclick="fecharLightbox()" aria-label="Fechar">&times;</button>
+    <button type="button" class="lightbox-btn lightbox-prev" onclick="mudarLightbox(-1)" aria-label="Anterior">&#10094;</button>
+    <img id="lightboxImg" class="lightbox-img" src="" alt="Foto ampliada">
+    <button type="button" class="lightbox-btn lightbox-next" onclick="mudarLightbox(1)" aria-label="Próxima">&#10095;</button>
+    <div id="lightboxCounter" class="lightbox-counter"></div>
+  </div>
+
+  <!-- ================= LOADING OVERLAY ================= -->
+  <div id="loadingOverlay" class="overlay-loading">
+    <div class="loading-card">
+      <img src="https://i.ibb.co/KxVsXBwB/Predio-oficial.gif" alt="Carregando" onerror="this.style.display='none'">
+      <div id="loadingText" style="font-weight:600; color:var(--primary-dark);">Carregando portal...</div>
+    </div>
+  </div>
+
+  <!-- ================= TOASTS ================= -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- ================= RODAPÉ ================= -->
+  <footer>
+    <div class="footer-inner" id="rodapeConteudo">
+      <div>Carregando informações de contato...</div>
+    </div>
+    <div class="footer-bottom">
+      <span>© Residencial Torres de San Telmo — Criciúma, SC</span>
+      <a href="./portaria/">🔐 Acesso restrito da Portaria</a>
+    </div>
+  </footer>
+
+  <script>
+    /* ==========================================================================
+     * CONFIGURAÇÃO PRINCIPAL (Únicos 2 valores para manutenção futura)
+     * ========================================================================== */
+    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycby2wpADWJVSXEGekpryz0XezFG3wBTOhshid-6ZV3pTD-RSPHb1KNmq_xzEKtDn94LX/exec";
+    const GOOGLE_CLIENT_ID = "1056228394300-jcihq19qnj9jubd79tjg55guikej4npa.apps.googleusercontent.com";
+
+    const MAX_REGISTROS_BLOCO = 6;
+    const STORAGE_TOKEN_KEY = "tst_google_credential";
+
+    /* Estado global da aplicação */
+    const state = {
+      email: "",
+      isProprietario: false,
+      isPortaria: false,
+      oportunidades: [],
+      filtroOportunidade: "Todos",
+      tarefas: [],
+      imagens: [],
+      lightboxIndex: 0,
+      chatHistorico: [],
+      iaDisponivel: true
+    };
+
+    /* ==========================================================================
+     * INICIALIZAÇÃO
+     * ========================================================================== */
+    document.addEventListener("DOMContentLoaded", function () {
+      preencherSelectApartamentos("apCadastro", "Selecione");
+      preencherSelectApartamentos("apOport", "Selecione");
+      preencherSelectApartamentos("apideia", "Opcional");
+      configurarNavegacao();
+      configurarMascaras();
+      configurarFormularioCadastro();
+      resetarChatBoasVindas();
+      inicializarGoogleLogin();
+      carregarDadosIniciais(true);
+    });
+
+    function preencherSelectApartamentos(selectId, placeholder) {
+      const sel = document.getElementById(selectId);
+      if (!sel) return;
+      let html = `<option value="">${placeholder}</option>`;
+      for (let andar = 1; andar <= 10; andar++) {
+        html += `<optgroup label="${andar}º Andar">`;
+        for (let finalAp = 1; finalAp <= 8; finalAp++) {
+          const num = `${andar}0${finalAp}`;
+          html += `<option value="${num}">Apto ${num}</option>`;
+        }
+        html += `</optgroup>`;
       }
+      sel.innerHTML = html;
+    }
 
-
-
-      function editOport(linha) {
-        document.getElementById('formOportunidade').style.display='block'; 
-        document.getElementById("cadastrarOportunidade").style.display='none';
-        const tabela = document.getElementById('tabelaVenda');
-        const row = tabela.rows[linha];
-        const form = document.getElementById('vendeAluga');
-        document.getElementById("linhaEditar").value = linha; 
-
-        // Distribuição dos dados baseada nos índices das colunas da tabela
-        form.tipo.value = row.cells[0].innerText;
-        form.torre.value = row.cells[1].innerText;
-        form.ap.value = row.cells[2].innerText;
-        form.quartos.value = row.cells[3].innerText;
-        form.banheiros.value = row.cells[4].innerText;
-        form.mobilia.value = row.cells[5].innerText;
-        form.proponente.value = row.cells[6].innerText;
-        form.descricao.value = row.cells[7].innerText;
-        form.valor.value = row.cells[8].innerText;
-        form.contato.value = row.cells[9].innerText;
-
-        // Scroll suave para o formulário para facilitar a visualização
-        form.scrollIntoView({ behavior: 'smooth' });
-      }
-      </script>
-
-
-
-
-
-      </section>
-      <section id="grupos">
-      <div id="gruposMoradores"></div>
-        <!-- <h2>Atividades de grupo e comunidades:</h2><br>
-        <ul>
-          <li>Futebol (segunda às 19h). <a href="#">Grupo do whats</a></li>
-          <li>Vôlei (sábado às 19h). <a href="#">Grupo do whats</a></li>
-          <li>Compras e vendas. <a href="#">Grupo do whats</a></li>
-          <li>Treino funcional masculino (terças às 19h e sábado às 9h). <a href="#">Grupo do whats</a></li>
-          <li>Treino funcional feminino (quintas às 19h e sextas às 6h). <a href="#">Grupo do whats</a></li>
-        </ul> -->
-      </section>
-
-      <section id="noticias">
-        <div id="news"></div>
-
-      </section>
-      <!-- <section id="cadastro"> -->
-    </main>
-	
-	<!-- Estrutura do Visualizador de Imagens (Lightbox) -->
-	<div id="meuLightbox" class="lightbox">
-	  <span class="lightbox-close">&times;</span>
-	  <span class="lightbox-prev">&#10094;</span>
-	  <span class="lightbox-next">&#10095;</span>
-	  <img class="lightbox-content" id="lightboxImg">
-	</div>
-
-    <footer id="rodape"><br><br><br><br></footer>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    <script>
-      const links = document.querySelectorAll('nav a');
-      const sections = document.querySelectorAll('main section');
-      links.forEach(link => {
-        link.addEventListener('click', e => {
+    /* ==========================================================================
+     * NAVEGAÇÃO ENTRE ABAS + SUPORTE A HASH NA URL
+     * ========================================================================== */
+    function configurarNavegacao() {
+      document.querySelectorAll(".nav-link").forEach(link => {
+        link.addEventListener("click", function (e) {
           e.preventDefault();
-          links.forEach(l => l.classList.remove('active'));
-          sections.forEach(s => s.classList.remove('active'));
-          link.classList.add('active');
-          document.querySelector(link.getAttribute('href')).classList.add('active');
+          const hash = this.getAttribute("href");
+          ativarAba(hash);
+          history.replaceState(null, "", hash);
         });
       });
 
-	  // --- Script do Visualizador de Imagens (Lightbox) ---
-	  const lightbox = document.getElementById('meuLightbox');
-	  const lightboxImg = document.getElementById('lightboxImg');
-	  
-      // MUDANÇA 1: Variáveis globais, mas sem lista fixa inicial
-	  let imagensGaleria = [];
-	  let imagemAtualIndex = 0;
+      const hashInicial = window.location.hash;
+      if (hashInicial && document.querySelector(`section.tab-section${hashInicial}`)) {
+        ativarAba(hashInicial);
+      }
 
-      // MUDANÇA 2: "Delegação de Eventos". Em vez de adicionar click em cada imagem,
-      // adicionamos ao documento todo. Se o alvo for '.galeria-imagem', executamos.
-      document.addEventListener('click', (e) => {
-        if (e.target.classList.contains('galeria-imagem')) {
-            // Recalcula a lista de imagens presentes no DOM naquele exato momento
-            // (Isso pega inclusive as imagens do Drive que chegaram depois)
-            imagensGaleria = Array.from(document.querySelectorAll('.galeria-imagem'));
-            imagemAtualIndex = imagensGaleria.indexOf(e.target);
-            
-            lightbox.style.display = 'flex';
-            mostrarImagem(imagemAtualIndex);
+      // Fecha menu de atas ao clicar fora
+      document.addEventListener("click", function (e) {
+        const dd = document.getElementById("atasDropdown");
+        if (dd && !dd.contains(e.target)) dd.classList.remove("open");
+      });
+
+      // Atalhos de teclado no Lightbox
+      document.addEventListener("keydown", function (e) {
+        const lb = document.getElementById("meuLightbox");
+        if (!lb.classList.contains("open")) return;
+        if (e.key === "Escape") fecharLightbox();
+        if (e.key === "ArrowLeft") mudarLightbox(-1);
+        if (e.key === "ArrowRight") mudarLightbox(1);
+      });
+
+      document.getElementById("meuLightbox").addEventListener("click", function (e) {
+        if (e.target === this) fecharLightbox();
+      });
+    }
+
+    function ativarAba(hash) {
+      const alvo = document.querySelector(`section.tab-section${hash}`);
+      if (!alvo) return;
+      document.querySelectorAll(".nav-link").forEach(l => {
+        l.classList.toggle("active", l.getAttribute("href") === hash);
+      });
+      document.querySelectorAll("section.tab-section").forEach(s => {
+        s.classList.toggle("active", "#" + s.id === hash);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* ==========================================================================
+     * LOGIN GOOGLE (GSI)
+     * ========================================================================== */
+    function inicializarGoogleLogin(tentativas = 0) {
+      if (!window.google || !google.accounts || !google.accounts.id) {
+        if (tentativas < 30) {
+          setTimeout(() => inicializarGoogleLogin(tentativas + 1), 200);
         }
+        return;
+      }
+
+      google.accounts.id.initialize({
+        client_id: GOOGLE_CLIENT_ID,
+        callback: handleCredentialResponse
       });
 
-	  function mostrarImagem(index) {
-        // Verificação extra para garantir que o array não está vazio
-        if(imagensGaleria.length > 0) {
-		    lightboxImg.src = imagensGaleria[index].src;
-		    imagemAtualIndex = index;
-        }
-	  }
-
-	  document.querySelector('.lightbox-close').addEventListener('click', () => {
-		lightbox.style.display = 'none';
-	  });
-	  
-	  document.querySelector('.lightbox-prev').addEventListener('click', () => {
-		imagemAtualIndex = (imagemAtualIndex > 0) ? imagemAtualIndex - 1 : imagensGaleria.length - 1;
-		mostrarImagem(imagemAtualIndex);
-	  });
-
-	  document.querySelector('.lightbox-next').addEventListener('click', () => {
-		imagemAtualIndex = (imagemAtualIndex < imagensGaleria.length - 1) ? imagemAtualIndex + 1 : 0;
-		mostrarImagem(imagemAtualIndex);
-	  });
-
-	  // Fechar ao clicar fora da imagem
-	  lightbox.addEventListener('click', (e) => {
-		if (e.target === lightbox) {
-			lightbox.style.display = 'none';
-		}
-	  });
-
-    </script>
-  </body>
-</html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    
-
-
-
-
-
-
-
-
-
-
-<div id="controleInicio" style="display:none;background:rgba(24, 3, 80, 0.973);">  
-    <button type="button" value='Clique para enviar JSON específico' onclick=' atualizar();'>Clique para enviar JSON: 
-      <div id="mensagemResposta" style="background-color: #3cb94ffa;"></div>
-      <div id="mensagemTeste" style="background-color: red;"></div>
-    </button>
-
-    <button  onclick='console.log(localStorage.getItem("google_credential"))' >ver token</button> 
-    <button  onclick='localStorage.removeItem("google_credential");console.log("removido")' >remover token</button> 
-    <button  onclick='localStorage.setItem("google_credential", nextElementSibling.value);console.log("cadastrado")' >cadastrar token -></button> 
-    <input type="text" if="tokenManual" value="eyJhbGciOiJSUzI1NiIsImtpZCI6IjZhOTA2ZWMxMTlkN2JhNDZhNmE0M2VmMWVhODQyZTM0YThlZTA4YjQiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL2FjY291bnRzLmdvb2dsZS5jb20iLCJhenAiOiI5MDE0MjM2NDY3NS1vZW80aG91YWZrZmw5c2o2ZmNicXQ3MWluanY4djNqai5hcHBzLmdvb2dsZXVzZXJjb250ZW50LmNvbSIsImF1ZCI6IjkwMTQyMzY0Njc1LW9lbzRob3VhZmtmbDlzajZmY2JxdDcxaW5qdjh2M2pqLmFwcHMuZ29vZ2xldXNlcmNvbnRlbnQuY29tIiwic3ViIjoiMTA1NzY0Nzk4MTM4NDk0OTM1MjA2IiwiZW1haWwiOiJlemVxdWluZXd0b25AZ21haWwuY29tIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsIm5iZiI6MTc2NjUzNTE5MywibmFtZSI6IkV6ZXF1aWVsIE1lbG8iLCJwaWN0dXJlIjoiaHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jSXBuMmZjOEdMV1NxYUdETlRqZk82U1BZRy1VVl9MdmNLVVVJLXpLRkd1c0VBX3gwM3cxdz1zOTYtYyIsImdpdmVuX25hbWUiOiJFemVxdWllbCIsImZhbWlseV9uYW1lIjoiTWVsbyIsImlhdCI6MTc2NjUzNTQ5MywiZXhwIjoxNzY2NTM5MDkzLCJqdGkiOiJmYWY4OTk4MzYyZWJmMGNiZmVmMWEwNTFjYzFjNjJkODIxYjNmZDBiIn0.sojG02GOl1OvXsMaVAtoGc5Jl-6B61rGEJLUYaU30ng4RvoczgkxMwD-AFcGbXAlGDuwK8ZYxC2U_CZXwgUTB0BUH7Amx5l_3tmcegGTVNoWwdL4pjPs-P2-9P1w_LI90bWI_EiOOyli4yYTwmGojTfWfBHbBTA4U8ivaC8xdIUuFj1iwE5citJ8xT62AvCvXhnw-LKwtF28oBhrLuiSp6s-VJNzbhyCUJ7sxEoAore-cxcPAKaHWgBI7PCqnqYeQLcMvjWkRDlsv5g-CxSmZEQL7U9AQyjV6fSM3cLBJV61oZK4yNy1ifUH2DQj7Lo9iKthWdSbAOJjVr--Ws_33Q">
-
-    <div id="dadosVindos" style="background:rgba(71, 1, 54, 0.884);">Dados da funçao do GAS chamada</div>
-</div>
-    
-    
-
-
-    
-
-
-
-
-
-  <script>
-
-  // verificarLogin();
-
-  const MEU_CLIENT_ID = '1056228394300-jcihq19qnj9jubd79tjg55guikej4npa.apps.googleusercontent.com';
-  // 1. Inicializa o cliente do Google com suas configurações
-  google.accounts.id.initialize({
-    client_id: MEU_CLIENT_ID,
-    callback: handleCredentialResponse/* ,  login_hint: "@aluno.ifsc.edu.br",  hosted_domain: "aluno.ifsc.edu.br" */
-  });
-
-  // 2. Renderiza o botão de login dentro da sua div 'botaoLogin'
-  google.accounts.id.renderButton(
-    document.getElementById("botaoLogin"),
-    { theme: "outline", size: "large" }  // Opções de customização do botão
-  );
-
-
-
-
-// 3. Define a variável 'email' permanentemente se já tiver credencial salva
-Object.defineProperty(window, 'email', {
-  get() {
-    const savedCredential = localStorage.getItem('google_credential');
-    if (!savedCredential) return null;
-
-    // Decodifica o Token de login retirando o e-mail
-    const data = parseJwt(savedCredential);
-    const mail = data.email;
-    return mail;  // só devolve se tudo ok
-  },
-  configurable: false  // não permite redefinir/remover
-});
-
-
-
-// 4. Executa no login
-function handleCredentialResponse(response) {
-    /////////////Animação de carregamento///////////////
-    document.getElementById('dadosVindos').innerHTML = '<img src="https://cloudfront.codeproject.com/aspnet/1095434/gears.gif" alt="Carregando..." style="max-width:100%; height:auto;"> '
-  
-    // Decodifica o Token de login retirando o e-mail
-    const data = parseJwt(response.credential);           
-
-	////////////////////////////////////////////////////ID Token recebido do login (não modificável e verificável)/////////////////////////////////////////////////////////	
-      Object.defineProperty(window, "id_token", {
-      value: response.credential,
-      writable: true,      // não permite reatribuir        
-      configurable: false,  // não permite redefinir a propriedade        
-      enumerable: true
-    });
-    // console.log("ID Token recebido não modificável:", window.id_token);
-  
-    let mail = data.email;
-
-    // console.log("response.credential_handle: "+ response.credential)
-
-    localStorage.setItem("google_credential", response.credential);
-
-    localStorage.setItem("mail", mail );
-    // verificarLogin();   
-    notificacao('animacao',['https://cdn.pixabay.com/animation/2023/08/15/07/22/07-22-02-443_512.gif',250,15]);
-  
-   /*  enviarArray( function(mail){
-      console.log("Em login: "+mail);
-      document.getElementById("logado").style.display = "flex";
-     
-      document.getElementById('alerta').style.display = 'none'
-    } ). */
-    atualizar(); //"enviarArray" já atualiza os campos de e-mail
-    return mail;
-}
-
-
-
-// 5. Decodifica o Token de login retirando o e-mail
-function parseJwt(token) {
-  const base64Url = token.split('.')[1];
-  const base64   = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-  const json     = decodeURIComponent(atob(base64).split('').map(c =>
-    '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)
-  ).join(''));
-  return JSON.parse(json);
-}
-
-
-
-
-
-
-
-notificacao('animacao',['https://i.ibb.co/KxVsXBwB/Predio-oficial.gif',250,15]);
-
-atualizar();
-  //VERIFICA O TOKEN NO BACK E RETORNA OS DADOS INICIAIS
-  function atualizar(){
-  enviarArray(      function(ini){  //console.log("retornoInicial: ", ini); 
-
-  //////////////////////////// TELA INICIAL ////////////////////////////
-    let iniciacao = '<h2>Nós somos ...</h2>' +
-  '<div id="apresentacao" style="white-space: pre-line;">' + ini.Informações[9][2] + '</div>' +
-  '<hr><br><h2>Fotos</h2>' +
-  '<div class="carousel-wrapper">' + // Início do Wrapper
-    '<button class="scroll-btn btn-left" onclick="scrollGaleria(-1)">❮</button>' +
-    '<div class="fotos" id="galeria-fotos">'; // Adicionei o ID galeria-fotos aqui
-
-  ini.images.forEach(id => {
-    iniciacao += `<img class="galeria-imagem" src="https://lh3.googleusercontent.com/d/${id}" alt="Foto">`;
-  });
-
-  iniciacao += '</div>' + // Fecha .fotos
-      '<button class="scroll-btn btn-right" onclick="scrollGaleria(1)">❯</button>' +
-    '</div>'; // Fecha .carousel-wrapper
-
-  document.getElementById("inicio").innerHTML = iniciacao;
-      
-      document.getElementById("textoRegimentoContainer").innerText = ini.Informações[12][2];
-      localStorage.setItem('API_TELMIA', ini.Informações[13][2]);
-      // localStorage.getItem('API_TELMIA');
-
-  ////////////////////////////FIM TELA INICIAL ////////////////////////////
-
-  ////////////////////////////RODAPÉ COM INFORMAÇÕES DO CONDOMÍNIO ////////////////////////////
-      document.getElementById("rodape").innerHTML = ` 
-      <p>`+
-        `<p><b>Síndico:</b> `+ini.Informações[4][2]+` | <b>WhatsApp:</b> <a href="http://wa.me/`+ ((ini.Informações[5][2]).replace(/\D/g, "")) +`" target="_blank">`+ini.Informações[5][2]+`</a>`+`</p>`+
-        `<p><b>Conselheiros:</b> `+ini.Informações[8][2]+`</p>`+        
-          `<p><b>Canais digitais:</b>
-            <a href="`+ini.Informações[3][2]+`">Site</a> |
-            <a href="`+ini.Informações[2][2]+`">Instagram</a> | `
-            +ini.Informações[7][2]+
-          `</p>`+
-        `<p><b>Telefone / WhatsApp da Guarita:</b> <a href="http://wa.me/`+ ((ini.Informações[6][2]).replace(/\D/g, "")) +`" target="_blank" >`+ini.Informações[6][2]+`</a></p>`+
-        `<p><b>Endereço:&nbsp;</b>`+ini.Informações[0][2]+`<a href="`+ini.Informações[1][2]+`" target="_blank">📍</a></p>`+
-      `</p>`;
-  ////////////////////////////FIM RODAPÉ ////////////////////////////falta o: +ini.Informações[6][2]
-    
-  //////////////////////////// Boas vindas e mudança ////////////////////////////
-  
-  document.getElementById("boas_vindas").innerHTML = `<h2>Boas Vindas</h2>
-    <iframe width="560" height="315" 
-      src="`+ini.Informações[10][2]+`"
-      title="YouTube video player"
-      frameborder="0"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-      allowfullscreen>
-    </iframe>
-    <br><br>
-    <h2>Mudança</h2>
-		  <h4 style="color: gray;margin: 10px;white-space: pre-line;">`+ini.Informações[11][2]+` <br>	</h4>`
-
-  document.getElementById("boas_vindas").style.display = "block";
-
-  // document.getElementById("buenas").src = document.getElementById("video").src =
-  // "https://www.youtube.com/embed/" +  ini.Informações[10][2].split("v=")[1].split("&")[0];
-  //////////////////////////// FIM Vídeo de boas vindas ////////////////////////////
-  
-  
-  //////////////////////////// DOCUMENTOS ////////////////////////////
-  const docs = ini.documents.sort((a, b) => a.name.localeCompare(b.name, 'pt-BR', { numeric: true, sensitivity: 'base' }));
-
-  docs.forEach(d=>{
-    const link = `<a href="${d.url}" class="pdf-link">${d.name.replace(".pdf","")}</a>`;
-
-    if (/^\d{2}\/\d{2}\/\d{4}/.test(d.name)) {
-      docsy.innerHTML += link;   // começa com data
-    } else {
-      docsx.innerHTML += link + ' | ';   // não começa com data
-    }
-  });
-  ////////////////////////////// FIM DOCUMENTOS ////////////////////////////
-
-
-// //////////////////////////// TABELA DE TAREFAS ////////////////////////////
-  const dadosTarefas = ini.Tarefas;
-
-  let htmlTarefas = '<h2>Situação das demandas</h2><br><table id="tabelaTarefas"><tr>' + 
-              dadosTarefas[0].map(h=>`<th>${h}</th>`).join('') + '</tr>';
-  for(let i=1;i<dadosTarefas.length;i++){
-    htmlTarefas += '<tr>' + dadosTarefas[i].map(c=>{
-      if (/^\d{4}-\d{2}-\d{2}T/.test(c)) {  return dataDD_MM_YYYY(c) }
-      return `<td>${c}</td>`;
-    }).join('') + '</tr>';
-  }
-  document.getElementById('tarefas').innerHTML = htmlTarefas  + '</tr></table><br><br>';
-// //////////////////////////// FIM TABELA DE TAREFAS ////////////////////////////
-
-
-
-// //////////////////////////// OPORTUNIDADES DE COMPRA ////////////////////////////
-  const dadosCompra = ini.Negócio_AP;
-
-  let htmlCompra = '<h2>Oportunidades de aquisição / locação:</h2><br><table id="tabelaVenda"><tr>' + 
-              dadosCompra[0].map(h=>`<th>${h}</th>`).join('') + '</tr>';
-  for(let i=1;i<dadosCompra.length;i++){
-  htmlCompra += '<tr>' + dadosCompra[i].map((c,idx)=>{
-
-    // Coluna VALOR
-    if (idx === 8) {
-      return `<td style="min-width:140px;">R$ ${Number(c).toLocaleString("pt-BR",{minimumFractionDigits:2})}</td>`;
-    }
-
-    // E-mail (opção de editar)   document.getElementById('verEMail').innerText
-    if (idx === 10) {
-      return `<td style="min-width:200px;"><a href="mailto:${c}" target="_blank">${c}</a>`+
-        ((c == document.getElementById('verEMail').innerText)?"<span onclick='editOport("+i+")' style='cursor: pointer;'> ✏️</span>":"")+
-        `</td>`;
-    }
-
-
-    // Coluna CONTATO
-    if (idx === 9) {
-      const tel = String(c);
-      const num = tel.replace(/\D/g,'');
-      const formatado = `(${num.slice(0,2)}) ${num.slice(2,7)}-${num.slice(7)}`;
-      return `<td style="min-width:160px;"><a href="https://wa.me/55${num}" target="_blank">${formatado}</a></td>`;
-    }
-
-    return `<td>${c}</td>`;
-  }).join('') + '</tr>';
-}
-  document.getElementById('vendaAP').innerHTML = htmlCompra  + '</tr></table><br><br>';
-// //////////////////////////// fim OPORTUNIDADES DE COMPRA ////////////////////////////
-
-
-
-
-
-
-// //////////////////////////// SERVIÇOS ////////////////////////////
-  const dadosServico = ini.Serviços;
-
-  let htmlServico = '<h2>Serviços prestados por moradores:</h2><br><table id="tabelaServicos"><tr>' + 
-              dadosServico[0].map(h=>`<th>${h}</th>`).join('') + '</tr>';
-  for(let i=1;i<dadosServico.length;i++){
-  htmlServico += '<tr>' + dadosServico[i].map((c,idx)=>{
-
-
-    // Coluna CONTATO
-    if (idx === 2) {
-      const tel = String(c);
-      const num = tel.replace(/\D/g,'');
-      const formatado = `(${num.slice(0,2)}) ${num.slice(2,7)}-${num.slice(7)}`;
-      return `<td><a href="https://wa.me/55${num}" target="_blank">${formatado}</a></td>`;
-    }
-
-    return `<td>${c}</td>`;
-  }).join('') + '</tr>';
-}
-  document.getElementById('servicos').innerHTML = htmlServico  + '</tr></table><br><br>';
-// //////////////////////////// fim SERVIÇOS ////////////////////////////
-
-
-
-
-// //////////////////////////// GRUPOS ////////////////////////////
-  const dadosGrupos = ini.Grupos;
-
-  let htmlGrupos = '<h2>Links de grupos e comunidades:</h2><br><table id="tabelaGrupos"><tr>' + 
-              dadosGrupos[0].map(h=>`<th>${h}</th>`).join('') + '</tr>';
-  for(let i=1;i<dadosGrupos.length;i++){
-  htmlGrupos += '<tr>' + dadosGrupos[i].map((c,idx)=>{
-
-
-    // Coluna CONTATO
-    if (idx === 1) {
-      return `<td><a href="`+String(c)+`" target="_blank">link de ingresso</a></td>`;
-    }
-
-    return `<td>${c}</td>`;
-  }).join('') + '</tr>';
-}
-  document.getElementById('gruposMoradores').innerHTML = htmlGrupos  + '</tr></table><br><br>';
-// //////////////////////////// fim GRUPOS ////////////////////////////
-
-
-
-
-// //////////////////////////// NOTÍCIAS ////////////////////////////
-      
-  const dadosNews = ini.Notícias;
-// console.log("dadosDuvidas: ", dadosNews); 
-
-  let htmlNews = `<h2>Novidades e relatos:</h2><br>
-        `
-
-          /*         <div class="news">
-          <h3>Inauguração do salão de festas</h3>
-          <p>No dia 24/03/2025 às 19h houve ............</p>
-        </div> */
-         
-
-
-        '<h2>Atividades de grupo e comunidades:</h2><br><table id="tabelaNews"><tr>' + 
-              dadosNews[0].map(h=>`<th>${h}</th>`).join('') + '</tr>';
-
-  for(let i=1;i<dadosNews.length;i++){
-    htmlNews += "<div class='news'>"+
-                "<h3  style='text-decoration: underline overline;'><li><span style='color: hsl(197, 84%, 32%);/* font-size: 10px; */'>" + dataDD_MM_YYYY(dadosNews[i][0]) +
-                '</span>: ' + dadosNews[i][1] + '</li> </h3><br>'+
-                '<p>' + dadosNews[i][2] + '</p></div>';
-}
-
-
-  document.getElementById('news').innerHTML = htmlNews ;
-// //////////////////////////// fim NOTÍCIAS ////////////////////////////
-
-
-
-
-
-// //////////////////////////// DÚVIDAS FREQUENTES ////////////////////////////
-  const dadosDuvidas = ini.Dúv_Freq;
-
-// document.getElementById('duvFreq').innerHTML = "Aqui vai o HTML de saída das dúvidas frequentes.";
-
-
-
-renderizarDuvidas(dadosDuvidas);
-
-
-/*   let htmlDuvidas = '<h2>Links de grupos e comunidades:</h2><br><table id="tabelaDuvidas"><tr>' + 
-              dadosDuvidas[0].map(h=>`<th>${h}</th>`).join('') + '</tr>';
-  for(let i=1;i<dadosDuvidas.length;i++){
-  htmlDuvidas += '<tr>' + dadosDuvidas[i].map((c,idx)=>{
-
-
-    // Coluna CONTATO
-    if (idx === 1) {
-      return `<td><a href="`+String(c)+`" target="_blank">link de ingresso</a></td>`;
-    }
-
-    return `<td>${c}</td>`;
-  }).join('') + '</tr>';
-}
-  */
-// //////////////////////////// fim DÚVIDAS FREQUENTES ////////////////////////////
-
-
-
-
-
-// //////////////////////////// PREENCHER MORADOR ////////////////////////////
-      
-  const dadosMorador = ini.moradorEncontrado;
-  // alert("Dados morador: "+JSON.stringify(dadosMorador));  
-
-   if(dadosMorador.length != 0){  
-    distribuirCampos(dadosMorador);
-    if(dadosMorador[1][8] == "Proprietário"){
-      document.getElementById("cadastrarOportunidade").style.display = "block";
-    }
-   };
-
-
-
-
-
-
-
-
-
-  // Função para distribuir os dados nos campos
-  function distribuirCampos(dados) {
-
-      let torreAP = dados[0][8].split("_"); // Exemplo de dado: "Torre_Apto"
-      document.getElementById("torreCadastro").value = torreAP[0]; // torre
-      document.getElementById("apCadastro").value = torreAP[1]; // apartamento
-      document.getElementById("apSituacao").value = dados[1][8]; // Situação (proprietário/inquilino)
-
-      // Listas auxiliares
-      let listaMoradores = [];
-      let listaVeiculos = [];
-      let listaPets = [];
-
-      // Processa os dados brutos
-      dados.forEach(linha => {
-          // Morador (indices 0 a 3) - Se tiver nome
-          if (linha[0] && linha[0].trim() !== "") {
-              listaMoradores.push({ nome: linha[0], email: linha[1], tel: linha[2], ano: linha[3] });
-          }
-          // Veículo (indices 5 a 7) - Se tiver placa
-          if (linha[5] && linha[5].trim() !== "") {
-              listaVeiculos.push({ placa: linha[5], modelo: linha[6], cor: linha[7] });
-          }
-          // Pet (indices 9 a 11) - Se tiver espécie
-          if (linha[9] && linha[9].trim() !== "") {
-              listaPets.push({ especie: linha[9], raca: linha[10], nome: linha[11], foto: linha[12] });
-          }
+      document.querySelectorAll(".google-btn-slot").forEach(slot => {
+        slot.innerHTML = "";
+        google.accounts.id.renderButton(slot, {
+          theme: "outline",
+          size: "medium",
+          shape: "pill",
+          text: "signin_with"
+        });
       });
-
-      // 1. Preencher Moradores
-      const containerM = document.getElementById('moradoresContainer');
-      // Reseta para ter apenas o primeiro campo (remove extras anteriores)
-      while (containerM.children.length > 1) {
-          containerM.lastElementChild.remove();
-      }
-
-      listaMoradores.forEach((m, i) => {
-          // Se não for o primeiro, cria novo campo clicando no botão existente
-          if (i > 0) document.getElementById('addMorador').click();
-          
-          let divs = containerM.querySelectorAll('.morador');
-          let el = divs[i];
-          if (el) {
-              if(el.querySelector('[name="morador_nome[]"]')) el.querySelector('[name="morador_nome[]"]').value = m.nome;
-              if(el.querySelector('[name="morador_email[]"]')) el.querySelector('[name="morador_email[]"]').value = m.email;
-              if(el.querySelector('[name="morador_telefone[]"]')) el.querySelector('[name="morador_telefone[]"]').value = m.tel;
-              if(el.querySelector('[name="morador_nascimento[]"]')) el.querySelector('[name="morador_nascimento[]"]').value = m.ano;
-          }
-      });
-
-      // 2. Preencher Pets
-      const checkPet = document.getElementById('hasPet');
-      const containerP = document.getElementById('petsContainer');
-      
-      // Limpa container para evitar duplicidade na redistribuição
-      containerP.innerHTML = '';
-      
-      if (listaPets.length > 0) {
-          // Garante que a seção está visível
-          if (!checkPet.checked) {
-              checkPet.checked = true;
-              checkPet.dispatchEvent(new Event('change')); // Dispara evento original para mostrar div
-          }
-          // Como o evento 'change' pode adicionar um campo vazio automaticamente, limpamos de novo para garantir ordem correta
-          containerP.innerHTML = ''; 
-
-          // Cria os campos necessários
-          listaPets.forEach(() => document.getElementById('addPet').click());
-
-          // Preenche
-          let divsP = containerP.querySelectorAll('.pet');
-          listaPets.forEach((p, i) => {
-              let el = divsP[i];
-              if (el) {
-                  if(el.querySelector('[name="pet_tipo[]"]')) el.querySelector('[name="pet_tipo[]"]').value = p.especie;
-                  if(el.querySelector('[name="pet_raca[]"]')) el.querySelector('[name="pet_raca[]"]').value = p.raca;
-                  if(el.querySelector('[name="pet_nome[]"]')) el.querySelector('[name="pet_nome[]"]').value = p.nome;
-                  if(el.querySelector('[name="pet_foto[]"]')) el.querySelector('[name="pet_foto[]"]').value = p.foto;
-              }
-          });
-      } else {
-          // Se não tem pets, desmarca (opcional)
-          if (checkPet.checked) {
-            checkPet.checked = false;
-            checkPet.dispatchEvent(new Event('change'));
-          }
-      }
-
-      // 3. Preencher Veículos
-      const checkVehicle = document.getElementById('hasVehicle');
-      const containerV = document.getElementById('vehiclesContainer');
-      
-      containerV.innerHTML = '';
-
-      if (listaVeiculos.length > 0) {
-          if (!checkVehicle.checked) {
-              checkVehicle.checked = true;
-              checkVehicle.dispatchEvent(new Event('change'));
-          }
-          containerV.innerHTML = '';
-
-          listaVeiculos.forEach(() => document.getElementById('addVehicle').click());
-
-          let divsV = containerV.querySelectorAll('.vehicle');
-          listaVeiculos.forEach((v, i) => {
-              let el = divsV[i];
-              if (el) {
-                  if(el.querySelector('[name="veiculo_placa[]"]')) el.querySelector('[name="veiculo_placa[]"]').value = v.placa;
-                  if(el.querySelector('[name="veiculo_modelo[]"]')) el.querySelector('[name="veiculo_modelo[]"]').value = v.modelo;
-                  if(el.querySelector('[name="veiculo_cor[]"]')) el.querySelector('[name="veiculo_cor[]"]').value = v.cor;
-              }
-          });
-      } else {
-          if (checkVehicle.checked) {
-            checkVehicle.checked = false;
-            checkVehicle.dispatchEvent(new Event('change'));
-          }
-      }
-  }
-
-
-
-
-  // document.getElementById('news').innerHTML = htmlNews ;
-// //////////////////////////// fim PREENCHER MORADOR ////////////////////////////
-/* 
-
-  console.log(
-        "Endereço: ", ini.Informações[0][2]    +"\n"+
-        "Link mapa: ", ini.Informações[1][2]    +"\n"+
-        "Facebook:: ", ini.Informações[2][2]    +"\n"+
-        "Instagram: ", ini.Informações[3][2]    +"\n"+
-        "Site: ", ini.Informações[4][2]    +"\n"+
-        "Síndico: ", ini.Informações[5][2]    +"\n"+
-        "telefone: ", ini.Informações[6][2]    +"\n"+
-        "E-mail: ", ini.Informações[7][2]    +"\n"+
-        "Conselheiros: ", ini.Informações[8][2]    +"\n"+
-
-        "Texto de apresentação: ", ini.Informações[9][2]    +"\n"+
-    
-        "Link vídeo boas vindas/instruções:", ini.Informações[10][2]    +"\n"+
-        "Texto de orientação de mudança:", ini.Informações[11][2]    +"\n"+
-
-
-    "Negócio AP", ini.Negócio_AP[1]    +"\n"
-  ); */
-        document.getElementById('dadosVindos').innerHTML = JSON.stringify(ini);
-        document.getElementById("deixarSessao").style.display = "block";
-        
-        
-
-
-        //Carrega imagens e documentos da pasta independentemente do login ser válido
-        // console.log("Falta fazer esses dados virarem as imagens e documentos em ordem alfabética (cada um no seu campo): "+retornoInicial)
-        
-      // if(retornoInicial == "Login Ausente."){  // Autenticação falhou.        
-      //   console.log("Autenticação falhou. Solicitando login via Google.");
-      //   // document.getElementById("botaoLogin").style.display = "block"; 
-      //   // [...document.getElementsByClassName("g_id_signin")].forEach(e => e.style.display = "block");
-      // }else{ /* COMANDO PARA MOSTRAR O BALÃO DE LOGIN DO GOOGLE */ 
-      //   document.getElementById('dadosVindos').innerHTML = JSON.stringify(retornoInicial);
-      //   document.getElementById("deixarSessao").style.display = "block";
-      //   // document.getElementById("botaoLogin").style.display = "none";     
-      //   // [...document.getElementsByClassName("g_id_signin")].forEach(e => e.style.display = "none");
-      // }      
-    
-    
-    
-    
-      function dataDD_MM_YYYY(c){
-          const d = new Date(c);
-          const dd = String(d.getDate()).padStart(2,'0');
-          const mm = String(d.getMonth()+1).padStart(2,'0');
-          const yyyy = String(d.getFullYear());
-          return `<td>${dd}/${mm}/${yyyy}</td>`;
-      
-      }
-    
-    
-    
-
-
-      document.getElementById("alerta").style.display = "none"; //Sumir animação
-
     }
 
-  ).dadosIniciais();
-  }
+    function handleCredentialResponse(response) {
+      if (!response || !response.credential) return;
+      localStorage.setItem(STORAGE_TOKEN_KEY, response.credential);
+      mostrarToast("Login realizado! Carregando seus dados...", "success");
+      carregarDadosIniciais(true);
+    }
 
+    function sair() {
+      localStorage.removeItem(STORAGE_TOKEN_KEY);
+      localStorage.removeItem("google_credential"); // limpa chave antiga, se existir
+      state.email = "";
+      state.isProprietario = false;
+      state.isPortaria = false;
+      atualizarInterfaceLogin("");
+      resetarFormularioCadastro();
+      renderizarOportunidades();
+      mostrarToast("Você saiu da sua conta.", "info");
+    }
 
+    function atualizarInterfaceLogin(email) {
+      state.email = email || "";
+      const logado = Boolean(state.email);
 
+      document.getElementById("verEMail").textContent = state.email;
+      document.getElementById("userPill").classList.toggle("visible", logado);
+      document.getElementById("googleBtnHeader").style.display = logado ? "none" : "block";
+      document.getElementById("linkPortariaTop").classList.toggle("visible", logado && state.isPortaria);
 
+      // Sugestões
+      document.getElementById("sugestLoginCallout").style.display = logado ? "none" : "flex";
+      document.getElementById("formSugestao").style.display = logado ? "block" : "none";
+      document.getElementById("mailideia").value = state.email;
 
+      // Cadastro
+      document.getElementById("cadastroLoginCallout").style.display = logado ? "none" : "flex";
+      document.getElementById("residentForm").style.display = logado ? "block" : "none";
+      const inputMailPrincipal = document.querySelector('#moradoresContainer .morador input[name="morador_email[]"]');
+      if (inputMailPrincipal) inputMailPrincipal.value = state.email;
 
+      // Oportunidades
+      document.getElementById("oportLoginCallout").style.display = logado ? "none" : "flex";
+      document.getElementById("btnNovoAnuncio").style.display = (logado && state.isProprietario) ? "inline-flex" : "none";
+      document.getElementById("oportNaoPropAviso").style.display = (logado && !state.isProprietario) ? "block" : "none";
+      if (!logado) {
+        document.getElementById("cardFormOportunidade").style.display = "none";
+        document.getElementById("cadastroEncontradoAviso").style.display = "none";
+      }
+    }
 
+    /* ==========================================================================
+     * COMUNICAÇÃO COM GOOGLE APPS SCRIPT
+     * ========================================================================== */
+    async function chamarBackend(tipo, dados = []) {
+      const token = localStorage.getItem(STORAGE_TOKEN_KEY) || localStorage.getItem("google_credential") || "";
+      const formData = new FormData();
+      formData.append("payloadJson", JSON.stringify({ tipo, dados, token }));
 
+      const resp = await fetch(GAS_WEBAPP_URL, { method: "POST", body: formData });
+      if (!resp.ok) {
+        throw new Error(`Erro de conexão com o servidor (${resp.status}).`);
+      }
+      const data = await resp.json();
 
+      if (data.status === "unauthorized") {
+        localStorage.removeItem(STORAGE_TOKEN_KEY);
+        atualizarInterfaceLogin("");
+        throw new Error(extrairMensagem(data.message) || "Sessão expirada. Faça login novamente.");
+      }
 
+      if (data.status !== "success") {
+        throw new Error(extrairMensagem(data.message) || "Não foi possível completar a operação.");
+      }
 
-
-
-
-function scrollGaleria(direcao) {
-  const galeria = document.getElementById('galeria-fotos');
-  const scrollAmount = 300; // Quantidade de pixels que corre por clique
-  
-  galeria.scrollBy({
-    left: direcao * scrollAmount,
-    behavior: 'smooth'
-  });
-}
-
-
-
-
-
-
-
-
-function sair(){
-  localStorage.removeItem("google_credential");
-  document.getElementById("logado").style.display = "none";
-  document.getElementById('residentForm').style.display = 'none';
-  document.getElementById('formOportunidade').style.display='none'; 
-
-  habilitarSugestao(false);
-  // document.getElementById("botaoLogin").style.display = "block";
-  [...document.getElementsByClassName("g_id_signin")].forEach(e => e.style.display = "block");
-  document.getElementById('residentForm').style.display = 'block';
-  document.getElementById('cadastroLabelLogin').style.display = 'block';
-  document.getElementById('oportLabelLogin').style.display = 'block';
-  document.getElementById('sugestLabelLogin').style.display = 'block';
-  document.getElementById("verEMail").innerHTML = "";   //E-mail visível
-  document.getElementById('dadosVindos').innerHTML = "";     //EDITAR
-//   document.getElementById("listaEMail").innerHTML = "";   //Lista de e-mails de adm     //EDITAR
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////COMUNICAÇÃO COM GAS//////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-    
-function enviarArray(funcaoQueRecebeDeVolta) {//alert(funcaoQueRecebeDeVolta)
-
-	let saida;
-  return new Proxy({}, {
-    get(target, funcao) {
-      return function(...args) {
-          let dadosDoHTML = args;
-          //(typeof window[funcao] === 'function') ? window[funcao](...args) : undefined;
-          // console.log("Dados Enviados Do HTML: "+dadosDoHTML)
-          //////////id: se não tiver "id_token" do Google envia do link "https://www.......?padrao" o texto: "padrao".
-          let usuario = window.id_token || location.search.slice(1), token = localStorage.getItem('google_credential');/* || "padrao"*/; //CORRIGIR: excluir opção "padrao"
-          let jsonParaEnviar = { tipo: funcao, dados: dadosDoHTML, token:  token  };
-          // console.log("jsonParaEnviar: "+JSON.stringify(jsonParaEnviar))
-          //document.getElementById('output').innerText = JSON.stringify(jsonParaEnviar);
-      
-      
-      
-          /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-          /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-          /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-          /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-          /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////		
-          const mensagemRespostaDiv = document.getElementById('mensagemResposta');
-          let saida;
-          mensagemRespostaDiv.innerHTML = 'Enviando dados...';
-          mensagemRespostaDiv.className = 'mensagem-info';
-
-          const formData = new FormData();
-          // É crucial converter o objeto JSON em uma string para enviá-lo corretamente via FormData.
-          formData.append('payloadJson', JSON.stringify(jsonParaEnviar));
-                  
-          const teste = (location.search.slice(1) == "teste"), 
-                back = (teste)?"https://script.google.com/macros/s/AKfycbxBz7h3pmIJll6C_YRgy3wmVz54kuy6cuajYwwSN1PjTSFp4Uo84xiAhT720_XhyMf4/exec":
-                            "https://script.google.com/macros/s/AKfycby2wpADWJVSXEGekpryz0XezFG3wBTOhshid-6ZV3pTD-RSPHb1KNmq_xzEKtDn94LX/exec";
-          if(teste) {document.getElementById("controleInicio").style.display = "block";}
-
-          //   console.log(back)
-
-          fetch(back, {
-              method: 'POST',
-              body: formData
-          })
-          .then(response => {
-              if (!response.ok) {
-                  return response.text().then(text => {
-                      throw new Error(`Erro do servidor (Status: ${response.status}): ${text || 'Sem detalhes.'}`);
-                  });
-              }
-              return response.json();
-          })
-          .then(data => {  ////////////Volta de dados//////////
-              // console.log('Resposta do GAS:', data);
-              if (data.status === "success") { ////////////////// Exibe os dados retornados pelo GAS se der certo./////////
-                // document.getElementById("user-info").innerHTML = data.email;
-                //console.log("data.email: "+data.email);
-                if(data.email){
-                  // console.log("LOGADO: "+data.email);
-                  document.getElementById("verEMail").innerHTML = data.email;
-                  document.getElementById("mailideia").value = data.email;
-                  document.getElementById("mailcadastro").value = data.email;
-                  document.getElementById("logado").style.display = "flex";
-                  [...document.getElementsByClassName("g_id_signin")].forEach(e => e.style.display = "none");
-                  document.getElementById('residentForm').style.display = 'block';
-                  document.getElementById('cadastroLabelLogin').style.display = 'none';
-                  document.getElementById('sugestLabelLogin').style.display = 'none';
-                  document.getElementById('oportLabelLogin').style.display = 'none';
-                  habilitarSugestao(true);
-                }
-                else{
-                  // console.log("NÃO LOGADO: "+data.email);
-                  [...document.getElementsByClassName("g_id_signin")].forEach(e => e.style.display = "block");
-                  document.getElementById('cadastroLabelLogin').style.display = 'block';
-                  document.getElementById('sugestLabelLogin').style.display = 'block';
-                  document.getElementById('oportLabelLogin').style.display = 'block';
-                  document.getElementById('residentForm').style.display = 'none';
-                  habilitarSugestao(false);
-                }
-                
-
-                saida = JSON.parse(data.message || '["ok"]');  //console.log("saida: "+saida);
-                // document.getElementById('mensagemTeste').innerText = "Pelo meio: "+saida;
-                funcaoQueRecebeDeVolta(saida);//Chama funcaoQueRecebeDeVoltaNoHTML(retorno) {}
-                mensagemRespostaDiv.innerHTML = "VEIO"/*. O que foi: "+ data.dadosEnviados*/;
-              } 
-              else { ///////////// Exibe os dados retornados pelo GAS se der errado./////////
-                  mensagemRespostaDiv.innerHTML = `Erro: ${data.message || 'Ocorreu um problema ao processar a resposta.'}`;
-                  //console.log(`Erro: ${data.message || 'Ocorreu um problema ao processar a resposta.'}`);
-              }
-          })
-          .catch(error => {  /////////////Exibe erros se caso nem envie/////////////
-              console.error('Erro ao enviar os dados:', error);
-              mensagemRespostaDiv.innerHTML = `Erro na comunicação: ${error.message}`;
-          });
-
-
+      return {
+        email: data.email || "",
+        payload: JSON.parse(data.message || "null")
       };
     }
-  });
-    
 
-  
-}
+    function extrairMensagem(msgStr) {
+      try { return JSON.parse(msgStr); } catch { return msgStr; }
+    }
 
+    async function carregarDadosIniciais(exibirLoader = false) {
+      if (exibirLoader) setLoading(true, "Carregando informações do condomínio...");
+      try {
+        const res = await chamarBackend("dadosIniciais");
+        const ini = res.payload || {};
 
-      
+        state.isProprietario = Boolean(ini.isProprietario);
+        state.isPortaria = Boolean(ini.isPortaria);
+        state.iaDisponivel = ini.info ? ini.info.iaDisponivel !== false : true;
 
+        atualizarInterfaceLogin(res.email);
+        renderizarQuemSomos(ini.info, ini.images || []);
+        renderizarRodape(ini.info);
+        renderizarBoasVindas(ini.info);
+        renderizarDocumentos(ini.documents || []);
+        renderizarDuvidas(ini.Dúv_Freq || []);
+        renderizarTarefas(ini.Tarefas || []);
+        state.oportunidades = ini.Negócio_AP || [];
+        renderizarOportunidades();
+        renderizarGrupos(ini.Grupos || []);
+        renderizarNoticias(ini.Notícias || []);
+        renderizarServicos(ini.Serviços || []);
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////  
-////////////////////////////////////////////////////////////////////////////////////////////////////////////  
-////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////NOTIFICAÇÕES////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////  
-////////////////////////////////////////////////////////////////////////////////////////////////////////////  
-////////////////////////////////////////////////////////////////////////////////////////////////////////////  
-// notificacao('aviso',['Atualização de questão!','A questão foi atualizada pois você deixou a página.',5])
-// notificacao('animacao',['https://cdn.pixabay.com/animation/2023/08/15/07/22/07-22-02-443_512.gif',250,15]);
-// notificacao('confirm', ['Alguma coisa deu errado!!!', ''/*'Deseja tentar a atividade outra vez?'+'<br><br> (feedback: '+ feedback[2]+')'*/, [ ['Voltar 15s e refazer','refazerQestaoViAu()'],   //Volta 15s e repete a pergunta ['Fazer depois',`avaliarVD('pular');`] ]]);
-
-
-
-
-
-    //Contador de tempo da notificação (fora da função para todas as chamadas por ele terem o mesmo relógio contador)
-    var contadorNotif = -2; 
-
-    function notificacao(tipo,dados) {      
-        /*tipo:   Animacao =>('animacao',[https://imagem.gif,tamanho,tempo limite]), 
-                  Aviso =>('aviso',[titulo,mensagem,tempo de exibição em segundos]) ou  
-                  Confirmação =>('confirm',[titulo,mensagem,botoesArray:[[nome,ação],...]])  
-                  Ocultar notificação => ('cancelar')       */ 
-
-      const alerta = document.getElementById('alerta');
-      alerta.style.display = 'block';
-
-      //Contador de tempo da notificação
-       clearInterval(contadorNotif);
-          
-      //Fechar ao clicar fora
-      alerta.addEventListener('click', (e) => { if (e.target === alerta) { alerta.style.display = 'none';}   });      
-      
-
-
-
-
-      switch (tipo) { 
-          case "animacao": 
-            // document.body.style.cursor = "wait";
-            alerta.innerHTML = 
-              `<img id="animac" src="` + dados[0] + `" alt="CARREGANDO">`;
-             document.getElementById('animac').style.cssText = `position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);width:`+ ((dados[1]!=undefined)?dados[1]:300) +`px;`;
-
-            //Não fechar ao clicar fora da animação
-            alerta.addEventListener('click', (e) => {
-              if (e.target === alerta) { alerta.style.display = 'block'; }
-            });      
-
-
-            // Sumir notificação após um "tempo limite"
-            /* contadorNotif = setInterval(function() {
-              dados[2]--;
-              //Sumir caixa na quantidade de segundos definida
-              if (dados[2] < 0 && alerta.style.display == 'block') {
-                clearInterval(contadorNotif); // Parar o contador
-                notificacao('aviso',['Tempo excedido!','O tempo de espera longo.<br>Recarregue a página.',60]);
-                // alerta.style.display = 'none';
-                
-              }
-            }, 1000); */
-
-
-              
-          break;
-
-          case "aviso": 
-            alerta.innerHTML = 
-            `<div class="conteudoNotif" onmousedown="moverNotif(event)">
-              <div id="fillNotif">
-                <h2 class="titulo">` + dados[0] + `</h2>
-                <p class="mensagem">` + dados[1] + `</p>
-                <button id="okNotif">Ok! (<span id="contador">` + dados[2] + `</span> s)</button>
-                
-              </div>
-            </div>`; 
-
-                  //Fechar ao clicar fora
-            const okNotif = document.getElementById('okNotif');
-            okNotif.addEventListener('click', (e) => { if (e.target === okNotif) { alerta.style.display = 'none'; document.body.style.cursor = "auto";}   }); 
-
-            //Fechar ao clicar 'ENTER'
-            document.onkeypress = function(e) {
-              // e = e || window.event;
-              if (e.key === 'Enter') {
-                  document.getElementById('okNotif').click();document.body.style.cursor = "auto";
-              }
-            };
-
-
-            // Atualizar o contador a cada segundo
-            contadorNotif = setInterval(function() {
-              dados[2]--;
-              document.getElementById('contador').textContent = dados[2];
-            //Sumir caixa na quantidade de segundos definida
-              if (dados[2] < 0) {
-                clearInterval(contadorNotif); // Parar o contador
-                alerta.style.display = 'none';
-                document.body.style.cursor = "auto";
-              }
-            }, 1000);
-          break; 
-
-          case "confirm":  
-            // document.body.style.cursor = "wait";
-            var botoesNotif = ""; 
-              
-            for(var i=0; i < dados[2].length;i++){
-              botoesNotif += `<button onclick=` + dados[2][i][1] + `>` + dados[2][i][0] + `</button>`;      
-            }
-          
-            alerta.innerHTML = 
-            `<div class="conteudoNotif" onmousedown="moverNotif(event)">
-              <h2 class="titulo">` + dados[0] + `</h2>
-              <p class="mensagem">` + dados[1] + `</p>
-              <div class="botoes">` + 
-              botoesNotif 
-              + `
-                <span onclick=""></span>
-              </div>
-            </div>`;       
-          break;  
-
-          case "cancelar":  
-              document.getElementById('alerta').style.display='none';
-          break; 
-          
-          default: 
-          break; 
+        if (ini.moradorEncontrado) {
+          preencherFormularioMorador(ini.moradorEncontrado);
+          // Também pré-preenche torre e ap na aba de sugestões
+          document.getElementById("torreideia").value = ini.moradorEncontrado.torre || "";
+          document.getElementById("apideia").value = ini.moradorEncontrado.apartamento || "";
+        } else if (res.email) {
+          resetarFormularioCadastro();
         }
-  
+      } catch (err) {
+        console.error(err);
+        mostrarToast(err.message || "Erro ao carregar dados do portal.", "error");
+      } finally {
+        if (exibirLoader) setLoading(false);
+      }
     }
 
+    /* ==========================================================================
+     * RENDERIZADORES DE SEÇÕES
+     * ========================================================================== */
+    function renderizarQuemSomos(info, imagens) {
+      const texto = (info && info.apresentacao) || "Bem-vindo ao Residencial Torres de San Telmo!";
+      document.getElementById("apresentacaoTexto").textContent = texto;
 
+      state.imagens = imagens.map(img => typeof img === "string" ? { id: img, name: "Foto" } : img);
+      const track = document.getElementById("galeria-fotos");
+      if (state.imagens.length === 0) {
+        track.innerHTML = `<div class="empty-state" style="width:100%;">Nenhuma foto encontrada na pasta do condomínio.</div>`;
+        return;
+      }
 
-
-
-
-
-
-
-
-
-  var isDragging = false, offsetX, offsetY;
-
-  function moverNotif(e) {
-    isDragging = true;
-    var conteudoNotif = document.querySelector('.conteudoNotif');
-    offsetX = e.clientX - conteudoNotif.getBoundingClientRect().left;
-    offsetY = e.clientY - conteudoNotif.getBoundingClientRect().top;
-    document.addEventListener('mousemove', onMouseMove);
-    document.addEventListener('mouseup', onMouseUp);
-  };
-
-  function onMouseMove(e) {
-    if (isDragging) {
-      var conteudoNotif = document.querySelector('.conteudoNotif');
-      conteudoNotif.style.left = e.clientX - offsetX + 'px';
-      conteudoNotif.style.top = e.clientY - offsetY + 'px';
-      conteudoNotif.style.transform = 'none'; // Remove a transformação para permitir o movimento
+      track.innerHTML = state.imagens.map((img, i) => `
+        <img
+          src="https://lh3.googleusercontent.com/d/${encodeURIComponent(img.id)}"
+          alt="${escapeHtml(img.name || 'Foto do condomínio')}"
+          loading="lazy"
+          onclick="abrirLightbox(${i})"
+        >
+      `).join("");
     }
-  }
 
-  function onMouseUp() {
-    isDragging = false;
-    document.removeEventListener('mousemove', onMouseMove);
-    document.removeEventListener('mouseup', onMouseUp);
-  }
+    function scrollGaleria(direcao) {
+      const galeria = document.getElementById("galeria-fotos");
+      galeria.scrollBy({ left: direcao * 340, behavior: "smooth" });
+    }
 
+    function abrirLightbox(idx) {
+      if (!state.imagens.length) return;
+      state.lightboxIndex = idx;
+      atualizarLightbox();
+      document.getElementById("meuLightbox").classList.add("open");
+    }
 
+    function fecharLightbox() {
+      document.getElementById("meuLightbox").classList.remove("open");
+    }
 
+    function mudarLightbox(delta) {
+      const total = state.imagens.length;
+      if (!total) return;
+      state.lightboxIndex = (state.lightboxIndex + delta + total) % total;
+      atualizarLightbox();
+    }
 
-</script>
+    function atualizarLightbox() {
+      const img = state.imagens[state.lightboxIndex];
+      document.getElementById("lightboxImg").src = `https://lh3.googleusercontent.com/d/${encodeURIComponent(img.id)}`;
+      document.getElementById("lightboxCounter").textContent = `${state.lightboxIndex + 1} de ${state.imagens.length}`;
+    }
+
+    /* --- DOCUMENTOS --- */
+    function renderizarDocumentos(docs) {
+      const principaisEl = document.getElementById("docsPrincipais");
+      const atasEl = document.getElementById("atasMenu");
+      principaisEl.innerHTML = "";
+      atasEl.innerHTML = "";
+
+      const principais = [];
+      const atas = [];
+
+      docs.forEach(d => {
+        const nomeLimpo = String(d.name || "").replace(/\.pdf$/i, "");
+        if (/^\d{2}\/\d{2}\/\d{4}/.test(nomeLimpo)) {
+          atas.push({ ...d, nomeLimpo });
+        } else {
+          principais.push({ ...d, nomeLimpo });
+        }
+      });
+
+      // Ordena atas da mais recente para a mais antiga
+      atas.sort((a, b) => extrairTimestampDataBR(b.nomeLimpo) - extrairTimestampDataBR(a.nomeLimpo));
+
+      principais.forEach(d => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "doc-chip";
+        btn.textContent = "📄 " + d.nomeLimpo;
+        btn.onclick = () => abrirDocumento(d.url, d.nomeLimpo, btn);
+        principaisEl.appendChild(btn);
+      });
+
+      document.getElementById("atasCount").textContent = String(atas.length);
+      if (atas.length === 0) {
+        atasEl.innerHTML = `<div style="padding:12px; color:var(--text-muted); font-size:0.85rem;">Nenhuma ata cadastrada.</div>`;
+      } else {
+        atas.forEach(d => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "ata-item";
+          btn.textContent = d.nomeLimpo;
+          btn.onclick = () => {
+            abrirDocumento(d.url, d.nomeLimpo, btn);
+            document.getElementById("atasDropdown").classList.remove("open");
+          };
+          atasEl.appendChild(btn);
+        });
+      }
+    }
+
+    function toggleAtasMenu(e) {
+      e.stopPropagation();
+      document.getElementById("atasDropdown").classList.toggle("open");
+    }
+
+    function abrirDocumento(url, titulo, btnEl) {
+      document.querySelectorAll("#docs .doc-chip, #docs .ata-item").forEach(el => el.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+
+      const embedUrl = converterDriveEmbed(url);
+      document.getElementById("pdfTitulo").textContent = titulo;
+      document.getElementById("pdfNovaAba").href = url;
+      document.getElementById("pdfViewer").src = embedUrl;
+      document.getElementById("pdfPlaceholder").style.display = "none";
+      document.getElementById("pdfViewerBox").style.display = "block";
+    }
+
+    function converterDriveEmbed(url) {
+      const m = String(url || "").match(/\/file\/d\/([^/]+)/);
+      return m ? `https://drive.google.com/file/d/${m[1]}/preview` : url;
+    }
+
+    function extrairTimestampDataBR(str) {
+      const m = String(str || "").match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+      if (!m) return 0;
+      return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1])).getTime();
+    }
+
+    /* --- TELM.I.A. --- */
+    function resetarChatBoasVindas() {
+      state.chatHistorico = [];
+      const box = document.getElementById("chat-messages");
+      box.innerHTML = "";
+      adicionarMensagemChat("ai", "Olá! Sou a Telm.I.A., assistente virtual do Residencial Torres de San Telmo. Como posso ajudar com as regras do regimento hoje?");
+    }
+
+    function limparChat() {
+      resetarChatBoasVindas();
+    }
+
+    function enviarPerguntaRapida(texto) {
+      document.getElementById("chat-input").value = texto;
+      perguntarIA();
+    }
+
+    function adicionarMensagemChat(tipo, texto) {
+      const box = document.getElementById("chat-messages");
+      const row = document.createElement("div");
+      row.className = "msg-row " + (tipo === "user" ? "user" : "ai");
+
+      if (tipo !== "user") {
+        const img = document.createElement("img");
+        img.src = "https://i.ibb.co/4Zv8x8x7/TELM-I-A-cone.png";
+        img.className = "msg-avatar";
+        img.alt = "IA";
+        img.onerror = function () { this.style.display = "none"; };
+        row.appendChild(img);
+      }
+
+      const bubble = document.createElement("div");
+      bubble.className = "msg-bubble " + tipo;
+      bubble.innerHTML = formatarTextoSimples(texto);
+      row.appendChild(bubble);
+
+      box.appendChild(row);
+      box.scrollTop = box.scrollHeight;
+      return bubble;
+    }
+
+    async function perguntarIA() {
+      const input = document.getElementById("chat-input");
+      const btn = document.getElementById("send-btn");
+      const status = document.getElementById("ai-status");
+      const pergunta = input.value.trim();
+
+      if (!pergunta || btn.disabled) return;
+
+      adicionarMensagemChat("user", pergunta);
+      input.value = "";
+      btn.disabled = true;
+      status.textContent = "Consultando o regimento...";
+
+      const typingBubble = adicionarMensagemChat("ai", "Consultando o Regimento Interno...");
+
+      try {
+        const res = await chamarBackend("perguntarIA", [pergunta, state.chatHistorico]);
+        const data = res.payload || {};
+        const resposta = data.resposta || "Não consegui obter resposta no momento.";
+
+        typingBubble.innerHTML = formatarTextoSimples(resposta);
+        if (data.ok) {
+          state.chatHistorico.push({ role: "user", text: pergunta });
+          state.chatHistorico.push({ role: "model", text: resposta });
+        } else {
+          typingBubble.classList.add("error");
+        }
+      } catch (err) {
+        typingBubble.textContent = err.message || "Erro ao consultar a Telm.I.A.";
+        typingBubble.classList.add("error");
+      } finally {
+        btn.disabled = false;
+        status.textContent = "Pronta para ajudar";
+        document.getElementById("chat-messages").scrollTop = document.getElementById("chat-messages").scrollHeight;
+      }
+    }
+
+    /* --- DÚVIDAS FREQUENTES --- */
+    function renderizarDuvidas(dados) {
+      const container = document.getElementById("duvFreq");
+      if (!dados || dados.length <= 1) {
+        container.innerHTML = `<div class="empty-state">Nenhuma dúvida frequente cadastrada.</div>`;
+        return;
+      }
+
+      container.innerHTML = dados.slice(1).map(row => `
+        <div class="faq-item">
+          <button type="button" class="faq-btn" onclick="toggleFaq(this)">
+            <span>${escapeHtml(row[0] || "")}</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-body">${sanitizarHtmlComLinks(row[1] || "")}</div>
+        </div>
+      `).join("");
+    }
+
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      const estavaAtivo = item.classList.contains("active");
+      document.querySelectorAll(".faq-item").forEach(el => el.classList.remove("active"));
+      if (!estavaAtivo) item.classList.add("active");
+    }
+
+    function filtrarDuvidas() {
+      const termo = document.getElementById("faq-search").value.toLowerCase().trim();
+      document.querySelectorAll(".faq-item").forEach(item => {
+        const bate = item.innerText.toLowerCase().includes(termo);
+        item.style.display = bate ? "block" : "none";
+        if (!bate) item.classList.remove("active");
+      });
+    }
+
+    /* --- TAREFAS / DEMANDAS --- */
+    function renderizarTarefas(dados) {
+      state.tarefas = dados || [];
+      desenharTabelaTarefas("");
+    }
+
+    function filtrarTarefas() {
+      const termo = document.getElementById("tarefas-search").value.toLowerCase().trim();
+      desenharTabelaTarefas(termo);
+    }
+
+    function desenharTabelaTarefas(termo) {
+      const container = document.getElementById("tarefasContainer");
+      if (!state.tarefas || state.tarefas.length <= 1) {
+        container.innerHTML = `<div class="empty-state">Nenhuma demanda registrada no momento.</div>`;
+        return;
+      }
+
+      const headers = state.tarefas[0];
+      const linhas = state.tarefas.slice(1).filter(row => {
+        if (!termo) return true;
+        return row.join(" ").toLowerCase().includes(termo);
+      });
+
+      if (linhas.length === 0) {
+        container.innerHTML = `<div class="empty-state">Nenhuma demanda encontrada para "${escapeHtml(termo)}".</div>`;
+        return;
+      }
+
+      let html = `<div class="table-wrap"><table class="data-table"><thead><tr>`;
+      html += headers.map(h => `<th>${escapeHtml(h)}</th>`).join("");
+      html += `</tr></thead><tbody>`;
+
+      linhas.forEach(row => {
+        html += `<tr>`;
+        row.forEach((cell, idx) => {
+          const val = formatarCelulaData(cell);
+          if (idx === 1 && val) {
+            html += `<td><span class="badge ${classeStatus(val)}">${escapeHtml(val)}</span></td>`;
+          } else {
+            html += `<td>${escapeHtml(val)}</td>`;
+          }
+        });
+        html += `</tr>`;
+      });
+
+      html += `</tbody></table></div>`;
+      container.innerHTML = html;
+    }
+
+    function classeStatus(txt) {
+      const s = String(txt || "").toLowerCase();
+      if (s.includes("finaliz") || s.includes("conclu") || s.includes("resolvid") || s.includes("pront")) return "badge-ok";
+      if (s.includes("aguard") || s.includes("andamento") || s.includes("solicitad") || s.includes("vistoriad")) return "badge-warn";
+      if (s.includes("cancel") || s.includes("recus") || s.includes("pendent") || s.includes("encerrado sem")) return "badge-fail";
+      return "badge-info";
+    }
+
+    /* --- SUGESTÕES --- */
+    async function enviarSugestao() {
+      const msgEl = document.getElementById("sugerir");
+      const torre = document.getElementById("torreideia").value;
+      const ap = document.getElementById("apideia").value;
+      const mensagem = msgEl.value.trim();
+
+      if (!mensagem) {
+        mostrarToast("Escreva sua mensagem antes de enviar.", "error");
+        return;
+      }
+
+      setLoading(true, "Registrando sua mensagem...");
+      try {
+        const res = await chamarBackend("sugerido", [torre, ap, state.email, mensagem]);
+        mostrarToast(res.payload || "Mensagem enviada com sucesso!", "success");
+        msgEl.value = "";
+      } catch (err) {
+        mostrarToast(err.message || "Erro ao enviar sugestão.", "error");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    /* --- VENDAS E LOCAÇÕES --- */
+    function filtrarOportunidades(tipo, btnEl) {
+      state.filtroOportunidade = tipo;
+      document.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderizarOportunidades();
+    }
+
+    function renderizarOportunidades() {
+      const container = document.getElementById("listaOportunidades");
+      const lista = state.oportunidades.filter(o => {
+        if (state.filtroOportunidade === "Todos") return true;
+        return String(o.tipo || "").toLowerCase() === state.filtroOportunidade.toLowerCase();
+      });
+
+      if (lista.length === 0) {
+        container.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">Nenhum apartamento anunciado nesta categoria no momento.</div>`;
+        return;
+      }
+
+      container.innerHTML = lista.map(o => {
+        const ehVenda = String(o.tipo).toLowerCase() === "venda";
+        const valorFormatado = formatarMoeda(o.valor);
+        const waLink = montarLinkWhatsApp(o.contato, `Olá! Vi o anúncio do Apto ${o.ap} (Torre ${o.torre}) no portal do Torres de San Telmo.`);
+        const isDono = Boolean(state.email && o.email && o.email.toLowerCase() === state.email.toLowerCase());
+
+        return `
+          <article class="item-card">
+            <div class="oport-header">
+              <span class="badge ${ehVenda ? 'badge-ok' : 'badge-info'}">${escapeHtml(o.tipo || "Anúncio")}</span>
+              <span style="font-weight:700; color:var(--text-muted); font-size:0.86rem;">Torre ${escapeHtml(o.torre)} • Apto ${escapeHtml(o.ap)}</span>
+            </div>
+
+            <div class="oport-price">${escapeHtml(valorFormatado)}</div>
+
+            <div class="oport-specs">
+              ${o.quartos ? `<span class="spec-tag">🛏️ ${escapeHtml(o.quartos)} qto(s)</span>` : ""}
+              ${o.banheiros ? `<span class="spec-tag">🚿 ${escapeHtml(o.banheiros)} banh.</span>` : ""}
+              ${o.mobilia ? `<span class="spec-tag">🛋️ ${escapeHtml(o.mobilia)}</span>` : ""}
+              ${o.proponente ? `<span class="spec-tag">👤 ${escapeHtml(o.proponente)}</span>` : ""}
+            </div>
+
+            ${o.descricao ? `<p style="font-size:0.88rem; color:#475569; white-space:pre-line;">${escapeHtml(o.descricao)}</p>` : ""}
+
+            <div class="oport-actions">
+              ${waLink ? `<a href="${waLink}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">💬 WhatsApp</a>` : ""}
+              ${o.email ? `<a href="mailto:${encodeURIComponent(o.email)}" class="btn btn-outline btn-sm">✉️ E-mail</a>` : ""}
+              ${isDono ? `
+                <button type="button" class="btn btn-outline btn-sm" onclick="editarAnuncio(${o.rowNumber})">✏️ Editar</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="confirmarExcluirAnuncio(${o.rowNumber})">🗑️ Remover</button>
+              ` : ""}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function abrirFormAnuncio(anuncio = null) {
+      const form = document.getElementById("vendeAluga");
+      form.reset();
+      document.getElementById("linhaEditar").value = "";
+
+      if (anuncio) {
+        document.getElementById("tituloFormOportunidade").textContent = `Editar anúncio — Torre ${anuncio.torre} / Apto ${anuncio.ap}`;
+        document.getElementById("linhaEditar").value = anuncio.rowNumber;
+        form.tipo.value = anuncio.tipo || "";
+        form.torre.value = anuncio.torre || "";
+        form.ap.value = anuncio.ap || "";
+        form.quartos.value = anuncio.quartos || "";
+        form.banheiros.value = anuncio.banheiros || "";
+        form.mobilia.value = anuncio.mobilia || "";
+        form.proponente.value = anuncio.proponente || "";
+        form.valor.value = formatarMoeda(anuncio.valor);
+        form.contato.value = anuncio.contato || "";
+        form.descricao.value = anuncio.descricao || "";
+      } else {
+        document.getElementById("tituloFormOportunidade").textContent = "Anunciar meu apartamento";
+      }
+
+      const card = document.getElementById("cardFormOportunidade");
+      card.style.display = "block";
+      card.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function fecharFormAnuncio() {
+      document.getElementById("cardFormOportunidade").style.display = "none";
+      document.getElementById("vendeAluga").reset();
+      document.getElementById("linhaEditar").value = "";
+    }
+
+    function editarAnuncio(rowNumber) {
+      const item = state.oportunidades.find(o => o.rowNumber === rowNumber);
+      if (item) abrirFormAnuncio(item);
+    }
+
+    async function salvarAnuncioForm() {
+      const form = document.getElementById("vendeAluga");
+      const dados = Object.fromEntries(new FormData(form).entries());
+      dados.email = state.email;
+
+      setLoading(true, "Salvando anúncio...");
+      try {
+        const res = await chamarBackend("anunciado", [dados]);
+        mostrarToast(res.payload || "Anúncio salvo!", "success");
+        fecharFormAnuncio();
+        await carregarDadosIniciais(false);
+      } catch (err) {
+        mostrarToast(err.message || "Erro ao salvar anúncio.", "error");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    async function confirmarExcluirAnuncio(rowNumber) {
+      if (!confirm("Deseja realmente remover este anúncio do portal?")) return;
+      setLoading(true, "Removendo anúncio...");
+      try {
+        const res = await chamarBackend("excluirAnuncio", [rowNumber]);
+        mostrarToast(res.payload || "Anúncio removido!", "success");
+        await carregarDadosIniciais(false);
+      } catch (err) {
+        mostrarToast(err.message || "Erro ao remover anúncio.", "error");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    /* --- GRUPOS --- */
+    function renderizarGrupos(dados) {
+      const container = document.getElementById("gruposContainer");
+      if (!dados || dados.length <= 1) {
+        container.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">Nenhum grupo cadastrado.</div>`;
+        return;
+      }
+
+      container.innerHTML = dados.slice(1).map(row => `
+        <div class="item-card">
+          <div style="font-weight:700; font-size:1.04rem; color:var(--primary-dark);">👥 ${escapeHtml(row[0] || "")}</div>
+          <div style="margin-top:auto;">
+            ${row[1] ? `<a href="${escapeAttr(row[1])}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">💬 Entrar no grupo</a>` : ""}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    /* --- NOTÍCIAS --- */
+    function renderizarNoticias(dados) {
+      const container = document.getElementById("newsContainer");
+      if (!dados || dados.length <= 1) {
+        container.innerHTML = `<div class="empty-state">Nenhuma notícia publicada ainda.</div>`;
+        return;
+      }
+
+      container.innerHTML = dados.slice(1).map(row => `
+        <article class="news-card">
+          <div class="news-date">📅 ${escapeHtml(formatarCelulaData(row[0]))}</div>
+          <h3 class="news-title">${escapeHtml(row[1] || "")}</h3>
+          <div class="news-body">${sanitizarHtmlComLinks(row[2] || "")}</div>
+        </article>
+      `).join("");
+    }
+
+    /* --- SERVIÇOS --- */
+    function renderizarServicos(dados) {
+      const container = document.getElementById("servicosContainer");
+      if (!dados || dados.length <= 1) {
+        container.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">Nenhum serviço divulgado ainda.</div>`;
+        return;
+      }
+
+      container.innerHTML = dados.slice(1).map(row => {
+        const waLink = montarLinkWhatsApp(row[2]);
+        return `
+          <div class="item-card">
+            <div style="font-weight:700; font-size:1.05rem; color:var(--primary-dark);">🛠️ ${escapeHtml(row[0] || "")}</div>
+            <div style="color:var(--text-muted); font-size:0.9rem;">Morador: <strong>${escapeHtml(row[1] || "")}</strong></div>
+            <div style="margin-top:auto;">
+              ${waLink ? `<a href="${waLink}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">💬 ${escapeHtml(formatarTelefoneExibicao(row[2]))}</a>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* --- BOAS-VINDAS & RODAPÉ --- */
+    function renderizarBoasVindas(info) {
+      if (!info) return;
+      const card = document.getElementById("boasVindasCard");
+      const temVideo = Boolean(info.videoBoasVindas);
+      const temMudanca = Boolean(info.orientacaoMudanca);
+      card.style.display = (temVideo || temMudanca) ? "block" : "none";
+
+      if (temVideo) {
+        document.getElementById("videoBoasVindas").src = normalizarYoutubeEmbed(info.videoBoasVindas);
+        document.getElementById("videoBoasVindasWrap").style.display = "block";
+      }
+      document.getElementById("textoMudanca").innerHTML = sanitizarHtmlComLinks(info.orientacaoMudanca || "");
+    }
+
+    function renderizarRodape(info) {
+      if (!info) return;
+      const waSindico = montarLinkWhatsApp(info.telefoneSindico);
+      const waPortaria = montarLinkWhatsApp(info.telefonePortaria);
+      const instaValido = info.instagram && /^https?:\/\//i.test(info.instagram);
+
+      document.getElementById("rodapeConteudo").innerHTML = `
+        <div>
+          <h4>Gestão</h4>
+          <p><strong>Síndico(a):</strong> ${escapeHtml(info.sindicos || "-")}</p>
+          ${info.telefoneSindico ? `<p><strong>WhatsApp Gestão:</strong> <a href="${waSindico}" target="_blank" rel="noopener">${escapeHtml(info.telefoneSindico)}</a></p>` : ""}
+          ${info.conselheiros ? `<p><strong>Conselheiros:</strong> ${escapeHtml(info.conselheiros)}</p>` : ""}
+        </div>
+        <div>
+          <h4>Portaria & Canais</h4>
+          ${info.telefonePortaria ? `<p><strong>Guarita / Portaria:</strong> <a href="${waPortaria}" target="_blank" rel="noopener">${escapeHtml(info.telefonePortaria)}</a></p>` : ""}
+          ${info.emailCondominio ? `<p><strong>E-mail:</strong> <a href="mailto:${encodeURIComponent(info.emailCondominio)}">${escapeHtml(info.emailCondominio)}</a></p>` : ""}
+          <p>
+            ${info.site ? `<a href="${escapeAttr(info.site)}" target="_blank" rel="noopener">Site Oficial</a>` : ""}
+            ${instaValido ? ` • <a href="${escapeAttr(info.instagram)}" target="_blank" rel="noopener">Instagram</a>` : ""}
+          </p>
+        </div>
+        <div>
+          <h4>Localização</h4>
+          <p>${escapeHtml(info.endereco || "")}</p>
+          ${info.linkMapa ? `<p style="margin-top:6px;"><a href="${escapeAttr(info.linkMapa)}" target="_blank" rel="noopener">📍 Ver no Google Maps</a></p>` : ""}
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+     * FORMULÁRIO DE CADASTRO DE MORADORES
+     * ========================================================================== */
+    function configurarFormularioCadastro() {
+      resetarFormularioCadastro();
+
+      document.getElementById("addMorador").addEventListener("click", () => {
+        const qtd = document.querySelectorAll("#moradoresContainer .morador").length;
+        if (qtd >= MAX_REGISTROS_BLOCO) {
+          mostrarToast(`A planilha suporta até ${MAX_REGISTROS_BLOCO} moradores por apartamento.`, "error");
+          return;
+        }
+        adicionarBlocoMorador(null, false);
+      });
+
+      const hasVehicle = document.getElementById("hasVehicle");
+      hasVehicle.addEventListener("change", function () {
+        document.getElementById("vehicleSection").style.display = this.checked ? "block" : "none";
+        if (this.checked && !document.querySelector("#vehiclesContainer .vehicle")) {
+          adicionarBlocoVeiculo();
+        }
+      });
+
+      document.getElementById("addVehicle").addEventListener("click", () => {
+        const qtd = document.querySelectorAll("#vehiclesContainer .vehicle").length;
+        if (qtd >= MAX_REGISTROS_BLOCO) {
+          mostrarToast(`A planilha suporta até ${MAX_REGISTROS_BLOCO} veículos por apartamento.`, "error");
+          return;
+        }
+        adicionarBlocoVeiculo();
+      });
+
+      const hasPet = document.getElementById("hasPet");
+      hasPet.addEventListener("change", function () {
+        document.getElementById("petSection").style.display = this.checked ? "block" : "none";
+        if (this.checked && !document.querySelector("#petsContainer .pet")) {
+          adicionarBlocoPet();
+        }
+      });
+
+      document.getElementById("addPet").addEventListener("click", () => {
+        const qtd = document.querySelectorAll("#petsContainer .pet").length;
+        if (qtd >= MAX_REGISTROS_BLOCO) {
+          mostrarToast(`A planilha suporta até ${MAX_REGISTROS_BLOCO} pets por apartamento.`, "error");
+          return;
+        }
+        adicionarBlocoPet();
+      });
+
+      document.getElementById("residentForm").addEventListener("submit", enviarCadastroForm);
+    }
+
+    function resetarFormularioCadastro() {
+      const form = document.getElementById("residentForm");
+      form.reset();
+      document.getElementById("moradoresContainer").innerHTML = "";
+      adicionarBlocoMorador({ email: state.email }, true);
+
+      document.getElementById("vehiclesContainer").innerHTML = "";
+      document.getElementById("hasVehicle").checked = false;
+      document.getElementById("vehicleSection").style.display = "none";
+
+      document.getElementById("petsContainer").innerHTML = "";
+      document.getElementById("hasPet").checked = false;
+      document.getElementById("petSection").style.display = "none";
+      document.getElementById("cadastroEncontradoAviso").style.display = "none";
+    }
+
+    function adicionarBlocoMorador(m = null, principal = false) {
+      const container = document.getElementById("moradoresContainer");
+      const div = document.createElement("div");
+      div.className = "subcard morador";
+      div.innerHTML = `
+        <div class="subcard-head">
+          <h4>${principal ? "👤 Morador principal (responsável)" : "👤 Morador adicional"}</h4>
+          ${principal ? "" : `<button type="button" class="btn btn-danger btn-sm" onclick="this.closest('.morador').remove()">Remover</button>`}
+        </div>
+        <div class="form-grid">
+          <div>
+            <label class="field-label">Nome completo <span class="req">*</span></label>
+            <input type="text" class="input" name="morador_nome[]" placeholder="Nome completo" value="${escapeAttr(m?.nome || "")}" required>
+          </div>
+          <div>
+            <label class="field-label">E-mail${principal ? ' (conta logada)' : ''}</label>
+            <input type="email" class="input" name="morador_email[]" placeholder="nome@email.com" value="${escapeAttr(principal ? (state.email || m?.email || "") : (m?.email || ""))}" ${principal ? "readonly" : ""}>
+          </div>
+          <div>
+            <label class="field-label">WhatsApp / Telefone ${principal ? '<span class="req">*</span>' : ''}</label>
+            <input type="tel" class="input" name="morador_telefone[]" placeholder="(48) 99999-9999" value="${escapeAttr(m?.telefone || "")}" ${principal ? "required" : ""}>
+          </div>
+          <div>
+            <label class="field-label">Ano de nascimento <span class="req">*</span></label>
+            <input type="number" class="input" name="morador_nascimento[]" placeholder="1990" min="1910" max="2030" value="${escapeAttr(m?.nascimento || "")}" required>
+          </div>
+        </div>
+      `;
+      container.appendChild(div);
+    }
+
+    function adicionarBlocoVeiculo(v = null) {
+      const container = document.getElementById("vehiclesContainer");
+      const div = document.createElement("div");
+      div.className = "subcard vehicle";
+      div.innerHTML = `
+        <div class="subcard-head">
+          <h4>🚗 Veículo</h4>
+          <button type="button" class="btn btn-danger btn-sm" onclick="this.closest('.vehicle').remove()">Remover</button>
+        </div>
+        <div class="form-grid">
+          <div>
+            <label class="field-label">Placa <span class="req">*</span></label>
+            <input type="text" class="input" name="veiculo_placa[]" placeholder="ABC1D23" style="text-transform:uppercase;" value="${escapeAttr(v?.placa || "")}" required>
+          </div>
+          <div>
+            <label class="field-label">Modelo</label>
+            <input type="text" class="input" name="veiculo_modelo[]" placeholder="Ex: Gol 2020" value="${escapeAttr(v?.modelo || "")}">
+          </div>
+          <div>
+            <label class="field-label">Cor</label>
+            <input type="text" class="input" name="veiculo_cor[]" placeholder="Ex: Prata" value="${escapeAttr(v?.cor || "")}">
+          </div>
+        </div>
+      `;
+      container.appendChild(div);
+    }
+
+    function adicionarBlocoPet(p = null) {
+      const container = document.getElementById("petsContainer");
+      const div = document.createElement("div");
+      div.className = "subcard pet";
+      div.innerHTML = `
+        <div class="subcard-head">
+          <h4>🐾 Pet</h4>
+          <button type="button" class="btn btn-danger btn-sm" onclick="this.closest('.pet').remove()">Remover</button>
+        </div>
+        <div class="form-grid">
+          <div>
+            <label class="field-label">Espécie</label>
+            <input type="text" class="input" name="pet_tipo[]" placeholder="Cachorro / Gato" value="${escapeAttr(p?.tipo || "")}">
+          </div>
+          <div>
+            <label class="field-label">Raça</label>
+            <input type="text" class="input" name="pet_raca[]" placeholder="Ex: SRD / Spitz" value="${escapeAttr(p?.raca || "")}">
+          </div>
+          <div>
+            <label class="field-label">Nome</label>
+            <input type="text" class="input" name="pet_nome[]" placeholder="Ex: Thor" value="${escapeAttr(p?.nome || "")}">
+          </div>
+          <div>
+            <label class="field-label">Foto (link público opcional)</label>
+            <input type="url" class="input" name="pet_foto[]" placeholder="https://..." value="${escapeAttr(p?.foto || "")}">
+          </div>
+        </div>
+      `;
+      container.appendChild(div);
+    }
+
+    function preencherFormularioMorador(dados) {
+      resetarFormularioCadastro();
+      document.getElementById("torreCadastro").value = dados.torre || "";
+      document.getElementById("apCadastro").value = dados.apartamento || "";
+      document.getElementById("apSituacao").value = dados.situacao || "";
+
+      const containerM = document.getElementById("moradoresContainer");
+      containerM.innerHTML = "";
+      const listaM = (dados.moradores && dados.moradores.length) ? dados.moradores : [{ email: state.email }];
+      listaM.slice(0, MAX_REGISTROS_BLOCO).forEach((m, idx) => adicionarBlocoMorador(m, idx === 0));
+
+      if (dados.veiculos && dados.veiculos.length) {
+        document.getElementById("hasVehicle").checked = true;
+        document.getElementById("vehicleSection").style.display = "block";
+        dados.veiculos.slice(0, MAX_REGISTROS_BLOCO).forEach(v => adicionarBlocoVeiculo(v));
+      }
+
+      if (dados.pets && dados.pets.length) {
+        document.getElementById("hasPet").checked = true;
+        document.getElementById("petSection").style.display = "block";
+        dados.pets.slice(0, MAX_REGISTROS_BLOCO).forEach(p => adicionarBlocoPet(p));
+      }
+
+      document.getElementById("cadastroEncontradoAviso").style.display = "block";
+    }
+
+    async function enviarCadastroForm(e) {
+      e.preventDefault();
+      const form = document.getElementById("residentForm");
+
+      const payload = {
+        torre: form.querySelector('[name="torre"]').value,
+        apartamento: form.querySelector('[name="apartamento"]').value,
+        situacao: form.querySelector('[name="proprietario_inquilino"]').value,
+        moradores: [],
+        veiculos: [],
+        pets: []
+      };
+
+      document.querySelectorAll("#moradoresContainer .morador").forEach((el, idx) => {
+        payload.moradores.push({
+          nome: el.querySelector('[name="morador_nome[]"]').value.trim(),
+          email: idx === 0 ? state.email : el.querySelector('[name="morador_email[]"]').value.trim(),
+          telefone: el.querySelector('[name="morador_telefone[]"]').value.trim(),
+          nascimento: el.querySelector('[name="morador_nascimento[]"]').value.trim()
+        });
+      });
+
+      if (document.getElementById("hasVehicle").checked) {
+        document.querySelectorAll("#vehiclesContainer .vehicle").forEach(el => {
+          payload.veiculos.push({
+            placa: el.querySelector('[name="veiculo_placa[]"]').value.trim().toUpperCase(),
+            modelo: el.querySelector('[name="veiculo_modelo[]"]').value.trim(),
+            cor: el.querySelector('[name="veiculo_cor[]"]').value.trim()
+          });
+        });
+      }
+
+      if (document.getElementById("hasPet").checked) {
+        document.querySelectorAll("#petsContainer .pet").forEach(el => {
+          payload.pets.push({
+            tipo: el.querySelector('[name="pet_tipo[]"]').value.trim(),
+            raca: el.querySelector('[name="pet_raca[]"]').value.trim(),
+            nome: el.querySelector('[name="pet_nome[]"]').value.trim(),
+            foto: el.querySelector('[name="pet_foto[]"]').value.trim()
+          });
+        });
+      }
+
+      setLoading(true, "Enviando cadastro para o síndico...");
+      try {
+        const res = await chamarBackend("cadastro", [payload]);
+        mostrarToast(res.payload || "Cadastro enviado para aprovação!", "success");
+      } catch (err) {
+        mostrarToast(err.message || "Erro ao enviar cadastro.", "error");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    /* ==========================================================================
+     * MÁSCARAS E UTILITÁRIOS
+     * ========================================================================== */
+    function configurarMascaras() {
+      document.getElementById("form-valor").addEventListener("input", function (e) {
+        const digits = e.target.value.replace(/\D/g, "");
+        if (!digits) { e.target.value = ""; return; }
+        const val = (Number(digits) / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        e.target.value = "R$ " + val;
+      });
+
+      document.getElementById("form-contato").addEventListener("input", function (e) {
+        e.target.value = aplicarMascaraTelefone(e.target.value);
+      });
+    }
+
+    function aplicarMascaraTelefone(v) {
+      let d = String(v || "").replace(/\D/g, "").slice(0, 11);
+      if (d.length > 6) return `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(d.length - 4)}`;
+      if (d.length > 2) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
+      return d;
+    }
+
+    function formatarTelefoneExibicao(tel) {
+      const d = String(tel || "").replace(/\D/g, "");
+      const local = (d.length >= 12 && d.startsWith("55")) ? d.slice(2) : d;
+      if (local.length === 11) return `(${local.slice(0, 2)}) ${local.slice(2, 7)}-${local.slice(7)}`;
+      if (local.length === 10) return `(${local.slice(0, 2)}) ${local.slice(2, 6)}-${local.slice(6)}`;
+      return String(tel || "");
+    }
+
+    function montarLinkWhatsApp(tel, mensagem = "") {
+      let d = String(tel || "").replace(/\D/g, "");
+      if (!d) return "";
+      if (d.length === 10 || d.length === 11) d = "55" + d;
+      const base = `https://wa.me/${d}`;
+      return mensagem ? `${base}?text=${encodeURIComponent(mensagem)}` : base;
+    }
+
+    function formatarMoeda(v) {
+      if (typeof v === "number" && !isNaN(v)) {
+        return "R$ " + v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      const s = String(v || "").trim();
+      if (!s) return "A combinar";
+      const limpo = s.replace(/[^\d.,-]/g, "");
+      const num = Number(limpo.includes(",") ? limpo.replace(/\./g, "").replace(",", ".") : limpo);
+      if (!isNaN(num) && limpo) {
+        return "R$ " + num.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      return s;
+    }
+
+    function formatarCelulaData(val) {
+      if (!val) return "";
+      const s = String(val);
+      if (/^\d{4}-\d{2}-\d{2}T/.test(s)) {
+        const d = new Date(s);
+        if (!isNaN(d.getTime())) {
+          return `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`;
+        }
+      }
+      return s;
+    }
+
+    function normalizarYoutubeEmbed(url) {
+      const s = String(url || "").trim();
+      if (s.includes("/embed/")) return s;
+      const m1 = s.match(/[?&]v=([^&]+)/);
+      if (m1) return `https://www.youtube.com/embed/${m1[1]}`;
+      const m2 = s.match(/youtu\.be\/([^?&]+)/);
+      if (m2) return `https://www.youtube.com/embed/${m2[1]}`;
+      return s;
+    }
+
+    function escapeHtml(str) {
+      return String(str === null || str === undefined ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+
+    // Formatação leve para respostas da Telm.I.A. (mantendo segurança contra XSS)
+    function formatarTextoSimples(str) {
+      return escapeHtml(str)
+        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/\n/g, "<br>");
+    }
+
+    // Permite apenas links <a href="http(s)://..."> vindos da planilha (ex: Google Play / Apple Store / WhatsApp)
+    function sanitizarHtmlComLinks(str) {
+      const placeholders = [];
+      const comMarcadores = String(str || "").replace(
+        /<a\s+[^>]*href=["'](https?:\/\/[^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi,
+        function (_, href, texto) {
+          const idx = placeholders.length;
+          placeholders.push(`<a href="${escapeAttr(href)}" target="_blank" rel="noopener">${escapeHtml(texto)}</a>`);
+          return `__LINK_PLACEHOLDER_${idx}__`;
+        }
+      );
+      let seguro = escapeHtml(comMarcadores);
+      placeholders.forEach((linkHtml, idx) => {
+        seguro = seguro.replace(`__LINK_PLACEHOLDER_${idx}__`, linkHtml);
+      });
+      return seguro;
+    }
+
+    function setLoading(ativo, texto = "Carregando...") {
+      document.getElementById("loadingText").textContent = texto;
+      document.getElementById("loadingOverlay").classList.toggle("open", ativo);
+    }
+
+    function mostrarToast(mensagem, tipo = "info", duracao = 4500) {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      toast.className = "toast " + tipo;
+      toast.textContent = mensagem;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transition = "opacity 0.25s";
+        setTimeout(() => toast.remove(), 260);
+      }, duracao);
+    }
+  </script>
+</body>
+</html>
