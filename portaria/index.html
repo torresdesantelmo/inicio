@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portaria — Residencial Torres de San Telmo</title>
+  <title>Portaria TST</title>
   <link rel="icon" type="image/png" href="https://i.ibb.co/RTWJ5zvH/icone.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,12 +14,15 @@
     :root {
       --primary: #0d6e96;
       --primary-dark: #084b68;
-      --primary-light: #e6f4f9;
-      --facade-gray: #dde3ea;
-      --facade-white: #ffffff;
-      --facade-yellow: #efe79e;
-      --selected-bg: #a7f3d0;
-      --selected-border: #047857;
+      --primary-light: #e0f2fe;
+      --apt-ok-bg: #e0f2fe;
+      --apt-ok-border: #3898c0;
+      --apt-ok-text: #084b68;
+      --apt-empty-bg: #f8fafc;
+      --apt-empty-border: #cbd5e1;
+      --apt-empty-text: #94a3b8;
+      --selected-bg: #059669;
+      --selected-border: #065f46;
       --whatsapp: #1fa855;
       --whatsapp-hover: #15803d;
       --danger: #dc2626;
@@ -31,7 +34,7 @@
       --text-muted: #475569;
       --radius: 14px;
       --radius-sm: 10px;
-      --shadow: 0 4px 18px rgba(15, 37, 51, 0.08);
+      --shadow: 0 4px 16px rgba(15, 37, 51, 0.08);
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -41,6 +44,8 @@
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
     /* ================= TELA DE LOGIN / ACESSO RESTRITO ================= */
@@ -49,7 +54,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 20px;
       background:
         linear-gradient(135deg, rgba(8, 75, 104, 0.90), rgba(13, 110, 150, 0.85)),
         url('https://i.ibb.co/pr0NC0k3/Fundo-TST.jpg') center / cover no-repeat;
@@ -58,37 +63,37 @@
     .gate-card {
       background: #fff;
       border-radius: 20px;
-      padding: 36px 30px;
-      max-width: 440px;
+      padding: 32px 24px;
+      max-width: 420px;
       width: 100%;
       text-align: center;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
     }
 
     .gate-card img {
-      width: 72px;
-      height: 72px;
+      width: 68px;
+      height: 68px;
       object-fit: contain;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .gate-card h1 {
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       color: var(--primary-dark);
       margin-bottom: 6px;
     }
 
     .gate-card p {
       color: var(--text-muted);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       line-height: 1.5;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .gate-google-wrap {
       display: flex;
       justify-content: center;
-      margin: 18px 0;
+      margin: 16px 0;
       min-height: 44px;
     }
 
@@ -98,134 +103,141 @@
       color: #991b1b;
       border: 1px solid #fca5a5;
       border-radius: var(--radius-sm);
-      padding: 14px;
-      font-size: 0.9rem;
+      padding: 13px;
+      font-size: 0.88rem;
       text-align: left;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       line-height: 1.5;
     }
 
     .gate-error.visible { display: block; }
 
-    /* ================= HEADER DO APP ================= */
+    /* ================= HEADER COMPACTO (IDEAL PARA CELULAR) ================= */
+    .app-shell {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
     .app-header {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #fff;
-      padding: 14px 20px;
-      box-shadow: 0 3px 14px rgba(0, 0, 0, 0.14);
+      padding: 10px 14px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+      position: sticky;
+      top: 0;
+      z-index: 30;
     }
 
     .app-header-inner {
-      max-width: 1380px;
+      max-width: 1280px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
+      gap: 10px;
     }
 
     .app-brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      min-width: 0;
     }
 
     .app-brand img {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
       background: #fff;
-      padding: 3px;
+      padding: 2px;
       object-fit: contain;
+      flex-shrink: 0;
     }
 
     .app-brand h1 {
-      font-size: 1.2rem;
+      font-size: 1.08rem;
       font-weight: 800;
       line-height: 1.15;
-    }
-
-    .app-brand small {
-      font-size: 0.8rem;
-      opacity: 0.86;
-      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .header-user {
-      font-size: 0.84rem;
-      background: rgba(255, 255, 255, 0.16);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-weight: 500;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 10px 16px;
+      gap: 6px;
+      padding: 9px 14px;
       border-radius: var(--radius-sm);
       border: none;
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
-      transition: 0.18s ease;
+      transition: 0.16s ease;
     }
 
-    .btn-header {
+    .btn-icon {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: 10px;
       background: rgba(255, 255, 255, 0.18);
       color: #fff;
-      padding: 8px 14px;
-      font-size: 0.85rem;
+      font-size: 1.15rem;
     }
-    .btn-header:hover { background: rgba(255, 255, 255, 0.28); }
+
+    .btn-icon:hover { background: rgba(255, 255, 255, 0.30); }
+    .btn-icon:active { transform: scale(0.94); }
 
     .btn-sair {
       background: #ef4444;
       color: #fff;
-      padding: 8px 14px;
-      font-size: 0.85rem;
+      padding: 7px 12px;
+      font-size: 0.82rem;
     }
     .btn-sair:hover { background: #dc2626; }
 
     /* ================= CONTEÚDO PRINCIPAL ================= */
     .container {
-      max-width: 1380px;
-      margin: 18px auto 36px;
-      padding: 0 16px;
+      width: 100%;
+      max-width: 1280px;
+      margin: 12px auto 24px;
+      padding: 0 12px;
+      flex: 1;
     }
 
-    /* Barra de busca rápida */
+    /* Busca rápida */
     .search-card {
       background: var(--surface);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 10px;
       box-shadow: var(--shadow);
       border: 1px solid var(--border);
-      margin-bottom: 18px;
+      margin-bottom: 12px;
     }
 
     .search-input-wrap {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
     }
 
     .search-input {
       flex: 1;
-      padding: 14px 16px;
-      font-size: 1.05rem;
+      min-width: 0;
+      padding: 12px 13px;
+      font-size: 0.98rem;
       font-family: inherit;
       border: 2px solid var(--primary);
       border-radius: var(--radius-sm);
@@ -234,15 +246,15 @@
     }
 
     .search-input:focus {
-      box-shadow: 0 0 0 4px rgba(13, 110, 150, 0.16);
+      box-shadow: 0 0 0 3px rgba(13, 110, 150, 0.16);
     }
 
     .search-results {
-      margin-top: 12px;
+      margin-top: 10px;
       display: none;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 10px;
-      max-height: 290px;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 8px;
+      max-height: 260px;
       overflow-y: auto;
     }
 
@@ -253,7 +265,7 @@
       background: #f8fafc;
       border: 1.5px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 12px 14px;
+      padding: 10px 12px;
       cursor: pointer;
       font-family: inherit;
       transition: 0.15s;
@@ -269,32 +281,33 @@
       justify-content: space-between;
       align-items: center;
       font-weight: 800;
+      font-size: 0.92rem;
       color: var(--primary-dark);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .search-hit-sub {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
-      line-height: 1.4;
+      line-height: 1.35;
     }
 
-    /* Grid principal: Mapa à esquerda, Ação do Apto à direita */
+    /* Grid principal: Mapa + Painel do Apto */
     .workspace-grid {
       display: grid;
-      grid-template-columns: minmax(360px, 1.05fr) minmax(360px, 1fr);
-      gap: 20px;
+      grid-template-columns: minmax(340px, 1.05fr) minmax(340px, 1fr);
+      gap: 16px;
       align-items: start;
     }
 
-    @media (max-width: 980px) {
+    @media (max-width: 920px) {
       .workspace-grid { grid-template-columns: 1fr; }
     }
 
     .panel {
       background: var(--surface);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 16px;
       box-shadow: var(--shadow);
       border: 1px solid var(--border);
     }
@@ -302,127 +315,98 @@
     /* ================= SELETOR DE TORRES ================= */
     .torres-bar {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 12px;
     }
 
     .torre-btn {
-      padding: 14px 8px;
+      padding: 10px 4px;
       border-radius: var(--radius-sm);
       border: 2px solid var(--border);
       background: #f8fafc;
       color: var(--text);
       font-family: inherit;
-      font-size: 1rem;
+      font-size: 0.92rem;
       font-weight: 800;
       cursor: pointer;
       text-align: center;
-      transition: 0.18s;
+      transition: 0.15s;
     }
 
     .torre-btn small {
       display: block;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 600;
       color: var(--text-muted);
       margin-top: 2px;
-    }
-
-    .torre-btn:hover {
-      border-color: var(--primary);
-      background: var(--primary-light);
     }
 
     .torre-btn.active {
       background: var(--primary);
       border-color: var(--primary-dark);
       color: #fff;
-      box-shadow: 0 4px 12px rgba(13, 110, 150, 0.28);
+      box-shadow: 0 3px 10px rgba(13, 110, 150, 0.28);
     }
 
     .torre-btn.active small { color: rgba(255, 255, 255, 0.88); }
 
-    /* ================= MAPA DO PRÉDIO (CORES DA FACHADA) ================= */
-    .building-wrap {
-      overflow-x: auto;
+    /* ================= GRADE DE APARTAMENTOS (RESPONSIVA SEM CORTE) ================= */
+    .apt-grid {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 5px;
     }
 
-    .building-grid {
+    .apt-btn {
+      appearance: none;
       width: 100%;
-      border-collapse: separate;
-      border-spacing: 5px;
-      table-layout: fixed;
-      min-width: 340px;
-    }
-
-    .building-grid th.floor-label {
-      width: 38px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-align: right;
-      padding-right: 6px;
-      user-select: none;
-    }
-
-    .apt-cell {
-      height: 50px;
+      min-width: 0;
+      height: 44px;
+      padding: 0 2px;
       border-radius: 8px;
-      border: 2px solid #94a3b8;
-      text-align: center;
-      font-size: 0.96rem;
+      border: 1.5px solid var(--apt-ok-border);
+      background: var(--apt-ok-bg);
+      color: var(--apt-ok-text);
+      font-family: inherit;
+      font-size: clamp(0.68rem, 3vw, 0.92rem);
       font-weight: 800;
-      user-select: none;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.03em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      transition: transform 0.12s, box-shadow 0.12s, border-color 0.12s;
+      user-select: none;
+      transition: transform 0.1s, background-color 0.15s, border-color 0.15s;
     }
 
-    /* Cores da fachada do San Telmo (col 1 é o th de andar, então colunas de aptos são nth-child 2..9) */
-    .building-grid td:nth-child(2),
-    .building-grid td:nth-child(3),
-    .building-grid td:nth-child(8),
-    .building-grid td:nth-child(9) { background-color: var(--facade-gray); }
+    .apt-btn:active { transform: scale(0.95); }
 
-    .building-grid td:nth-child(4),
-    .building-grid td:nth-child(7) { background-color: var(--facade-white); }
-
-    .building-grid td:nth-child(5),
-    .building-grid td:nth-child(6) { background-color: var(--facade-yellow); }
-
-    .apt-cell:hover {
-      transform: scale(1.05);
-      border-color: var(--primary-dark);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
-      z-index: 2;
-    }
-
-    .apt-cell.sem-cadastro {
-      color: #b91c1c;
-      text-decoration: line-through;
-      opacity: 0.52;
+    .apt-btn.sem-cadastro {
+      background: var(--apt-empty-bg);
+      border: 1.5px dashed var(--apt-empty-border);
+      color: var(--apt-empty-text);
       font-weight: 600;
-      border-style: dashed;
+      text-decoration: line-through;
     }
 
-    .apt-cell.sem-cadastro:hover { opacity: 0.85; }
-
-    .apt-cell.selecionado {
-      background-color: var(--selected-bg) !important;
-      border: 3px solid var(--selected-border) !important;
-      color: #064e3b !important;
+    .apt-btn.selecionado {
+      background: var(--selected-bg) !important;
+      border: 2px solid var(--selected-border) !important;
+      color: #ffffff !important;
       text-decoration: none !important;
-      opacity: 1 !important;
-      box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.22);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.25);
       transform: scale(1.04);
+      z-index: 2;
     }
 
     .map-legend {
       display: flex;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
-      margin-top: 14px;
-      font-size: 0.82rem;
+      margin-top: 12px;
+      font-size: 0.78rem;
       color: var(--text-muted);
       justify-content: center;
     }
@@ -434,67 +418,64 @@
     }
 
     .legend-dot {
-      width: 16px;
-      height: 16px;
+      width: 14px;
+      height: 14px;
       border-radius: 4px;
-      border: 2px solid #94a3b8;
       display: inline-block;
     }
 
     /* ================= PAINEL DE DETALHES DO APARTAMENTO ================= */
     .empty-panel {
       text-align: center;
-      padding: 60px 24px;
+      padding: 40px 18px;
       color: var(--text-muted);
     }
 
-    .empty-panel .big-icon {
-      font-size: 3rem;
-      margin-bottom: 12px;
-    }
+    .empty-panel .big-icon { font-size: 2.6rem; margin-bottom: 10px; }
 
     .apt-banner {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #fff;
       border-radius: var(--radius-sm);
-      padding: 16px 18px;
+      padding: 13px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
     .apt-banner h2 {
-      font-size: 1.45rem;
+      font-size: 1.25rem;
       font-weight: 800;
+      line-height: 1.2;
     }
 
     .step-title {
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       font-weight: 800;
       color: var(--primary-dark);
-      margin: 18px 0 10px;
+      margin: 14px 0 8px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .step-num {
       background: var(--primary);
       color: #fff;
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
+      flex-shrink: 0;
     }
 
-    /* Lista de Moradores clicável (botões grandes) */
     .moradores-list {
       display: flex;
       flex-direction: column;
@@ -505,10 +486,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
       width: 100%;
       text-align: left;
-      padding: 13px 16px;
+      padding: 12px 13px;
       border-radius: var(--radius-sm);
       border: 2px solid var(--border);
       background: #fff;
@@ -517,25 +499,20 @@
       transition: 0.15s;
     }
 
-    .morador-option:hover {
-      border-color: var(--primary);
-      background: var(--primary-light);
-    }
-
     .morador-option.selected {
       background: #ecfdf5;
       border-color: var(--whatsapp);
-      box-shadow: 0 0 0 3px rgba(31, 168, 85, 0.16);
+      box-shadow: 0 0 0 2px rgba(31, 168, 85, 0.16);
     }
 
     .morador-name {
-      font-size: 1.04rem;
+      font-size: 0.98rem;
       font-weight: 700;
       color: var(--text);
     }
 
     .morador-phone {
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 600;
       color: var(--primary-dark);
       white-space: nowrap;
@@ -544,40 +521,35 @@
     .morador-phone.sem-tel {
       color: var(--danger);
       font-weight: 500;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
     }
 
     /* Botões de assunto */
     .assuntos-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
-      gap: 8px;
-      margin-bottom: 12px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 10px;
     }
 
     .assunto-btn {
-      padding: 12px 8px;
+      padding: 10px 4px;
       border-radius: var(--radius-sm);
-      border: 2px solid var(--border);
+      border: 1.5px solid var(--border);
       background: #f8fafc;
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--text);
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       transition: 0.15s;
     }
 
-    .assunto-btn span.ico { font-size: 1.35rem; }
-
-    .assunto-btn:hover {
-      border-color: var(--primary);
-      background: var(--primary-light);
-    }
+    .assunto-btn span.ico { font-size: 1.25rem; }
 
     .assunto-btn.active {
       background: var(--whatsapp);
@@ -587,13 +559,13 @@
 
     .msg-textarea {
       width: 100%;
-      min-height: 110px;
-      padding: 13px 14px;
+      min-height: 100px;
+      padding: 11px 12px;
       border: 2px solid var(--border);
       border-radius: var(--radius-sm);
       font-family: inherit;
-      font-size: 0.98rem;
-      line-height: 1.5;
+      font-size: 0.95rem;
+      line-height: 1.48;
       color: var(--text);
       resize: vertical;
       background: #fff;
@@ -602,28 +574,25 @@
     .msg-textarea:focus {
       outline: none;
       border-color: var(--whatsapp);
-      box-shadow: 0 0 0 3px rgba(31, 168, 85, 0.16);
     }
 
     .send-actions {
       display: flex;
-      gap: 10px;
-      margin-top: 12px;
-      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
     }
 
     .btn-zap-big {
       flex: 1;
-      min-width: 220px;
       background: var(--whatsapp);
       color: #fff;
-      font-size: 1.08rem;
-      padding: 15px 20px;
+      font-size: 1rem;
+      padding: 14px 14px;
       border-radius: var(--radius-sm);
-      box-shadow: 0 6px 16px rgba(31, 168, 85, 0.28);
+      box-shadow: 0 5px 14px rgba(31, 168, 85, 0.28);
     }
 
-    .btn-zap-big:hover { background: var(--whatsapp-hover); transform: translateY(-1px); }
+    .btn-zap-big:hover { background: var(--whatsapp-hover); }
 
     .btn-zap-big.disabled {
       background: #94a3b8;
@@ -635,18 +604,19 @@
       background: #f1f5f9;
       color: var(--text);
       border: 1.5px solid var(--border);
-      padding: 14px 16px;
+      padding: 13px 14px;
+      flex-shrink: 0;
     }
 
     .btn-copy:hover { background: #e2e8f0; }
 
-    /* Cards de Veículos, Pets e Proprietário */
+    /* Veículos, Pets e Proprietário */
     .info-split {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-top: 18px;
-      padding-top: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
       border-top: 2px solid var(--bg);
     }
 
@@ -654,25 +624,22 @@
       background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 14px;
+      padding: 12px;
     }
 
     .info-box h3 {
-      font-size: 0.94rem;
+      font-size: 0.9rem;
       color: var(--primary-dark);
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      margin-bottom: 8px;
     }
 
     .veiculo-row, .pet-row {
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 9px 11px;
-      margin-bottom: 8px;
-      font-size: 0.9rem;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      font-size: 0.86rem;
     }
 
     .veiculo-row:last-child, .pet-row:last-child { margin-bottom: 0; }
@@ -681,31 +648,79 @@
       display: inline-block;
       background: #fff;
       border: 2px solid #1e293b;
-      border-top: 5px solid #1d4ed8;
-      border-radius: 5px;
-      padding: 2px 8px;
+      border-top: 4px solid #1d4ed8;
+      border-radius: 4px;
+      padding: 1px 7px;
       font-family: 'Courier New', monospace;
       font-weight: 800;
-      font-size: 0.96rem;
-      letter-spacing: 0.08em;
+      font-size: 0.92rem;
+      letter-spacing: 0.06em;
       color: #0f172a;
-      margin-right: 8px;
+      margin-right: 6px;
     }
 
     .owner-box {
-      margin-top: 14px;
+      margin-top: 12px;
       background: #fffbeb;
       border: 1px solid #fde68a;
       border-radius: var(--radius-sm);
-      padding: 12px 14px;
-      font-size: 0.88rem;
+      padding: 11px 13px;
+      font-size: 0.85rem;
       color: #78350f;
+      line-height: 1.5;
     }
 
     .owner-box a { color: #047857; font-weight: 700; text-decoration: none; }
-    .owner-box a:hover { text-decoration: underline; }
 
-    /* Loading & Toast */
+    /* ================= RODAPÉ (CONTA, ATUALIZAÇÃO E LINK DO SITE) ================= */
+    .app-footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 14px 16px;
+      margin-top: auto;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .app-footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .footer-email {
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-site-link {
+      color: var(--primary-dark);
+      font-weight: 700;
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--primary-light);
+    }
+
+    /* ================= LOADING (TRANSPARENTE) & TOAST ================= */
     .overlay-loading {
       position: fixed;
       inset: 0;
@@ -727,7 +742,7 @@
     }
 
     .loading-card img {
-      width: 220px;
+      width: 210px;
       height: auto;
       margin-bottom: 10px;
       filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.35));
@@ -742,20 +757,62 @@
 
     .toast {
       position: fixed;
-      right: 18px;
-      bottom: 18px;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
       z-index: 3500;
       background: #0f2533;
       color: #fff;
-      padding: 13px 18px;
-      border-radius: 10px;
-      font-size: 0.92rem;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
       font-weight: 600;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
       display: none;
+      white-space: nowrap;
+      max-width: calc(100vw - 24px);
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .toast.visible { display: block; }
+
+    /* ================= AJUSTES FINOS PARA TELAS PEQUENAS (CELULAR) ================= */
+    @media (max-width: 520px) {
+      .container {
+        margin-top: 8px;
+        padding: 0 8px;
+      }
+      .panel {
+        padding: 10px 8px;
+        border-radius: 12px;
+      }
+      .search-card {
+        padding: 8px;
+        margin-bottom: 10px;
+      }
+      .search-input {
+        padding: 10px 12px;
+        font-size: 0.94rem;
+      }
+      .apt-grid {
+        gap: 3px;
+      }
+      .apt-btn {
+        height: 40px;
+        border-radius: 6px;
+        font-size: clamp(0.66rem, 3.05vw, 0.82rem);
+      }
+      .torre-btn {
+        padding: 8px 2px;
+        font-size: 0.86rem;
+      }
+      .assunto-btn {
+        padding: 8px 2px;
+        font-size: 0.68rem;
+      }
+      .assunto-btn span.ico { font-size: 1.15rem; }
+    }
   </style>
 </head>
 <body>
@@ -764,7 +821,7 @@
   <div id="gateScreen" class="gate-screen">
     <div class="gate-card">
       <img src="https://i.ibb.co/RTWJ5zvH/icone.png" alt="Logo San Telmo">
-      <h1>Painel da Portaria</h1>
+      <h1>Portaria TST</h1>
       <p>Área restrita aos porteiros e gestores do <strong>Residencial Torres de San Telmo</strong>. Entre com um e-mail autorizado para acessar os contatos dos moradores.</p>
 
       <div id="gateError" class="gate-error"></div>
@@ -775,29 +832,23 @@
         <button type="button" class="btn btn-sair" onclick="sair()" style="width:100%; padding:12px;">Trocar de conta Google</button>
       </div>
 
-      <p style="margin-top:20px; margin-bottom:0; font-size:0.82rem;">
+      <p style="margin-top:18px; margin-bottom:0; font-size:0.82rem;">
         <a href="../" style="color:var(--primary); font-weight:600; text-decoration:none;">← Voltar para o site do condomínio</a>
       </p>
     </div>
   </div>
 
   <!-- ================= APLICATIVO DA PORTARIA ================= -->
-  <div id="appShell" style="display:none;">
+  <div id="appShell" class="app-shell" style="display:none;">
     <header class="app-header">
       <div class="app-header-inner">
         <div class="app-brand">
           <img src="https://i.ibb.co/RTWJ5zvH/icone.png" alt="Logo">
-          <div>
-            <h1>Portaria — Torres de San Telmo</h1>
-            <small id="ultimaAtualizacao">Conectado à planilha oficial</small>
-          </div>
+          <h1>Portaria TST</h1>
         </div>
 
         <div class="header-actions">
-          <span id="emailLogado" class="header-user"></span>
-          <button type="button" class="btn btn-header" onclick="carregarPortaria(true)">🔄 Atualizar lista</button>
-          <a href="../" class="btn btn-header">🌐 Site</a>
-          <button type="button" class="btn btn-sair" onclick="sair()">Sair</button>
+          <button type="button" class="btn btn-icon" onclick="carregarPortaria(true)" title="Atualizar lista" aria-label="Atualizar lista">🔄</button>
         </div>
       </div>
     </header>
@@ -810,18 +861,18 @@
             type="search"
             id="buscaRapida"
             class="search-input"
-            placeholder="🔎 Buscar por placa (ex: ERV), nome do morador, pet ou apartamento (ex: 3 101)..."
+            placeholder="🔎 Buscar placa, nome, pet ou apto..."
             oninput="executarBuscaRapida()"
             autocomplete="off"
           >
-          <button type="button" id="btnLimparBusca" class="btn btn-copy" style="display:none; padding:14px;" onclick="limparBusca()">✕</button>
+          <button type="button" id="btnLimparBusca" class="btn btn-copy" style="display:none; padding:10px 12px;" onclick="limparBusca()" aria-label="Limpar busca">✕</button>
         </div>
         <div id="resultadosBusca" class="search-results"></div>
       </section>
 
       <!-- ÁREA PRINCIPAL: MAPA + PAINEL DO APARTAMENTO -->
       <div class="workspace-grid">
-        <!-- ESQUERDA: MAPA VISUAL DOS PRÉDIOS -->
+        <!-- ESQUERDA / TOPO: MAPA DAS TORRES -->
         <section class="panel" aria-label="Mapa das torres">
           <div class="torres-bar" id="torresBar">
             <button type="button" class="torre-btn active" data-torre="1" onclick="selecionarTorre('1')">Torre 1<small id="countT1">0 cad.</small></button>
@@ -830,30 +881,39 @@
             <button type="button" class="torre-btn" data-torre="4" onclick="selecionarTorre('4')">Torre 4<small id="countT4">0 cad.</small></button>
           </div>
 
-          <div class="building-wrap" id="mapaContainer"></div>
+          <div id="mapaContainer"></div>
 
           <div class="map-legend">
-            <span class="legend-item"><span class="legend-dot" style="background:var(--facade-yellow);"></span> Com cadastro</span>
-            <span class="legend-item"><span class="legend-dot" style="background:var(--selected-bg); border-color:var(--selected-border);"></span> Selecionado</span>
-            <span class="legend-item"><span class="legend-dot" style="background:#f8fafc; border-style:dashed; opacity:0.6;"></span> Sem morador cadastrado</span>
+            <span class="legend-item">
+              <span class="legend-dot" style="background:var(--apt-ok-bg); border:1.5px solid var(--apt-ok-border);"></span>
+              Com cadastro
+            </span>
+            <span class="legend-item">
+              <span class="legend-dot" style="background:var(--selected-bg); border:1.5px solid var(--selected-border);"></span>
+              Selecionado
+            </span>
+            <span class="legend-item">
+              <span class="legend-dot" style="background:var(--apt-empty-bg); border:1.5px dashed var(--apt-empty-border);"></span>
+              Sem cadastro
+            </span>
           </div>
         </section>
 
-        <!-- DIREITA: DADOS DO APARTAMENTO E ENVIO DE WHATSAPP -->
+        <!-- DIREITA / ABAIXO: DADOS DO APARTAMENTO E WHATSAPP -->
         <section class="panel" id="painelDetalhes" aria-label="Detalhes do apartamento">
           <div id="estadoVazio" class="empty-panel">
             <div class="big-icon">🏢</div>
-            <h2 style="color:var(--primary-dark); margin-bottom:8px;">Selecione um apartamento</h2>
-            <p>Clique em qualquer número no mapa ao lado ou digite uma <strong>placa, nome ou apartamento</strong> na barra de busca acima.</p>
+            <h2 style="color:var(--primary-dark); font-size:1.12rem; margin-bottom:6px;">Selecione um apartamento</h2>
+            <p style="font-size:0.9rem;">Toque em um número no mapa ou busque por <strong>placa, nome, pet ou apto</strong> acima.</p>
           </div>
 
           <div id="conteudoApto" style="display:none;">
             <div class="apt-banner">
               <div>
                 <h2 id="tituloApto">Torre 1 • Apto 101</h2>
-                <small id="subtituloApto" style="opacity:0.9;"></small>
+                <small id="subtituloApto" style="opacity:0.9; font-size:0.8rem;"></small>
               </div>
-              <button type="button" class="btn btn-header" onclick="fecharApto()">Fechar ✕</button>
+              <button type="button" class="btn btn-icon" onclick="fecharApto()" title="Fechar" aria-label="Fechar">✕</button>
             </div>
 
             <!-- PASSO 1: MORADORES -->
@@ -862,7 +922,7 @@
 
             <!-- PASSO 2: MENSAGEM -->
             <div id="blocoMensagem">
-              <div class="step-title"><span class="step-num">2</span> Escolha o motivo da mensagem</div>
+              <div class="step-title"><span class="step-num">2</span> Motivo da mensagem</div>
               <div class="assuntos-grid" id="assuntosGrid">
                 <button type="button" class="assunto-btn active" data-tipo="encomenda" onclick="selecionarAssunto('encomenda')">
                   <span class="ico">📦</span>Encomenda
@@ -881,9 +941,9 @@
                 </button>
               </div>
 
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                <label for="textoMensagem" style="font-size:0.84rem; font-weight:600; color:var(--text-muted);">Texto da mensagem (pode editar se quiser):</label>
-                <button type="button" onclick="restaurarMensagemPadrao()" style="background:none; border:none; color:var(--primary); font-size:0.8rem; font-weight:700; cursor:pointer;">↺ Restaurar padrão</button>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+                <label for="textoMensagem" style="font-size:0.8rem; font-weight:600; color:var(--text-muted);">Mensagem (editável):</label>
+                <button type="button" onclick="restaurarMensagemPadrao()" style="background:none; border:none; color:var(--primary); font-size:0.78rem; font-weight:700; cursor:pointer;">↺ Padrão</button>
               </div>
 
               <textarea id="textoMensagem" class="msg-textarea" oninput="atualizarBotaoWhatsApp()"></textarea>
@@ -893,28 +953,42 @@
                 <a id="btnEnviarZap" href="#" target="_blank" rel="noopener" class="btn btn-zap-big">
                   💬 ENVIAR NO WHATSAPP
                 </a>
-                <button type="button" class="btn btn-copy" onclick="copiarMensagem()">📋 Copiar</button>
+                <button type="button" class="btn btn-copy" onclick="copiarMensagem()" title="Copiar texto" aria-label="Copiar texto">📋</button>
               </div>
             </div>
 
-            <!-- INFORMAÇÕES DE VEÍCULOS E PETS -->
+            <!-- VEÍCULOS E PETS -->
             <div class="info-split">
               <div class="info-box">
-                <h3>🚗 Veículos cadastrados</h3>
+                <h3>🚗 Veículos</h3>
                 <div id="listaCarros"></div>
               </div>
               <div class="info-box">
-                <h3>🐾 Pets cadastrados</h3>
+                <h3>🐾 Pets</h3>
                 <div id="listaPets"></div>
               </div>
             </div>
 
-            <!-- DADOS DO PROPRIETÁRIO -->
+            <!-- PROPRIETÁRIO -->
             <div id="boxProprietario" class="owner-box" style="display:none;"></div>
           </div>
         </section>
       </div>
     </main>
+
+    <!-- RODAPÉ COM E-MAIL, HORÁRIO DE ATUALIZAÇÃO, SITE E SAIR -->
+    <footer class="app-footer">
+      <div class="app-footer-inner">
+        <div class="footer-meta">
+          <span id="emailLogado" class="footer-email"></span>
+          <span id="ultimaAtualizacao">Conectado à planilha oficial</span>
+        </div>
+        <div class="footer-links">
+          <a href="../" class="footer-site-link">🌐 Site</a>
+          <button type="button" class="btn btn-sair" onclick="sair()">Sair</button>
+        </div>
+      </div>
+    </footer>
   </div>
 
   <!-- LOADING -->
@@ -1011,7 +1085,7 @@
         return;
       }
 
-      if (mostrarLoader) setLoading(true, "Verificando permissão e carregando dados...");
+      if (mostrarLoader) setLoading(true, "Carregando lista da portaria...");
 
       try {
         const formData = new FormData();
@@ -1049,15 +1123,14 @@
         portariaState.apartamentos = payload.apartamentos || {};
         portariaState.mensagensPadrao = {
           encomenda: (payload.mensagens && payload.mensagens.encomenda) || "Oi, NOME, chegou encomenda para você na portaria.",
-          pet: (payload.mensagens && payload.mensagens.pet) || "Oi, NOME, entramos em contato da portaria sobre seu pet.",
-          carro: (payload.mensagens && payload.mensagens.carro) || "Oi, NOME, entramos em contato da portaria sobre seu veículo.",
-          som: (payload.mensagens && payload.mensagens.som) || "Oi, NOME, entramos em contato da portaria sobre barulho.",
+          pet: (payload.mensagens && payload.mensagens.pet) || "Olá, NOME! Entramos em contato da portaria sobre seu pet.",
+          carro: (payload.mensagens && payload.mensagens.carro) || "Olá, NOME! Entramos em contato da portaria sobre seu veículo.",
+          som: (payload.mensagens && payload.mensagens.som) || "Olá, NOME! Entramos em contato da portaria sobre barulho.",
           livre: "Oi, NOME! "
         };
 
-        // Mostra interface principal
         document.getElementById("gateScreen").style.display = "none";
-        document.getElementById("appShell").style.display = "block";
+        document.getElementById("appShell").style.display = "flex";
         document.getElementById("emailLogado").textContent = portariaState.email;
         document.getElementById("ultimaAtualizacao").textContent = payload.atualizadoEm
           ? `Atualizado em ${payload.atualizadoEm}`
@@ -1066,12 +1139,11 @@
         atualizarContadoresTorres();
         desenharMapaTorre(portariaState.torreAtual);
 
-        // Se já havia um apartamento selecionado, recarrega ele
         if (portariaState.aptoSelecionadoId && portariaState.apartamentos[portariaState.aptoSelecionadoId]) {
           abrirApartamento(portariaState.aptoSelecionadoId, false);
         }
 
-        mostrarToast("Lista da portaria atualizada!");
+        mostrarToast("Lista atualizada!");
       } catch (err) {
         console.error(err);
         mostrarTelaBloqueio("Não foi possível conectar ao servidor: " + escapeHtml(err.message));
@@ -1094,7 +1166,7 @@
     }
 
     /* ==========================================================================
-     * MAPA DAS TORRES (10 ANDARES x 8 APTOS NAS CORES DA FACHADA)
+     * MAPA DAS TORRES (10 ANDARES x 8 APTOS — COR ÚNICA, 100% RESPONSIVO)
      * ========================================================================== */
     function atualizarContadoresTorres() {
       const counts = { "1": 0, "2": 0, "3": 0, "4": 0 };
@@ -1119,10 +1191,9 @@
 
     function desenharMapaTorre(torre) {
       const container = document.getElementById("mapaContainer");
-      let html = `<table class="building-grid"><tbody>`;
+      let html = `<div class="apt-grid">`;
 
       for (let andar = 10; andar >= 1; andar--) {
-        html += `<tr><th class="floor-label">${andar}º</th>`;
         for (let col = 1; col <= 8; col++) {
           const numApto = `${andar}0${col}`;
           const id = `${torre}_${numApto}`;
@@ -1130,20 +1201,19 @@
           const temCadastro = Boolean(dados && dados.temCadastro);
           const selecionado = id === portariaState.aptoSelecionadoId;
 
-          const classes = ["apt-cell"];
+          const classes = ["apt-btn"];
           if (!temCadastro) classes.push("sem-cadastro");
           if (selecionado) classes.push("selecionado");
 
           const title = temCadastro
             ? `Torre ${torre} / Apto ${numApto} — ${dados.moradores[0]?.nome || "Cadastrado"}`
-            : `Torre ${torre} / Apto ${numApto} — Sem morador cadastrado`;
+            : `Torre ${torre} / Apto ${numApto} — Sem cadastro`;
 
-          html += `<td class="${classes.join(" ")}" data-id="${id}" title="${escapeAttr(title)}" onclick="abrirApartamento('${id}', true)">${numApto}</td>`;
+          html += `<button type="button" class="${classes.join(" ")}" data-id="${id}" title="${escapeAttr(title)}" onclick="abrirApartamento('${id}', true)">${numApto}</button>`;
         }
-        html += `</tr>`;
       }
 
-      html += `</tbody></table>`;
+      html += `</div>`;
       container.innerHTML = html;
     }
 
@@ -1171,14 +1241,12 @@
       Object.values(portariaState.apartamentos).forEach(ap => {
         const motivos = [];
 
-        // 1. Torre / Apartamento (ex: "3 101", "3_101", "3101", "101")
         const idNorm = `${ap.torre} ${ap.apartamento}`;
         const idCompacto = `${ap.torre}${ap.apartamento}`;
         if (idNorm.includes(termo) || idCompacto.includes(termoAlfanum) || ap.apartamento.includes(termoAlfanum)) {
           motivos.push(`🏢 Unidade`);
         }
 
-        // 2. Placa / Modelo / Cor do carro
         (ap.veiculos || []).forEach(v => {
           const textoCarro = normalizarBusca(`${v.placa} ${v.modelo} ${v.cor}`);
           const placaLimpa = normalizarBusca(v.placa).replace(/[^a-z0-9]/g, "");
@@ -1187,7 +1255,6 @@
           }
         });
 
-        // 3. Moradores (nome ou telefone)
         (ap.moradores || []).forEach(m => {
           const nomeNorm = normalizarBusca(m.nome);
           const telLimpo = String(m.telefone || "").replace(/\D/g, "");
@@ -1196,7 +1263,6 @@
           }
         });
 
-        // 4. Pets
         (ap.pets || []).forEach(p => {
           const petNorm = normalizarBusca(`${p.nome} ${p.tipo} ${p.raca}`);
           if (petNorm.includes(termo)) {
@@ -1204,30 +1270,26 @@
           }
         });
 
-        // 5. Proprietário
         if (ap.proprietario && normalizarBusca(ap.proprietario.nome).includes(termo)) {
           motivos.push(`🔑 Prop.: ${ap.proprietario.nome}`);
         }
 
-        if (motivos.length > 0) {
-          hits.push({ ap, motivos });
-        }
+        if (motivos.length > 0) hits.push({ ap, motivos });
       });
 
       if (hits.length === 0) {
-        box.innerHTML = `<div style="grid-column:1/-1; padding:12px; color:var(--text-muted); text-align:center;">Nenhum resultado encontrado para "<strong>${escapeHtml(termoBruto)}</strong>".</div>`;
+        box.innerHTML = `<div style="grid-column:1/-1; padding:10px; color:var(--text-muted); text-align:center; font-size:0.88rem;">Nenhum resultado para "<strong>${escapeHtml(termoBruto)}</strong>".</div>`;
         box.classList.add("visible");
         return;
       }
 
-      // Prioriza quem tem cadastro
       hits.sort((a, b) => Number(b.ap.temCadastro) - Number(a.ap.temCadastro));
 
       box.innerHTML = hits.slice(0, 18).map(({ ap, motivos }) => `
         <button type="button" class="search-hit" onclick="abrirApartamentoPelaBusca('${ap.id}')">
           <div class="search-hit-top">
-            <span>Torre ${escapeHtml(ap.torre)} • Apto ${escapeHtml(ap.apartamento)}</span>
-            <span style="font-size:0.75rem; color:${ap.temCadastro ? '#15803d' : '#b91c1c'};">${ap.temCadastro ? '● Cadastrado' : '○ Sem cadastro'}</span>
+            <span>T${escapeHtml(ap.torre)} • Apto ${escapeHtml(ap.apartamento)}</span>
+            <span style="font-size:0.74rem; color:${ap.temCadastro ? '#059669' : '#94a3b8'};">${ap.temCadastro ? '● Cadastrado' : '○ Sem cadastro'}</span>
           </div>
           <div class="search-hit-sub">${escapeHtml(motivos.slice(0, 3).join(" • "))}</div>
         </button>
@@ -1274,24 +1336,22 @@
       document.getElementById("conteudoApto").style.display = "block";
       document.getElementById("tituloApto").textContent = `Torre ${dados.torre} • Apto ${dados.apartamento}`;
       document.getElementById("subtituloApto").textContent = dados.temCadastro
-        ? `${dados.moradores.length} morador(es) • ${dados.veiculos.length} veículo(s) • ${dados.pets.length} pet(s)`
-        : "Sem cadastro de moradores na planilha";
+        ? `${dados.moradores.length} morador(es) • ${dados.veiculos.length} carro(s) • ${dados.pets.length} pet(s)`
+        : "Sem morador cadastrado";
 
-      // 1. Lista de moradores
       const listaM = document.getElementById("listaMoradores");
       const blocoMsg = document.getElementById("blocoMensagem");
 
       if (!dados.moradores || dados.moradores.length === 0) {
         listaM.innerHTML = `
-          <div style="padding:16px; border-radius:10px; background:#fef2f2; border:1px solid #fecaca; color:#991b1b; font-size:0.92rem;">
+          <div style="padding:13px; border-radius:10px; background:#fef2f2; border:1px solid #fecaca; color:#991b1b; font-size:0.88rem;">
             Este apartamento ainda não tem moradores cadastrados.
-            ${dados.proprietario && dados.proprietario.telefone ? "Veja abaixo o contato do proprietário." : ""}
+            ${dados.proprietario && dados.proprietario.telefone ? "Veja o contato do proprietário abaixo." : ""}
           </div>
         `;
         blocoMsg.style.display = "none";
       } else {
         blocoMsg.style.display = "block";
-        // Seleciona automaticamente o primeiro morador que tenha telefone
         let idxInicial = dados.moradores.findIndex(m => String(m.telefone || "").replace(/\D/g, "").length >= 8);
         if (idxInicial === -1) idxInicial = 0;
         portariaState.moradorIndex = idxInicial;
@@ -1300,10 +1360,9 @@
         aplicarTextoAssunto();
       }
 
-      // 2. Veículos
       const carrosEl = document.getElementById("listaCarros");
       if (!dados.veiculos || dados.veiculos.length === 0) {
-        carrosEl.innerHTML = `<div style="color:var(--text-muted); font-size:0.86rem;">Nenhum veículo cadastrado.</div>`;
+        carrosEl.innerHTML = `<div style="color:var(--text-muted); font-size:0.84rem;">Nenhum veículo cadastrado.</div>`;
       } else {
         carrosEl.innerHTML = dados.veiculos.map(v => `
           <div class="veiculo-row">
@@ -1313,10 +1372,9 @@
         `).join("");
       }
 
-      // 3. Pets
       const petsEl = document.getElementById("listaPets");
       if (!dados.pets || dados.pets.length === 0) {
-        petsEl.innerHTML = `<div style="color:var(--text-muted); font-size:0.86rem;">Nenhum pet cadastrado.</div>`;
+        petsEl.innerHTML = `<div style="color:var(--text-muted); font-size:0.84rem;">Nenhum pet cadastrado.</div>`;
       } else {
         petsEl.innerHTML = dados.pets.map(p => {
           const fotoOk = p.foto && /^https?:\/\//i.test(p.foto);
@@ -1324,20 +1382,19 @@
             <div class="pet-row">
               <strong>${escapeHtml(p.nome || "Sem nome")}</strong>
               <span style="color:var(--text-muted);"> — ${escapeHtml([p.tipo, p.raca].filter(Boolean).join(" • "))}</span>
-              ${fotoOk ? ` <a href="${escapeAttr(p.foto)}" target="_blank" rel="noopener" style="color:var(--primary); font-weight:700; margin-left:6px;">📷 Ver foto</a>` : ""}
+              ${fotoOk ? ` <a href="${escapeAttr(p.foto)}" target="_blank" rel="noopener" style="color:var(--primary); font-weight:700; margin-left:6px;">📷 Foto</a>` : ""}
             </div>
           `;
         }).join("");
       }
 
-      // 4. Proprietário
       const ownerBox = document.getElementById("boxProprietario");
       const prop = dados.proprietario || {};
       if (prop.nome || prop.telefone || prop.email) {
         const waProp = montarLinkWhatsApp(prop.telefone);
         ownerBox.style.display = "block";
         ownerBox.innerHTML = `
-          <strong>🔑 Proprietário cadastrado:</strong> ${escapeHtml(prop.nome || "-")}
+          <strong>🔑 Proprietário:</strong> ${escapeHtml(prop.nome || "-")}
           ${prop.telefone ? `<br><strong>Telefone:</strong> ${waProp ? `<a href="${waProp}" target="_blank" rel="noopener">💬 ${escapeHtml(prop.telefone)}</a>` : escapeHtml(prop.telefone)}` : ""}
           ${prop.email ? `<br><strong>E-mail:</strong> ${escapeHtml(prop.email)}` : ""}
         `;
@@ -1345,7 +1402,7 @@
         ownerBox.style.display = "none";
       }
 
-      if (rolarMobile && window.innerWidth <= 980) {
+      if (rolarMobile && window.innerWidth <= 920) {
         document.getElementById("painelDetalhes").scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }
@@ -1364,9 +1421,7 @@
         const selected = idx === portariaState.moradorIndex;
         return `
           <button type="button" class="morador-option ${selected ? "selected" : ""}" onclick="selecionarMorador(${idx})">
-            <div>
-              <div class="morador-name">${selected ? "✅ " : ""}${escapeHtml(m.nome || "Morador " + (idx + 1))}</div>
-            </div>
+            <div class="morador-name">${selected ? "✅ " : ""}${escapeHtml(m.nome || "Morador " + (idx + 1))}</div>
             <div class="morador-phone ${temTel ? "" : "sem-tel"}">
               ${temTel ? "📱 " + escapeHtml(formatarTelefoneExibicao(m.telefone)) : "Sem WhatsApp"}
             </div>
@@ -1421,7 +1476,7 @@
       if (!link) {
         btn.href = "#";
         btn.classList.add("disabled");
-        btn.textContent = "⚠️ Morador sem WhatsApp cadastrado";
+        btn.textContent = "⚠️ Morador sem WhatsApp";
       } else {
         btn.href = link;
         btn.classList.remove("disabled");
@@ -1434,7 +1489,7 @@
       if (!texto) return;
       try {
         await navigator.clipboard.writeText(texto);
-        mostrarToast("Mensagem copiada! Pode colar no WhatsApp.");
+        mostrarToast("Mensagem copiada!");
       } catch {
         const ta = document.getElementById("textoMensagem");
         ta.select();
@@ -1469,11 +1524,9 @@
     }
 
     function montarLinkWhatsApp(tel, mensagem = "") {
-      // Se houver mais de um número separado por vírgula/barra, usa o primeiro
       const primeiroTel = String(tel || "").split(/[,;/]/)[0];
       let d = primeiroTel.replace(/\D/g, "");
       if (d.length < 8) return "";
-      // Remove 0 inicial (ex: 048...)
       if (d.startsWith("0") && d.length >= 11) d = d.slice(1);
       if (d.length === 10 || d.length === 11) d = "55" + d;
       const base = `https://wa.me/${d}`;
@@ -1506,7 +1559,7 @@
       el.textContent = msg;
       el.classList.add("visible");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove("visible"), 3200);
+      toastTimer = setTimeout(() => el.classList.remove("visible"), 2800);
     }
   </script>
 </body>
