@@ -994,7 +994,7 @@
   <!-- LOADING -->
   <div id="loadingOverlay" class="overlay-loading">
     <div class="loading-card">
-      <img src="https://i.ibb.co/KxVsXBwB/Predio-oficial.gif" alt="Carregando" onerror="this.style.display='none'">
+      <img src="https://i.ibb.co/fdv7mmpn/Predio-oficial-corrigido.gif" alt="Carregando" onerror="this.style.display='none'">
       <div id="loadingText">Verificando acesso...</div>
     </div>
   </div>
@@ -1007,7 +1007,8 @@
      * ========================================================================== */
     const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycby2wpADWJVSXEGekpryz0XezFG3wBTOhshid-6ZV3pTD-RSPHb1KNmq_xzEKtDn94LX/exec";
     const GOOGLE_CLIENT_ID = "1056228394300-jcihq19qnj9jubd79tjg55guikej4npa.apps.googleusercontent.com";
-    const STORAGE_TOKEN_KEY = "tst_google_credential";
+    const STORAGE_TOKEN_KEY = "tst_portaria_session";
+    const LEGACY_TOKEN_KEY = "tst_google_credential";
 
     const portariaState = {
       email: "",
@@ -1027,7 +1028,7 @@
 
     document.addEventListener("DOMContentLoaded", function () {
       inicializarGoogleLogin();
-      const tokenSalvo = localStorage.getItem(STORAGE_TOKEN_KEY);
+      const tokenSalvo = localStorage.getItem(STORAGE_TOKEN_KEY) || localStorage.getItem(LEGACY_TOKEN_KEY);
       if (tokenSalvo) {
         carregarPortaria(true);
       }
@@ -1064,6 +1065,7 @@
 
     function sair() {
       localStorage.removeItem(STORAGE_TOKEN_KEY);
+      localStorage.removeItem(LEGACY_TOKEN_KEY);
       portariaState.email = "";
       portariaState.apartamentos = {};
       portariaState.aptoSelecionadoId = "";
@@ -1079,7 +1081,7 @@
      * CARREGAMENTO AUTENTICADO NO BACKEND (Validado contra Informações!C20)
      * ========================================================================== */
     async function carregarPortaria(mostrarLoader = true) {
-      const token = localStorage.getItem(STORAGE_TOKEN_KEY) || "";
+      const token = localStorage.getItem(STORAGE_TOKEN_KEY) || localStorage.getItem(LEGACY_TOKEN_KEY) || "";
       if (!token) {
         mostrarTelaBloqueio("");
         return;
@@ -1101,6 +1103,7 @@
 
         if (data.status === "unauthorized") {
           localStorage.removeItem(STORAGE_TOKEN_KEY);
+          localStorage.removeItem(LEGACY_TOKEN_KEY);
           mostrarTelaBloqueio("Sua sessão expirou. Clique abaixo para entrar novamente com o Google.");
           return;
         }
@@ -1116,6 +1119,11 @@
 
         if (data.status !== "success") {
           throw new Error(extrairMensagem(data.message) || "Erro ao carregar dados da portaria.");
+        }
+
+        // Salva o token de sessão estendida renovado (válido por 180 dias a cada uso)
+        if (data.sessionToken) {
+          localStorage.setItem(STORAGE_TOKEN_KEY, data.sessionToken);
         }
 
         const payload = JSON.parse(data.message || "{}");
