@@ -1557,7 +1557,7 @@
   <!-- ================= LOADING OVERLAY ================= -->
   <div id="loadingOverlay" class="overlay-loading">
     <div class="loading-card">
-      <img src="https://i.ibb.co/KxVsXBwB/Predio-oficial.gif" alt="Carregando" onerror="this.style.display='none'">
+      <img src="https://i.ibb.co/fdv7mmpn/Predio-oficial-corrigido.gif" alt="Carregando" onerror="this.style.display='none'">
       <div id="loadingText">Carregando portal...</div>
     </div>
   </div>
@@ -1777,6 +1777,11 @@
 
       if (data.status !== "success") {
         throw new Error(extrairMensagem(data.message) || "Não foi possível completar a operação.");
+      }
+
+      // Atualiza o token com a sessão estendida assinada pelo servidor (30 dias, renovável)
+      if (data.sessionToken) {
+        localStorage.setItem(STORAGE_TOKEN_KEY, data.sessionToken);
       }
 
       return {
